@@ -420,6 +420,10 @@ if ( ! class_exists( 'PPW_Constants' ) ) {
 
 		const DEFAULT_SHORTCODE_LOADING = 'Loading...';
 
+		const DEFAULT_SHORTCODE_SHOW_PASSWORD = false;
+
+		const DEFAULT_SHORTCODE_SHOW_PASSWORD_TEXT = 'Show password';
+
 		const TBL_NAME = 'pda_passwords';
 
 		const TBL_VERSION = 'pda-pwd-tbl-version';

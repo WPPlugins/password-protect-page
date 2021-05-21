@@ -655,11 +655,14 @@ class PPW_Admin {
 	 * Update category settings.
 	 */
 	public function ppw_free_update_category_settings() {
-		$setting_keys = array(
+
+		$setting_keys = apply_filters('ppw_category_keys', array(
 			'ppwp_is_protect_category',
 			'ppwp_categories_password',
 			'ppwp_protected_categories_selected',
-		);
+		) );
+
+		$data_settings = apply_filters('ppw_category_data_settings', wp_unslash( $_REQUEST['settings'] ), $setting_keys );
 		if ( ppw_free_is_setting_data_invalid( $_REQUEST, $setting_keys, false ) ) {
 			wp_send_json(
 				array(
@@ -672,7 +675,8 @@ class PPW_Admin {
 			wp_die();
 		}
 
-		$data_settings = wp_unslash( $_REQUEST['settings'] );
+		do_action('ppw_before_update_category_settings', $setting_keys, $data_settings);
+
 		$passwords     = PPW_Repository_Passwords::get_instance()->get_all_shared_categories_password();
 
 		// Add new shared password if password is not exist

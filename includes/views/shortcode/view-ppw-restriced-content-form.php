@@ -4,9 +4,9 @@
 		<div class="ppw-description ppw-pcp-pf-desc">[PPWP_FORM_INSTRUCTIONS]</div>
 		[PPWP_FORM_ABOVE_PASSWORD_INPUT]
 		<p class="ppw-input">
-			<label>[PPWP_FORM_PASSWORD_LABEL] <input placeholder="[PPW_PLACEHOLDER]" type="password" tabindex="1" name="[PPW_AUTH]" class="ppw-password-input ppw-pcp-pf-password-input" autocomplete="new-password">
+			<label class="ppw-pcp-password-label">[PPWP_FORM_PASSWORD_LABEL] <input placeholder="[PPW_PLACEHOLDER]" type="password" tabindex="1" name="[PPW_AUTH]" class="ppw-password-input ppw-pcp-pf-password-input" autocomplete="new-password">
 			</label>
-			<input class="ppw-page" type="hidden" value="[PPW_PAGE]" />
+			<input class="ppw-page" type="hidden" value="[PPW_PAGE]" />[PPW_CHECKBOX]
 			<input name="submit" type="submit" data-loading="[PPW_BUTTON_LOADING]" class="ppw-submit ppw-pcp-pf-submit-btn" value="[PPW_BUTTON_LABEL]"/>
 		</p>
 		[PPWP_FORM_BELOW_PASSWORD_INPUT]
