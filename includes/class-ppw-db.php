@@ -372,6 +372,7 @@ if ( ! class_exists( 'PPW_Repository_Passwords' ) ) {
 		public function update_label_and_post_types_column() {
 			$this->add_new_column( '1.6', '1.7', 'label TINYTEXT' );
 			$this->add_new_column( '1.7', '1.8', 'post_types varchar(255)' );
+			$this->add_new_column( '1.8', '1.9', 'protection_types varchar(50)' );
 		}
 
 		/**

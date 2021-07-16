@@ -10,11 +10,19 @@ $page_builder_desc = sprintf(
 	'<a target="_blank" rel="noopener" href="https://passwordprotectwp.com/docs/protect-partial-content-page-builders/#bb">Beaver Builder</a>'
 );
 // translators: %s: Link to documentation.
-$pcp_desc                   = sprintf(
+$pcp_desc = sprintf(
 	'To track Partial Content Protection (PCP) password usage, please get %s and use %s instead.',
 	'<a target="_blank" rel="noopener" href="https://passwordprotectwp.com/extensions/password-statistics/">Statistics addon</a>',
 	'<a target="_blank" rel="noopener" href="https://passwordprotectwp.com/docs/manage-shortcode-global-passwords/">PCP global passwords</a>'
 );
+
+// translators: %s: Link to documentation.
+$pcp_notice = sprintf(
+	'Use %s to %s.',
+	'<a target="_blank" rel="noopener" href="' . admin_url( 'customize.php' ) . '">WordPress Customizer</a>',
+	'<a target="_blank" href="https://passwordprotectwp.com/docs/customize-pcp-form-wordpress-customizer/" rel="noopener">customize PCP password form</a>'
+);
+
 $page                       = isset( $_GET['page'] ) ? $_GET['page'] : null;
 $tab                        = isset( $_GET['tab'] ) ? $_GET['tab'] : null;
 $message                    = 'Great! You’ve successfully copied the shortcode to clipboard.';
@@ -65,6 +73,7 @@ $use_shortcode_page_builder = ppw_core_get_setting_type_bool_by_option_name( PPW
 					<?php echo wp_kses_post( $page_builder_desc ); ?>
 				</p>
 				<p><?php echo wp_kses_post( $pcp_desc ); ?></p>
+				<p><?php echo $pcp_notice; ?></p>
 				<div class="ppwp-shortcodes-wrap">
 					<textarea
 							onclick="ppwUtils.copy('ppwp-shortcode', '<?php echo esc_attr( $message, 'password-protect-page' ); ?>', '<?php echo 'Password Protect WordPress'; ?>')"

@@ -498,7 +498,10 @@ function ppw_core_get_posts_password_protected_by_wp() {
  * @return bool
  */
 function is_pro_active_and_valid_license() {
-	if ( ! is_plugin_active( PPW_Constants::PRO_DIRECTORY ) && ! is_plugin_active( PPW_Constants::DEV_PRO_DIRECTORY ) ) {
+	$activated = ! is_plugin_active( PPW_Constants::PRO_DIRECTORY ) && ! is_plugin_active( PPW_Constants::DEV_PRO_DIRECTORY );
+	$activated = apply_filters( 'ppw_pro_activated', $activated );
+
+	if ( $activated ) {
 		return false;
 	}
 	$license_key      = get_option( 'wp_protect_password_license_key', '' );

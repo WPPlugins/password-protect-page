@@ -172,13 +172,14 @@ if ( ! class_exists( 'PPW_API' ) ) {
 		 * @throws Exception Exception.
 		 */
 		public function add_new_master_password( $request ) {
-			$passwords      = $request->get_param( 'password' );
-			$usage_limit    = $request->get_param( 'usage_limit' );
-			$expired_dates  = $request->get_param( 'expired_dates' );
-			$role_type      = $request->get_param( 'role_type' );
-			$roles_selected = $request->get_param( 'roles_selected' );
-			$label          = $request->get_param( 'label' );
-			$post_types     = $request->get_param( 'post_types' );
+			$passwords        = $request->get_param( 'password' );
+			$usage_limit      = $request->get_param( 'usage_limit' );
+			$expired_dates    = $request->get_param( 'expired_dates' );
+			$role_type        = $request->get_param( 'role_type' );
+			$roles_selected   = $request->get_param( 'roles_selected' );
+			$label            = $request->get_param( 'label' );
+			$post_types       = $request->get_param( 'post_types' );
+			$protection_types = $request->get_param( 'protection_types' );
 
 			$ppwp_repo = new PPW_Repository_Passwords();
 
@@ -211,6 +212,7 @@ if ( ! class_exists( 'PPW_API' ) ) {
 							'expired_date'      => $expired_dates ? $this->get_expired_time_stamp( $expired_dates ) : null,
 							'label'             => $label,
 							'post_types'        => $post_types,
+							'protection_types'  => $protection_types
 						)
 					);
 				}
@@ -454,6 +456,8 @@ if ( ! class_exists( 'PPW_API' ) ) {
 			if ( isset( $array_values['message'] ) ) {
 				$result['message'] = _x( wp_kses_post( $array_values['message'] ), PPW_Constants::CONTEXT_PCP_PASSWORD_FORM, 'password-protect-page' );
 			}
+
+			$result = apply_filters( 'ppw_pcp_api_result', $result, $data['pss'], $post );
 
 			return wp_send_json(
 				$result,

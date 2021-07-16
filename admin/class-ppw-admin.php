@@ -473,16 +473,20 @@ class PPW_Admin {
 	public function ppw_free_render_content_master_passwords() {
 		wp_enqueue_script( 'ppw-master-passwords-js', PPW_DIR_URL . 'includes/views/master-passwords/assets/ppw-master-passwords.js', array( 'jquery' ), PPW_VERSION, true );
 		wp_enqueue_style( 'ppw-master-passwords-css', PPW_DIR_URL . 'includes/views/master-passwords/assets/ppw-master-passwords.css', array(), PPW_VERSION, 'all' );
-		$post_types_selected = $this->free_services->get_protection_post_types_select();
+		$post_types_selected     = $this->free_services->get_protection_post_types_select();
+		$protection_types        = apply_filters( 'ppw_master_password_protection_types', [] );
+		$allowed_protection_type = ppw_allowed_master_protection_type();
 		wp_localize_script(
 			'ppw-master-passwords-js',
 			'ppwMasterPasswords',
 			array(
-				'restUrl'   => get_rest_url(),
-				'nonce'     => wp_create_nonce( 'wp_rest' ),
-				'roles'     => array_keys( get_editable_roles() ),
-				'postTypes' => $post_types_selected,
-				'pro'       => is_pro_active_and_valid_license()
+				'restUrl'               => get_rest_url(),
+				'nonce'                 => wp_create_nonce( 'wp_rest' ),
+				'roles'                 => array_keys( get_editable_roles() ),
+				'postTypes'             => $post_types_selected,
+				'pro'                   => is_pro_active_and_valid_license(),
+				'protectionTypes'       => $protection_types,
+				'allowedProtectionType' => $allowed_protection_type,
 			)
 		);
 		include PPW_DIR_PATH . 'includes/views/master-passwords/view-ppw-master-passwords.php';

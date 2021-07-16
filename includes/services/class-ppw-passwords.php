@@ -103,6 +103,35 @@ if ( ! class_exists( 'PPW_Password_Services' ) ) {
 			return setcookie( $cookie_name . COOKIEHASH, $password_hashed, $expire, COOKIEPATH, COOKIE_DOMAIN, $secure );
 		}
 
+		public function generate_cookie_data( $cookie_name, $password ) {
+			$password_hashed         = wp_hash_password( $password );
+			$expire                  = apply_filters( PPW_Constants::HOOK_COOKIE_EXPIRED, time() + 7 * DAY_IN_SECONDS );
+			$password_cookie_expired = ppw_core_get_setting_type_string( PPW_Constants::COOKIE_EXPIRED );
+			if ( ! empty( $password_cookie_expired ) ) {
+				$time = explode( ' ', $password_cookie_expired )[0];
+				$unit = ppw_core_get_unit_time( $password_cookie_expired );
+				if ( 0 !== $unit ) {
+					$expire = apply_filters( PPW_Constants::HOOK_COOKIE_EXPIRED, time() + (int) $time * $unit );
+				}
+			}
+
+			$referer = wp_get_referer();
+			if ( $referer ) {
+				$secure = ( 'https' === parse_url( $referer, PHP_URL_SCHEME ) );
+			} else {
+				$secure = false;
+			}
+
+			$expire = apply_filters( 'ppw_cookie_expire', $expire );
+			$expire = apply_filters( 'ppwp_cookie_expiry', $expire );
+
+			return array(
+				'name'   => $cookie_name . COOKIEHASH,
+				'value'  => $password_hashed,
+				'expire' => $expire,
+			);
+		}
+
 		/**
 		 * Set password to cookie with case cookie name the same WP to bypass cache
 		 *
@@ -1094,6 +1123,7 @@ if ( ! class_exists( 'PPW_Password_Services' ) ) {
 			$master_passwords = $this->passwords_repository->get_activate_master_passwords_info();
 			// Get all passwords which exist current post type.
 			$master_passwords = $this->massage_master_passwords_with_post_type( $master_passwords, $post_id );
+			$master_passwords = apply_filters('ppw_cookie_master_passwords', $master_passwords, $post_id );
 
 			if ( count( $master_passwords ) > 0 ) {
 				// Valid master cookies.

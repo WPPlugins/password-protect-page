@@ -4,7 +4,7 @@ Donate link: https://passwordprotectwp.com/features/?utm_source=wp.org&utm_mediu
 Tags: password protect, password, protect page, wordpress protection, password protection
 Requires at least: 4.7
 Requires PHP: 5.6
-Tested up to: 5.7
+Tested up to: 5.8
 Stable tag: 5.4.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -125,6 +125,8 @@ By default, users won't have to re-enter passwords to access a protected page or
 >* Create the same passwords for multiple user roles
 >* Bypass password protection via quick access links
 >* Customize quick access links
+>* Create wildcard passwords
+>* Unlock Partial Content Protection (PCP) with master passwords
 >* Automatically protect all sub pages with one password
 >* Create multiple passwords for each protected category
 >* Set the same password for multiple pages
@@ -267,6 +269,11 @@ Yes, the Pro version enables you to [automatically password protect child pages]
 N/A
 
 == Changelog ==
+
+= 1.7.7 =
+
+* [Feature] Unlock PCP content with master passwords; PPWP Pro required.
+* [Improvement] Allow removing master password’s expiry date.
 
 = 1.7.6 =
 

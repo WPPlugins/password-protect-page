@@ -576,3 +576,7 @@ function ppw_allow_manage_passwords() {
 
 	return current_user_can( $capability ) || current_user_can( 'edit_posts' );
 }
+
+function ppw_allowed_master_protection_type() {
+	return apply_filters( 'ppw_allowed_master_protection_type', false );
+}
