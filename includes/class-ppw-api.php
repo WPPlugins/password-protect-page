@@ -450,6 +450,13 @@ if ( ! class_exists( 'PPW_API' ) ) {
 				$result['isValid']             = true;
 				$result['message']             = '';
 				do_action( PPW_Constants::HOOK_RESTRICT_CONTENT_AFTER_VALID_PWD, $post, $data['pss'] );
+
+				if ( ppw_core_get_setting_type_bool_by_option_name( PPW_Constants::NO_RELOAD_PAGE, PPW_Constants::MISC_OPTIONS ) ) {
+					$post_content = ppw_get_pcp_post_content_with_third_party( $post, $data['idx'] );
+
+					$result['content']  = ! empty( $post_content ) ? $post_content : $shortcode[5];
+					$result['noReload'] = true;
+				}
 			}
 
 			// Allow custom error message from error_msg shortcode's attribute.

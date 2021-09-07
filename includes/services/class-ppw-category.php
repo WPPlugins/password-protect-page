@@ -136,7 +136,8 @@ class PPW_Category_Service {
 			return $required;
 		}
 
-		if ( $this->is_valid_cookie() ) {
+		$validated_cookie = apply_filters( 'ppw_category_is_valid_cookie', $this->is_valid_cookie(), $post_id, $post, $required );
+		if ( $validated_cookie ) {
 			return false;
 		}
 

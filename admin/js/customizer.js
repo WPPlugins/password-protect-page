@@ -12,36 +12,34 @@
 	'default3': {
 	  '#customize-control-ppwp_pro_form_instructions_background_color_control input.wp-color-picker' : ''
 	},
-  }
+  };
 
   // Editor control.
   $(document).ready(function($) {
 	$('textarea.wp-editor-area').each(function () {
-	  var $this = $(this),
+	  const $this = $(this),
 		id = $this.attr('id'),
-		$input = $('input[data-customize-setting-link="' + id + '"]'),
-		editor = tinyMCE.get(id),
-		setChange,
-		content;
+		$input = $('input[data-customize-setting-link="' + id + '"]');
 
-	  if (editor) {
-		editor.on('change', function (e) {
-		  editor.save();
-		  content = editor.getContent();
-		  clearTimeout(setChange);
-		  setChange = setTimeout(function () {
-			$input.val(content).trigger('change');
-		  }, 500);
-		});
-	  }
-
-	  $this.css('visibility', 'visible').on('keyup', function () {
-		content = $this.val();
-		clearTimeout(setChange);
-		setChange = setTimeout(function () {
-		  $input.val(content).trigger('change');
-		}, 500);
+	  tinyMCE.init({
+		menubar: false,
+		selector: '#' + id,
+		setup: function (editor) {
+		  const $wraps = $this.closest('.wp-core-ui.wp-editor-wrap');
+		  if ($wraps.length > 0) {
+			const $wrap = $wraps[0];
+			$($wrap).addClass('tmce-active').removeClass('html-active');
+		  }
+		  $this.css('visibility', 'visible').on('keyup', function () {
+			$input.val($this.val()).trigger('change');
+		  });
+		  editor.on('change', function (e) {
+			editor.save();
+			$input.val(editor.getContent()).trigger('change');
+		  });
+		}
 	  });
+
 	});
 
 	$('.customize-control-ppw-presets input[type="radio"]').on('change', function () {

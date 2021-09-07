@@ -132,7 +132,7 @@ By default, users won't have to re-enter passwords to access a protected page or
 >* Set the same password for multiple pages
 >* Create unlimited global passwords for partial content protection shortcode
 >* Redirect to specific URLs after entering site-wide protection passwords
->* Unlock all content at once with [Group Password Protection extension](https://passwordprotectwp.com/extensions/group-protection/?utm_source=wp.org&utm_medium=plugin-desc&utm_campaign=password-protect-page-lite&utm_content=pro-features)
+>* Unlock all content at once and unlock partial sitewide protection with [Group Password Protection extension](https://passwordprotectwp.com/extensions/group-protection/?utm_source=wp.org&utm_medium=plugin-desc&utm_campaign=password-protect-page-lite&utm_content=pro-features)
 >* Use reCAPTCHA or Contact Form 7 in place of the password form with [Passwordless Authentication extension](https://passwordprotectwp.com/extensions/passwordless-authentication/)
 >* Track password usage, i.e. the time they're logged in, IP address and browser used, with Statistics extension
 >* [Password protect WordPress categories](https://passwordprotectwp.com/extensions/access-levels/?utm_source=wp.org&utm_medium=plugin-desc&utm_campaign=password-protect-page-lite&utm_content=pro-features) with different access levels
@@ -140,7 +140,7 @@ By default, users won't have to re-enter passwords to access a protected page or
 >* Sell password protected whole or partial content with [WooCommerce Integration extension](https://passwordprotectwp.com/extensions/woocommerce-integration/?utm_source=wp.org&utm_medium=plugin-desc&utm_campaign=password-protect-page-lite&utm_content=pro-features).
 >* Protect the entire shop page, including individual products and category pages with the same passwords.
 >* Import and export passwords as well as requiring users to provide both password and username or email to unlock protected content with [Password Suite extension](https://passwordprotectwp.com/extensions/password-suite/?utm_source=wp.org&utm_medium=plugin-desc&utm_campaign=password-protect-page-lite&utm_content=pro-features).
->* Restrict password usage based on WordPress users or IP addresses with [Smart Restriction extension](https://passwordprotectwp.com/extensions/smart-restriction/?utm_source=wp.org&utm_medium=plugin-desc&utm_campaign=password-protect-page-lite&utm_content=pro-features).
+>* Restrict password usage based on WordPress users or IP addresses as well as setting password expiration time after first use with [Smart Restriction extension](https://passwordprotectwp.com/extensions/smart-restriction/?utm_source=wp.org&utm_medium=plugin-desc&utm_campaign=password-protect-page-lite&utm_content=pro-features).
 >* Password protect files outside Media Library
 >
 > Check out [Password Protect WordPress (PPWP) Pro](https://passwordprotectwp.com/pricing/?utm_source=wp.org&utm_medium=plugin-desc&utm_campaign=password-protect-page-lite&utm_content=premium-after-pro-features) now!
@@ -269,6 +269,14 @@ Yes, the Pro version enables you to [automatically password protect child pages]
 N/A
 
 == Changelog ==
+
+= 1.7.8 =
+
+* [Feature] Support unlocking Partial Content Protection without a page refresh
+* [Improvement] Refactor password form structure to allow changing additional field positions on single password form
+* [Improvement] Improve settings UI & add “what’s news” section
+* [BugFix] Show wrong error message when creating master passwords
+* [BugFix] Couldn’t save changes on text editor under WordPress Customizer
 
 = 1.7.7 =
 

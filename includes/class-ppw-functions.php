@@ -580,3 +580,77 @@ function ppw_allow_manage_passwords() {
 function ppw_allowed_master_protection_type() {
 	return apply_filters( 'ppw_allowed_master_protection_type', false );
 }
+
+function ppw_get_current_user_agent() {
+	return ! empty( $server_env['HTTP_USER_AGENT'] ) ? $server_env['HTTP_USER_AGENT'] : 'N/A';
+}
+
+function ppw_get_current_ip_address() {
+	if ( ! empty( $_SERVER['HTTP_CF_CONNECTING_IP'] ) ) {
+		return $_SERVER['HTTP_CF_CONNECTING_IP'];
+	}
+
+	if ( ! empty( $_SERVER['HTTP_CLIENT_IP'] ) ) {
+		return $_SERVER['HTTP_CLIENT_IP'];
+	}
+
+	if ( ! empty( $_SERVER['HTTP_X_FORWARDED_FOR'] ) ) {
+		return $_SERVER['HTTP_X_FORWARDED_FOR'];
+	}
+
+	return $_SERVER['REMOTE_ADDR'];
+}
+
+/**
+ * Get current user name.
+ *
+ * @return string
+ */
+function ppw_get_current_username() {
+	$current_user = wp_get_current_user();
+	return 0 === $current_user->ID ? 'N/A' : $current_user->user_login;
+}
+
+function ppw_tracking_master_password( $post_id, $password, $type = 'single' ) {
+	$meta_data         = array(
+		'protection_type' => $type,
+	);
+	$meta_data         = apply_filters( 'ppw_master_pcp_password_meta', $meta_data );
+	$meta_data_encoded = wp_json_encode( $meta_data );
+	$data              = array(
+		'user_agent'  => ppw_get_current_user_agent(),
+		'ip_address'  => ppw_get_current_ip_address(),
+		'password'    => $password,
+		'username'    => ppw_get_current_username(),
+		'post_type'   => 'ppwp_master',
+		'access_date' => time(),
+		'post_id'     => $post_id,
+		'meta_data'   => $meta_data_encoded,
+	);
+
+	do_action( 'ppwp_track_password', $data );
+}
+
+function ppw_get_pcp_post_content_with_third_party( $post, $index ) {
+	$allowed = did_action( 'elementor/loaded' );
+	$allowed = apply_filters( 'ppw_pcp_third_party_content_allowed', $allowed );
+	if ( ! $allowed ) {
+		return false;
+	}
+
+	setup_postdata( $post );
+	$post_content = ppw_support_third_party_content_plugin( $post->ID, false );
+	if ( empty( $post_content ) ) {
+		return false;
+	}
+
+	wp_reset_postdata();
+	$matches = ppw_free_search_shortcode_content( $post_content );
+	if ( isset( $matches[ $index ] ) ) {
+		$new_shortcode = $matches[ $index ];
+
+		return isset( $new_shortcode[5] ) ? $new_shortcode[5] : false;
+	}
+
+	return false;
+}

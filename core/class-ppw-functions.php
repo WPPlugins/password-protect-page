@@ -302,6 +302,15 @@ function ppw_core_render_login_form() {
 		$recaptcha_input = '';
 	}
 
+	$inputs = [
+		'<label class="ppw-pwd-label" for="' . esc_attr( $label ) . '">' . $password_label . '<input placeholder="' . esc_attr( $place_holder ) . '" name="post_password" id="' . esc_attr( $label ) . '"  type="password" size="20"/></label> ',
+		$recaptcha_input,
+		'<input type="submit" name="Submit" value="' . esc_attr( $submit_label ) . '"/>',
+	];
+
+	$inputs      = apply_filters( 'ppw_single_form_fields', $inputs, $post_id );
+	$inputs_html = implode( '', $inputs );
+
 	// Use Output Buffer Steam instead of HTML string contact because
 	// 1. When concat HTML string it will append the <p> tag (view HTML source)
 	// 2. Code cleaner and easy to maintain.
@@ -319,7 +328,7 @@ function ppw_core_render_login_form() {
 		<div class="ppw-ppf-desc"><?php echo $form_message; // phpcs:ignore ?></div>
 		<p class="ppw-ppf-field-container">
 			<?php do_action('ppwp_ppf_fields_before_password') ?>
-			<label class="ppw-pwd-label" for="<?php echo esc_attr( $label ); ?>"><?php echo esc_js( $password_label ); ?> <input placeholder="<?php echo esc_attr( $place_holder ); ?>" name="post_password" id="<?php echo esc_attr( $label ); ?>"  type="password" size="20"/></label> <?php echo $recaptcha_input; ?><input type="submit" name="Submit" value="<?php echo esc_attr( $submit_label ); ?>"/>
+			<?php echo $inputs_html ?>
 		</p><?php if ( ! empty( $show_password ) ) echo $show_password; // phpcs:ignore ?></div>
 	<?php if ( ! empty( $wrong_message ) ) echo $wrong_message; // phpcs:ignore ?>
 	<?php

@@ -1006,6 +1006,8 @@ if ( ! class_exists( 'PPW_Password_Services' ) ) {
 					)
 				);
 
+				ppw_tracking_master_password( $post_id, $password, 'single' );
+
 				return true;
 			}
 
