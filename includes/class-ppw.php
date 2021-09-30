@@ -232,6 +232,11 @@ class Password_Protect_Page {
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/services/class-ppw-category.php';
 
 		/**
+		 * The class responsible for defining protect category.
+		 */
+		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/services/class-ppw-content-protection.php';
+
+		/**
 		 * The class responsible for plugin SDK
 		 */
 		if ( is_pro_active_and_valid_license() ) {
@@ -363,6 +368,7 @@ class Password_Protect_Page {
 
 		PPW_Elementor::get_instance( $this->loader );
 		PPW_Customizer_PCP::get_instance()->register();
+		PPW_Content_Protection::get_instance()->register();
 	}
 
 	/**

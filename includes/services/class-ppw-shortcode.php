@@ -66,6 +66,7 @@ if ( ! class_exists( 'PPW_Shortcode' ) ) {
 					'acf_field'          => '',
 					'show_password'      => PPW_Constants::DEFAULT_SHORTCODE_SHOW_PASSWORD,
 					'show_password_text' => PPW_Constants::DEFAULT_SHORTCODE_SHOW_PASSWORD_TEXT,
+					'section'            => 0,
 				)
 			);
 
@@ -207,6 +208,7 @@ if ( ! class_exists( 'PPW_Shortcode' ) ) {
 			);
 
 			$message = $this->is_valid_shortcode( $attrs, $content );
+			$message = apply_filters( 'ppw_pcp_valid_shortcode', $message, $attrs );
 			if ( true !== $message ) {
 				return $this->get_invalid_shortcode_message( $message, $attrs );
 			}
@@ -317,7 +319,9 @@ if ( ! class_exists( 'PPW_Shortcode' ) ) {
 				'ppw-cookie',
 				'ppwContentGlobal',
 				array(
+					'ajax_url'            => admin_url( 'admin-ajax.php' ),
 					'restUrl'             => get_rest_url(),
+					'ajax_nonce'          => wp_create_nonce( 'ppw_pcp_nonce' ),
 					'nonce'               => wp_create_nonce( 'wp_rest' ),
 					'cookieExpiration'    => $this->get_cookie_expiration(),
 					'supportedClassNames' => apply_filters(
@@ -460,6 +464,7 @@ if ( ! class_exists( 'PPW_Shortcode' ) ) {
 				'[PPW_PAGE]'                                  => $number,
 				'[PPW_CHECKBOX]'                              => $checkbox,
 				'[PPW_BUTTON_LOADING]'                        => esc_attr_x( $attrs['loading'], PPW_Constants::CONTEXT_PCP_PASSWORD_FORM, 'password-protect-page' ),
+				'[AREA]'                                      => absint( $attrs['section'] ),
 			);
 			// phpcs:enable
 

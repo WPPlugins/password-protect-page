@@ -243,6 +243,12 @@ if ( ! class_exists( 'PPW_Repository_Passwords' ) ) {
 			return false;
 		}
 
+		public function delete_passwords( $ids, $post_id ) {
+			$ids     = implode( ',', array_map( 'absint', $ids ) );
+			$post_id = absint( $post_id );
+			$this->wpdb->query( "DELETE FROM {$this->tbl_name} WHERE id IN($ids) AND post_id = {$post_id}" );
+		}
+
 		/**
 		 * Find password by post ID.
 		 *
@@ -276,6 +282,12 @@ if ( ! class_exists( 'PPW_Repository_Passwords' ) ) {
 		 */
 		public function get_all_shared_categories_password() {
 			$sql = $this->wpdb->prepare( "SELECT * FROM {$this->tbl_name} WHERE post_id = 0 AND campaign_app_type = %s", PPW_Category_Service::SHARED_CATEGORY_TYPE );
+
+			return $this->wpdb->get_results( $sql );
+		}
+
+		public function get_passwords_with_type_and_post_id( $type, $post_id, $column = '*' ) {
+			$sql = $this->wpdb->prepare( "SELECT {$column} FROM {$this->tbl_name} WHERE post_id = %d AND campaign_app_type = %s", $post_id, $type );
 
 			return $this->wpdb->get_results( $sql );
 		}
@@ -424,6 +436,123 @@ if ( ! class_exists( 'PPW_Repository_Passwords' ) ) {
 			$selected_ids = implode( ',', array_map( 'absint', $selected_ids ) );
 
 			return $this->wpdb->query( "DELETE FROM {$this->tbl_name} WHERE ID IN({$selected_ids})" );
+		}
+
+		public function delete_passwords_by_post_id( $post_id ) {
+			return $this->wpdb->delete(
+				$this->tbl_name,
+				array(
+					'post_id' => absint( $post_id ),
+				)
+			);
+		}
+
+		public function find_activated_password( $password, $params ) {
+			$args = wp_parse_args(
+				$params,
+				[
+					'post_id'                => 0,
+					'roles'                  => [],
+					'global_type'            => '',
+					'role_type'              => '',
+					'allow_to_check_expired' => true,
+				]
+			);
+
+			$like_where = '';
+			if ( $args['role_type'] ) {
+				$like_where = $this->generate_where_like_for_roles( $args['roles'], $args['role_type'] );
+			}
+
+			$expired_where = '';
+			if ( $args['allow_to_check_expired'] ) {
+				$expired_where = " AND (expired_date IS NULL OR expired_date > UNIX_TIMESTAMP()) AND (usage_limit IS NULL OR hits_count < usage_limit) ";
+			}
+
+			$query = $this->wpdb->prepare( "
+				SELECT * FROM {$this->tbl_name }
+				WHERE BINARY password = %s
+				AND is_activated = 1
+				AND ( campaign_app_type = %s {$like_where})
+				AND post_id = %d
+				{$expired_where}
+				",
+				$password,
+				$args['global_type'],
+				$args['post_id']
+			);
+
+			return $this->wpdb->get_row( $query );
+		}
+
+		public function find_activated_passwords_by_ids( $password_ids, $params ) {
+			$args = wp_parse_args(
+				$params,
+				[
+					'post_id'                => 0,
+					'roles'                  => [],
+					'global_type'            => '',
+					'role_type'              => '',
+					'allow_to_check_expired' => true,
+				]
+			);
+
+			$password_ids     = array_map( 'absint', $password_ids );
+			$password_ids_str = implode( ', ', $password_ids );
+			$like_where       = '';
+			if ( $args['role_type'] ) {
+				$like_where = $this->generate_where_like_for_roles( $args['roles'], $args['role_type'] );
+			}
+
+			$expired_where = '';
+			if ( $args['allow_to_check_expired'] ) {
+				$expired_where = " AND (expired_date IS NULL OR expired_date > UNIX_TIMESTAMP()) AND (usage_limit IS NULL OR hits_count < usage_limit) ";
+			}
+
+			$query = $this->wpdb->prepare( "
+				SELECT * FROM {$this->tbl_name }
+				WHERE id IN ({$password_ids_str})
+				AND is_activated = 1
+				AND ( campaign_app_type = %s {$like_where})
+				AND post_id = %d
+				{$expired_where}
+				",
+				$args['global_type'],
+				$args['post_id']
+			);
+
+			return $this->wpdb->get_results( $query );
+		}
+
+		/**
+		 * Generate query to get password roles type in DB
+		 *
+		 * @param array  $roles    User roles.
+		 *
+		 * @return string
+		 */
+		private function generate_where_like_for_roles( $roles, $role_type ) {
+			$where_like_string = '';
+			$pcp_role          = $role_type;
+			if ( is_array( $roles ) && count( $roles ) > 0 ) {
+				/**
+				 * Generate roles to string with like condition.
+				 * Example:
+				 *    ['editor,'admin'] to ' OR campaign_app_type LIKE '%editor% OR campaign_app_type LIKE '%admin%'
+				 */
+				$where_like_string = array_reduce(
+					$roles,
+					function ( $carry, $role ) use ( $pcp_role ) {
+						if ( ! empty( $role ) ) {
+							$carry = $carry . "OR campaign_app_type LIKE '%{$pcp_role}{$role};%' OR campaign_app_type LIKE '%{$pcp_role}{$role}' ";
+						}
+
+						return $carry;
+					}, $where_like_string );
+				$where_like_string = ! empty( $where_like_string ) ? $where_like_string : '';
+			}
+
+			return $where_like_string;
 		}
 
 	}

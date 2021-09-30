@@ -18,7 +18,6 @@ $message = array(
 	<td>
 		<p>
 			<label><?php echo esc_html__( $message['label'], $no_reload_page ) ?>
-				<sup class="ppwp-setting-beta">Beta</sup>
 			</label>
 			<?php echo _e( $message['description'], $no_reload_page ) ?>
 		</p>

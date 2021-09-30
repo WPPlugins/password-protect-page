@@ -1048,6 +1048,39 @@ if ( ! class_exists( 'PPW_Password_Services' ) ) {
 		}
 
 		/**
+		 * Check valid master password when user enter.
+		 *
+		 * @param array  $password_info Password information get from database.
+		 * @param array  $current_roles Current user roles.
+		 * @param string $prefix_role   Prefix role.
+		 *
+		 * @return array
+		 */
+		public function validate_password( $password_info, $current_roles, $prefix_role, $global_role ) {
+			$password_types = $password_info->campaign_app_type;
+			$default_values = array(
+				'is_valid' => false,
+				'role'     => '',
+			);
+			// Check with global master password.
+			if ( $global_role === $password_types ) {
+				$default_values['is_valid'] = true;
+
+				return $default_values;
+			}
+			// Check with role master password.
+			$role = $this->get_current_password_role( $current_roles, $password_types, $prefix_role );
+			if ( false !== $role ) {
+				$default_values['is_valid'] = true;
+				$default_values['role']     = $role;
+
+				return $default_values;
+			}
+
+			return $default_values;
+		}
+
+		/**
 		 * Check post type is valid for master password.
 		 *
 		 * @param string $post_id       Post ID.
@@ -1087,6 +1120,26 @@ if ( ! class_exists( 'PPW_Password_Services' ) ) {
 			$type_array = explode( ';', $password_types );
 			foreach ( $type_array as $password_type ) {
 				$role = str_replace( PPW_Constants::PPW_MASTER_ROLE, '', $password_type );
+				if ( in_array( $role, $current_roles, true ) ) {
+					return $role;
+				}
+			}
+
+			return false;
+		}
+
+		/**
+		 * Check password for type is roles.
+		 *
+		 * @param array  $current_roles  List current roles.
+		 * @param string $password_types password type in DB.
+		 *
+		 * @return bool|mixed
+		 */
+		public function get_current_password_role( $current_roles, $password_types, $prefix_role ) {
+			$type_array = explode( ';', $password_types );
+			foreach ( $type_array as $password_type ) {
+				$role = str_replace( $prefix_role, '', $password_type );
 				if ( in_array( $role, $current_roles, true ) ) {
 					return $role;
 				}

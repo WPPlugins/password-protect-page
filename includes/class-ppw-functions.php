@@ -654,3 +654,12 @@ function ppw_get_pcp_post_content_with_third_party( $post, $index ) {
 
 	return false;
 }
+
+function ppw_get_value( $data, $key, $default = '' ) {
+	if ( ! isset( $data[ $key ] ) ) {
+		return $default;
+	}
+
+	return $data[ $key ];
+}
+

@@ -51,8 +51,15 @@ if ( ! class_exists( 'PPW_Partial_Protection_Settings' ) ) {
 					if ( empty( $tab['tab'] ) || empty( $tab['tab_name'] ) ) {
 						continue;
 					}
+
+					if ( isset( $tab['link'] ) ) {
+						$link = $tab['link'];
+					} else {
+						$link = '?page=' . esc_html( PPW_Constants::PCP_PAGE_PREFIX ) . '&tab=' . esc_attr( $tab['tab'] );
+					}
+
 					?>
-					<a href="?page=<?php echo esc_html( PPW_Constants::PCP_PAGE_PREFIX ); ?>&tab=<?php echo esc_attr( $tab['tab'] ); ?>"
+					<a href="<?php echo $link; ?>"
 					   class="nav-tab <?php echo $active_tab === $tab['tab'] ? 'nav-tab-active' : ''; ?>"><?php _e( $tab['tab_name'], 'password-protect-page' ); ?></a>
 				<?php } ?>
 			</h2>

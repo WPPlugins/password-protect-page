@@ -21,25 +21,34 @@
 		id = $this.attr('id'),
 		$input = $('input[data-customize-setting-link="' + id + '"]');
 
-	  tinyMCE.init({
-		menubar: false,
-		selector: '#' + id,
-		setup: function (editor) {
-		  const $wraps = $this.closest('.wp-core-ui.wp-editor-wrap');
-		  if ($wraps.length > 0) {
-			const $wrap = $wraps[0];
-			$($wrap).addClass('tmce-active').removeClass('html-active');
-		  }
-		  $this.css('visibility', 'visible').on('keyup', function () {
-			$input.val($this.val()).trigger('change');
-		  });
-		  editor.on('change', function (e) {
-			editor.save();
-			$input.val(editor.getContent()).trigger('change');
-		  });
-		}
+	  $this.css('visibility', 'visible').on('keyup', function () {
+		$input.val($this.val()).trigger('change');
 	  });
 
+	  if (tinyMCE.get(id)) {
+		const editor = tinyMCE.get(id);
+		editor.on('change', function (e) {
+		  editor.save();
+		  $input.val(editor.getContent()).trigger('change');
+		});
+	  } else {
+		tinyMCE.init({
+		  menubar: false,
+		  selector: '#' + id,
+		  setup: function (editor) {
+			const $wraps = $this.closest('.wp-core-ui.wp-editor-wrap');
+			if ($wraps.length > 0) {
+			  const $wrap = $wraps[0];
+			  $($wrap).addClass('tmce-active').removeClass('html-active');
+			}
+
+			editor.on('change', function (e) {
+			  editor.save();
+			  $input.val(editor.getContent()).trigger('change');
+			});
+		  }
+		});
+	  }
 	});
 
 	$('.customize-control-ppw-presets input[type="radio"]').on('change', function () {

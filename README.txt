@@ -1,10 +1,10 @@
 === WordPress Password Protect Page - PPWP Plugin ===
 Contributors: gaupoit, rexhoang, ppwp, buildwps
 Donate link: https://passwordprotectwp.com/features/?utm_source=wp.org&utm_medium=post&utm_campaign=plugin-link
-Tags: password protect, password, protect page, wordpress protection, password protection
+Tags: password protect, password, restrict content, sitewide, password protection
 Requires at least: 4.7
 Requires PHP: 5.6
-Tested up to: 5.8
+Tested up to: 5.8.1
 Stable tag: 5.4.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -269,6 +269,12 @@ Yes, the Pro version enables you to [automatically password protect child pages]
 N/A
 
 == Changelog ==
+
+= 1.7.9 =
+
+* [Feature] Protect content sections
+* [BugFix] Couldn’t save changes when customizing password forms via WordPress Customizer
+* [Improvement] Remove option “Use Custom Form Action” in the Advanced tab
 
 = 1.7.8 =
 
