@@ -53,8 +53,6 @@ class PPW_Content_Protection {
 		add_filter( 'ppw_shortcode_render_content', array( $this, 'handle_shortcode_with_area' ), 10, 2 );
 		add_filter( 'et_builder_load_actions', array( $this, 'add_action_to_divi' ) );
 		add_filter( 'ppw_pcp_valid_shortcode', array( $this, 'valid_shortcode' ), 10, 2 );
-//		add_filter( 'ppwp_shortcode_enable_page_builder', array( $this, 'maybe_disable_with_divi' ) );
-		add_action( 'wp', array( $this, 'maybe_disable_with_divi' ) );
 		add_action( 'admin_init', array( $this, 'maybe_add_metabox' ) );
 		add_filter( 'ppw_shortcode_unlock_content', array( $this, 'maybe_unlock_content_by_cookie' ), 15, 2 );
 		add_filter( 'ppw_pcp_submenu_add_new_tab', array( $this, 'add_pcp_tab' ), 1000 );
@@ -88,20 +86,6 @@ class PPW_Content_Protection {
 		);
 
 		return $tabs;
-	}
-
-	public function maybe_disable_with_divi() {
-		if ( ! function_exists( 'et_pb_is_pagebuilder_used' ) ) {
-			return;
-		}
-		if ( is_admin() ) {
-			return;
-		}
-		if ( ! et_pb_is_pagebuilder_used() ) {
-			return;
-		}
-
-		add_filter( 'ppwp_shortcode_enable_page_builder', '__return_false' );
 	}
 
 	public function valid_shortcode( $content, $attrs ) {
@@ -509,10 +493,9 @@ class PPW_Content_Protection {
 		<div class="notice">
 			<p>
 				<div>
-					<b>Section Protection</b>
+					<b>Password Protect WordPress: Section Protection</b>
 					<?php echo $button;?>
 				</div>
-				<br/>
 				<a target="_blank" rel="noopener noreferrer"
 				   href="https://passwordprotectwp.com/docs/section-protection/">Protect section of your
 					content</a> by creating section templates below. Add these sections to your content using

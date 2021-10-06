@@ -270,6 +270,10 @@ N/A
 
 == Changelog ==
 
+= 1.7.9.1 =
+
+* [BugFix] Function “Use Shortcode within Page Builder” is not compatible with Divi
+
 = 1.7.9 =
 
 * [Feature] Protect content sections
