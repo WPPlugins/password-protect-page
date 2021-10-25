@@ -9,7 +9,7 @@ $user_meta    = get_user_meta( get_current_user_id(), PPW_Constants::USER_SUBSCR
 		<div style="padding-left: 15px;padding-right: 15px;">
 			<ul style="list-style: disc;">
 				<li>
-					<?php echo __( 'In the upcoming PPWP Lite versions, we will', 'password-protect-page' ); ?>
+					<?php echo __( 'Since version 1.7.10, we will', 'password-protect-page' ); ?>
 						<a target="_blank" style="color: red;" rel="noopener" href="https://passwordprotectwp.com/docs/customize-pcp-form-wordpress-customizer?utm_source=user-website&utm_medium=whats-news&utm_campaign=pda-lite#headline">
 							<?php echo __( 'use &lt;div&gt; tag', 'password-protect-page' ); ?></a>
 					<?php echo __( 'to display the PCP password form headline.', 'password-protect-page' ); ?>

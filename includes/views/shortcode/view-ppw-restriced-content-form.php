@@ -1,6 +1,6 @@
 <div class="[PPW_FORM_CLASS] ppw-pcp-container" id="[PPW_FORM_ID]">
 	<form method="post" autocomplete="off" action="[PPW_CURRENT_URL]" target="_top" class="post-password-form ppw-form ppw-pcp-password-form" data-submit="[PPW_AUTH]">
-		<h3 class="ppw-headline ppw-pcp-pf-headline">[PPWP_FORM_HEADLINE]</h3>
+		<div class="ppw-headline ppw-pcp-pf-headline">[PPWP_FORM_HEADLINE]</div>
 		<div class="ppw-description ppw-pcp-pf-desc">[PPWP_FORM_INSTRUCTIONS]</div>
 		[PPWP_FORM_ABOVE_PASSWORD_INPUT]
 		<p class="ppw-input">

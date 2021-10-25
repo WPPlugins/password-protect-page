@@ -500,6 +500,9 @@ class PPW_Admin {
 		<div class="ppw_setting_page">
 			<?php
 			include PPW_DIR_PATH . 'includes/views/misc/view-ppw-misc.php';
+			if ( ! is_pro_active_and_valid_license() ) {
+				include PPW_DIR_PATH . 'includes/views/sidebar/view-ppw-sidebar.php';
+			}
 			?>
 		</div>
 		<?php
@@ -927,7 +930,7 @@ _end_;
 		wp_send_json(
 			array(
 				'is_error' => isset( $result['error_message'] ) ? true : false,
-				'message'  => isset( $result['error_message'] ) ? isset( $result['error_message'] ) : '',
+				'message'  => isset( $result['error_message'] ) ? $result['error_message'] : '',
 			),
 			isset( $result['error_message'] ) ? 400 : 200
 		);

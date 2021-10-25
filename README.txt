@@ -270,6 +270,12 @@ N/A
 
 == Changelog ==
 
+= 1.7.10 =
+
+* [Improvement] Update GetResponse API to 3.0
+* [Improvement] Change the PCP password form headline from <h3> to the <div> tag
+* [Improvement] Update PPWP settings UI
+
 = 1.7.9.1 =
 
 * [BugFix] Function “Use Shortcode within Page Builder” is not compatible with Divi
