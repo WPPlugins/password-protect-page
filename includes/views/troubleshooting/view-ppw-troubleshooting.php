@@ -176,12 +176,12 @@
                             <li><?php _e( 'Are you using <strong>the latest version</strong> of both Password Protect WordPress (PPWP) Free and Pro?', PPW_Constants::DOMAIN ) ?>
                             </li>
                             <li><?php _e( 'Are you using any caching methods?', PPW_Constants::DOMAIN ) ?></li>
-                            <li style="list-style: none"><?php _e( 'By default, both our Free and Pro version ', PPW_Constants::DOMAIN ) ?>
-                                <a target="_blank" rel="noopener" href="https://passwordprotectwp.com/docs/caching-plugins-cache-servers-integration/">
+                            <li style="list-style: none"><?php _e( 'By default, both our Free and Pro versions ', PPW_Constants::DOMAIN ) ?>
+                                <a target="_blank" rel="noopener" href="https://passwordprotectwp.com/docs/caching-plugins-cache-servers-integration/?utm_source=user-website&utm_medium=settings-troubleshooting-tab&utm_campaign=ppwp-free">
                                     <?php _e( 'work well with popular cache plugins', PPW_Constants::DOMAIN ) ?></a>,
                                     <?php _e( 'including W3 Total Cache, WP Super Cache, and WP Fastest Cache.
                                     If you are using other cache plugins or server caching, please exclude our plugins
-                                    cookies from being cached or ' ) ?><a target="_blank" rel="noopener" href="https://passwordprotectwp.com/support/">
+                                    cookies from being cached or ' ) ?><a target="_blank" rel="noopener" href="https://passwordprotectwp.com/support/?utm_source=user-website&utm_medium=settings-troubleshooting-tab&utm_campaign=ppwp-free">
                                     <?php _e( 'contact us for support', PPW_Constants::DOMAIN ) ?></a>.
                             </li>
                         </ul>
@@ -199,7 +199,7 @@
                 <td>
                     <div class="ppw-collapse-question">
                         <div class="ppw-collapse-title">
-                            <?php _e( 'What if I want to show Excerpt & Featured image of protected content?', PPW_Constants::DOMAIN ) ?>
+                            <?php _e( 'What if I want to show excerpts & featured images of protected content?' , PPW_Constants::DOMAIN ) ?>
                         </div>
                         <div class="ppw-collapse-content">
                             <p><?php _e( 'Available on PPWP Pro. You will need to modfiy your child theme code with our Free version.', PPW_Constants::DOMAIN ) ?>

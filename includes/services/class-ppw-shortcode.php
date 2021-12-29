@@ -49,24 +49,26 @@ if ( ! class_exists( 'PPW_Shortcode' ) ) {
 			$this->attributes = apply_filters(
 				PPW_Constants::HOOK_SHORT_CODE_ATTRS,
 				array(
-					'passwords'          => '',
-					'headline'           => PPW_Constants::DEFAULT_SHORTCODE_HEADLINE,
-					'description'        => PPW_Constants::DEFAULT_SHORTCODE_DESCRIPTION,
-					'id'                 => '',
-					'class'              => '',
-					'placeholder'        => '',
-					'button'             => PPW_Constants::DEFAULT_SHORTCODE_BUTTON,
-					'whitelisted_roles'  => '',
-					'group'              => '',
-					'label'              => PPW_Constants::DEFAULT_SHORTCODE_LABEL,
-					'error_msg'          => PPW_Constants::DEFAULT_SHORTCODE_ERROR_MSG,
-					'loading'            => PPW_Constants::DEFAULT_SHORTCODE_LOADING,
-					'on'                 => '',
-					'off'                => '',
-					'acf_field'          => '',
-					'show_password'      => PPW_Constants::DEFAULT_SHORTCODE_SHOW_PASSWORD,
-					'show_password_text' => PPW_Constants::DEFAULT_SHORTCODE_SHOW_PASSWORD_TEXT,
-					'section'            => 0,
+					'passwords'          		=> '',
+					'headline'           		=> PPW_Constants::DEFAULT_SHORTCODE_HEADLINE,
+					'description'        		=> PPW_Constants::DEFAULT_SHORTCODE_DESCRIPTION,
+					'id'                 		=> '',
+					'class'              		=> '',
+					'placeholder'        		=> '',
+					'button'             		=> PPW_Constants::DEFAULT_SHORTCODE_BUTTON,
+					'whitelisted_roles'  		=> '',
+					'group'              		=> '',
+					'label'              		=> PPW_Constants::DEFAULT_SHORTCODE_LABEL,
+					'error_msg'          		=> PPW_Constants::DEFAULT_SHORTCODE_ERROR_MSG,
+					'loading'            		=> PPW_Constants::DEFAULT_SHORTCODE_LOADING,
+					'on'                 		=> '',
+					'off'                		=> '',
+					'acf_field'          		=> '',
+					'show_password'      		=> PPW_Constants::DEFAULT_SHORTCODE_SHOW_PASSWORD,
+					'show_password_text' 		=> PPW_Constants::DEFAULT_SHORTCODE_SHOW_PASSWORD_TEXT,
+					'section'            		=> 0,
+					'desc_above_btn' 			=> PPW_Constants::DEFAULT_SHORTCODE_DESC_ABOVE_PWD_BTN,
+					'desc_below_form' 			=> PPW_Constants::DEFAULT_SHORTCODE_DESC_BELOW_PWD_FORM,
 				)
 			);
 
@@ -440,6 +442,11 @@ if ( ! class_exists( 'PPW_Shortcode' ) ) {
 				$checkbox = '<label class="ppw-pcp-checkbox-label"><input class="ppw-pcp-checkbox" type="checkbox" /> ' . _x( $this->massage_attributes( $attrs['show_password_text'] ), PPW_Constants::CONTEXT_PCP_PASSWORD_FORM, 'password-protect-page' ) . '</label>';
 			}
 
+			$desc_above_btn = '';
+			if ( wp_validate_boolean( $attrs['desc_above_btn'] ) ) {
+				$desc_above_btn = '<span class="ppw-pcp-pf-desc-above-btn">'._x( $this->massage_attributes( $attrs['desc_above_btn'] ), PPW_Constants::CONTEXT_PCP_PASSWORD_FORM, 'password-protect-page' ).'</span>';
+			}
+
 			ob_start();
 			include apply_filters(
 				PPW_Constants::HOOK_SHORT_CODE_TEMPLATE,
@@ -461,6 +468,8 @@ if ( ! class_exists( 'PPW_Shortcode' ) ) {
 				PPW_Constants::SHORTCODE_ABOVE_PASSWORD_INPUT => apply_filters( 'ppw_pcp_above_password_field', '', $attrs ),
 				PPW_Constants::SHORTCODE_BELOW_PASSWORD_INPUT => apply_filters( 'ppw_pcp_below_password_field', '', $attrs ),
 				PPW_Constants::SHORT_CODE_FORM_ERROR_MESSAGE  => '',
+				PPW_Constants::SHORTCODE_DESC_ABOVE_BTN       => $desc_above_btn,
+				PPW_Constants::SHORTCODE_DESC_BELOW_FORM	  => _x( $this->massage_attributes( $attrs['desc_below_form'] ), PPW_Constants::CONTEXT_PCP_PASSWORD_FORM, 'password-protect-page' ),
 				'[PPW_PAGE]'                                  => $number,
 				'[PPW_CHECKBOX]'                              => $checkbox,
 				'[PPW_BUTTON_LOADING]'                        => esc_attr_x( $attrs['loading'], PPW_Constants::CONTEXT_PCP_PASSWORD_FORM, 'password-protect-page' ),

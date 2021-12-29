@@ -496,6 +496,14 @@ class PPW_Admin {
 	 * Render Advanced tab
 	 */
 	public function ppw_free_render_content_misc() {
+		$misc_options = get_option( PPW_Constants::MISC_OPTIONS , false );
+		if ( !$misc_options ) {
+			update_option( PPW_Constants::MISC_OPTIONS, wp_json_encode(array(PPW_Constants::USE_CUSTOM_FORM_ACTION => true)));
+		} else if ( !ppw_core_get_setting_type_bool_by_option_name( PPW_Constants::USE_CUSTOM_FORM_ACTION, PPW_Constants::MISC_OPTIONS ) ) {
+			$data = json_decode($misc_options);
+			$data->wpp_use_custom_form_action = true;
+			update_option( PPW_Constants::MISC_OPTIONS,  wp_json_encode( $data ) );
+		}
 		?>
 		<div class="ppw_setting_page">
 			<?php
@@ -662,6 +670,18 @@ class PPW_Admin {
 	 * Update category settings.
 	 */
 	public function ppw_free_update_category_settings() {
+		if ( isset($_REQUEST["settings"]) && $_REQUEST["settings"]['ppwp_is_protect_category'] === 'false' ) {
+			$data = get_option( PPW_Category_Service::OPTION_NAME , false );
+			if ($data) {
+				$data = json_decode($data);
+				$data->ppwp_is_protect_category = false;
+				update_option( PPW_Category_Service::OPTION_NAME, wp_json_encode( $data ));
+			} else {
+				update_option( PPW_Category_Service::OPTION_NAME, wp_json_encode( array( 'ppwp_is_protect_category' => false ) ));
+			}
+			
+			return wp_die( true );
+		}
 
 		$setting_keys = apply_filters('ppw_category_keys', array(
 			'ppwp_is_protect_category',
@@ -1049,5 +1069,13 @@ _end_;
 		$password_form .= sprintf('<div class="ppw-ppf-desc-below">%s</div>', $below_desc);
 
 		return $password_form;
+	}
+
+	public function handle_plugin_links( $links ) {
+		$setting_url = esc_url( admin_url( 'admin.php?page=' . PPW_Constants::MENU_NAME ) );
+		$plugin_link = '<a href="' . $setting_url . '">' . __( 'Settings', PPW_Constants::DOMAIN ) . '</a>';
+		array_unshift( $links, $plugin_link );
+
+		return $links;
 	}
 }

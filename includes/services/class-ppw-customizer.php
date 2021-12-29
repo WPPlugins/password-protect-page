@@ -108,7 +108,7 @@ if ( ! class_exists( 'PPW_Customizer_Service' ) ) {
 			$wp_customize->add_control(
 				'ppwp_form_instructions_below_text_font_size_control',
 				array(
-					'label'       => __( 'Description Font Size', 'password-protect-page' ),
+					'label'       => __( 'Font Size', 'password-protect-page' ),
 					'description' => __( 'Font size in px', 'password-protect-page' ),
 					'section'     => 'ppwp_form_instructions',
 					'settings'    => 'ppwp_form_instructions_below_text_font_size',
@@ -121,7 +121,7 @@ if ( ! class_exists( 'PPW_Customizer_Service' ) ) {
 			$wp_customize->add_control(
 				'ppwp_form_instructions_below_text_font_weight_control',
 				array(
-					'label'    => __( 'Description Font Weight', 'password-protect-page' ),
+					'label'    => __( 'Font Weight', 'password-protect-page' ),
 					'section'  => 'ppwp_form_instructions',
 					'settings' => 'ppwp_form_instructions_below_text_font_weight',
 					'type'     => 'number',
@@ -135,7 +135,7 @@ if ( ! class_exists( 'PPW_Customizer_Service' ) ) {
 					$wp_customize,
 					'ppwp_form_instructions_below_text_color_control',
 					array(
-						'label'    => __( 'Description Text Color', 'password-protect-page' ),
+						'label'    => __( 'Text Color', 'password-protect-page' ),
 						'section'  => 'ppwp_form_instructions',
 						'settings' => 'ppwp_form_instructions_below_text_color',
 					)
@@ -168,7 +168,7 @@ if ( ! class_exists( 'PPW_Customizer_Service' ) ) {
 
 			$wp_customize->add_panel( 'ppwp',
 				array(
-					'priority'       => 999,
+					'priority'       => 9970,
 					'capability'     => 'edit_theme_options',
 					'theme_supports' => '',
 					'title'          => __( 'PPWP Single Password Form', 'password-protect-page' ),
@@ -269,7 +269,7 @@ if ( ! class_exists( 'PPW_Customizer_Service' ) ) {
 				'default' => PPW_Constants::DEFAULT_HEADLINE_FONT_SIZE,
 			) );
 			$wp_customize->add_control( 'ppwp_form_instructions_headline_font_size_control', array(
-				'label'       => __( 'Headline Font Size', 'password-protect-page' ),
+				'label'       => __( 'Font Size', 'password-protect-page' ),
 				'description' => __( 'Font size in px', 'password-protect-page' ),
 				'section'     => 'ppwp_form_instructions',
 				'settings'    => 'ppwp_form_instructions_headline_font_size',
@@ -281,7 +281,7 @@ if ( ! class_exists( 'PPW_Customizer_Service' ) ) {
 				'default' => PPW_Constants::DEFAULT_HEADLINE_FONT_WEIGHT,
 			) );
 			$wp_customize->add_control( 'ppwp_form_instructions_headline_font_weight_control', array(
-				'label'    => __( 'Headline Font Weight', 'password-protect-page' ),
+				'label'    => __( 'Font Weight', 'password-protect-page' ),
 				'section'  => 'ppwp_form_instructions',
 				'settings' => 'ppwp_form_instructions_headline_font_weight',
 				'type'     => 'number',
@@ -296,7 +296,7 @@ if ( ! class_exists( 'PPW_Customizer_Service' ) ) {
 				new \WP_Customize_Color_Control(
 					$wp_customize,
 					'ppwp_form_instructions_headline_color_control', array(
-					'label'    => __( 'Headline Color', 'password-protect-page' ),
+					'label'    => __( 'Text Color', 'password-protect-page' ),
 					'section'  => 'ppwp_form_instructions',
 					'settings' => 'ppwp_form_instructions_headline_color',
 				) )
@@ -338,7 +338,7 @@ if ( ! class_exists( 'PPW_Customizer_Service' ) ) {
 				'default' => PPW_Constants::DEFAULT_TEXT_FONT_SIZE,
 			) );
 			$wp_customize->add_control( 'ppwp_form_instructions_text_font_size_control', array(
-				'label'       => __( 'Description Font Size', 'password-protect-page' ),
+				'label'       => __( 'Font Size', 'password-protect-page' ),
 				'description' => __( 'Font size in px', 'password-protect-page' ),
 				'section'     => 'ppwp_form_instructions',
 				'settings'    => 'ppwp_form_instructions_text_font_size',
@@ -350,7 +350,7 @@ if ( ! class_exists( 'PPW_Customizer_Service' ) ) {
 				'default' => PPW_Constants::DEFAULT_TEXT_FONT_WEIGHT,
 			) );
 			$wp_customize->add_control( 'ppwp_form_instructions_text_font_weight_control', array(
-				'label'    => __( 'Description Font Weight', 'password-protect-page' ),
+				'label'    => __( 'Font Weight', 'password-protect-page' ),
 				'section'  => 'ppwp_form_instructions',
 				'settings' => 'ppwp_form_instructions_text_font_weight',
 				'type'     => 'number',
@@ -365,7 +365,7 @@ if ( ! class_exists( 'PPW_Customizer_Service' ) ) {
 				new \WP_Customize_Color_Control(
 					$wp_customize,
 					'ppwp_form_instructions_text_color_control', array(
-					'label'    => __( 'Description Text Color', 'password-protect-page' ),
+					'label'    => __( 'Text Color', 'password-protect-page' ),
 					'section'  => 'ppwp_form_instructions',
 					'settings' => 'ppwp_form_instructions_text_color',
 				) )
@@ -404,7 +404,7 @@ if ( ! class_exists( 'PPW_Customizer_Service' ) ) {
 				'default' => PPW_Constants::DEFAULT_TEXT_FONT_SIZE,
 			) );
 			$wp_customize->add_control( 'ppwp_form_instructions_password_label_font_size_control', array(
-				'label'       => __( 'Label Font Size', 'password-protect-page' ),
+				'label'       => __( 'Font Size', 'password-protect-page' ),
 				'description' => __( 'Font size in px', 'password-protect-page' ),
 				'section'     => 'ppwp_form_instructions',
 				'settings'    => 'ppwp_form_instructions_password_label_font_size',
@@ -416,7 +416,7 @@ if ( ! class_exists( 'PPW_Customizer_Service' ) ) {
 				'default' => PPW_Constants::DEFAULT_TEXT_FONT_WEIGHT,
 			) );
 			$wp_customize->add_control( 'ppwp_form_instructions_password_label_font_weight_control', array(
-				'label'    => __( 'Label Font Weight', 'password-protect-page' ),
+				'label'    => __( 'Font Weight', 'password-protect-page' ),
 				'section'  => 'ppwp_form_instructions',
 				'settings' => 'ppwp_form_instructions_password_label_font_weight',
 				'type'     => 'number',
@@ -431,7 +431,7 @@ if ( ! class_exists( 'PPW_Customizer_Service' ) ) {
 				new \WP_Customize_Color_Control(
 					$wp_customize,
 					'ppwp_form_instructions_password_label_color_control', array(
-					'label'    => __( 'Label Text Color', 'password-protect-page' ),
+					'label'    => __( 'Text Color', 'password-protect-page' ),
 					'section'  => 'ppwp_form_instructions',
 					'settings' => 'ppwp_form_instructions_password_label_color',
 				) )
@@ -492,7 +492,7 @@ if ( ! class_exists( 'PPW_Customizer_Service' ) ) {
 
 			/* form error message section */
 			$wp_customize->add_section( 'ppwp_form_error_message', array(
-				'title'    => __( 'Error Message', 'password-protect-page' ),
+				'title'    => __( 'Error Messages', 'password-protect-page' ),
 				'panel'    => 'ppwp',
 				'priority' => 200,
 			) );
@@ -507,7 +507,7 @@ if ( ! class_exists( 'PPW_Customizer_Service' ) ) {
 					$wp_customize,
 					'ppwp_form_error_message_text',
 					array(
-						'label'    => __( 'Error Message', 'password-protect-page' ),
+						'label'    => __( 'Wrong Password Message', 'password-protect-page' ),
 						'section'  => 'ppwp_form_error_message',
 						'settings' => 'ppwp_form_error_message_text',
 						'type'     => 'textarea',

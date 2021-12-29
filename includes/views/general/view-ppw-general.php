@@ -30,8 +30,8 @@
 			<td>
 				<?php
 				$link_error_message = sprintf(
-					'<a target="_blank" rel="noopener" href="%s">error message and password form</a>',
-					'https://passwordprotectwp.com/customize-password-form-wordpress-customizer/'
+					'<a target="_blank" rel="noopener" href="%s">error message & password form</a>',
+					'https://passwordprotectwp.com/customize-password-form-wordpress-customizer/?utm_source=user-website&utm_medium=settings-general-tab&utm_campaign=ppwp-free'
 				);
 				$link_customizer    = sprintf(
 					'<a target="_blank" rel="noopener" href="%s">WordPress Customizer</a>',
@@ -39,7 +39,7 @@
 				);
 				$form_message       = sprintf(
 					// translators: %s: Link to documentation.
-					esc_html__( 'Customize the default %1$s including its headline, description and button under %2$s.', 'password-protect-page' ),
+					esc_html__( 'Customize the default %1$s including headline, description and button under %2$s.', 'password-protect-page' ),
 					$link_error_message,
 					$link_customizer
 				);

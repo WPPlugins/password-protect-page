@@ -48,15 +48,17 @@ if ( ! class_exists( 'PPW_Customizer_PCP' ) ) {
 		 * @return array
 		 */
 		public function load_customizer_attributes( $attrs ) {
-			$attrs['headline']           = get_theme_mod( 'ppwp_pcp_form_headline', PPW_Constants::DEFAULT_SHORTCODE_HEADLINE );
-			$attrs['description']        = get_theme_mod( 'ppwp_pcp_form_description', PPW_Constants::DEFAULT_SHORTCODE_DESCRIPTION );
-			$attrs['label']              = get_theme_mod( 'ppwp_pcp_form_label', PPW_Constants::DEFAULT_SHORTCODE_LABEL );
-			$attrs['placeholder']        = get_theme_mod( 'ppwp_pcp_form_placeholder', '' );
-			$attrs['error_msg']          = get_theme_mod( 'ppwp_pcp_err_msg_text', PPW_Constants::DEFAULT_SHORTCODE_ERROR_MSG );
-			$attrs['button']             = get_theme_mod( 'ppwp_pcp_button_text', PPW_Constants::DEFAULT_SHORTCODE_BUTTON );
-			$attrs['loading']            = get_theme_mod( 'ppwp_pcp_button_loading_text', PPW_Constants::DEFAULT_SHORTCODE_LOADING );
-			$attrs['show_password']      = get_theme_mod( 'ppwp_pcp_form_is_show_password', PPW_Constants::DEFAULT_SHORTCODE_SHOW_PASSWORD );
-			$attrs['show_password_text'] = get_theme_mod( 'ppwp_pcp_form_show_password_text', PPW_Constants::DEFAULT_SHORTCODE_SHOW_PASSWORD_TEXT );
+			$attrs['headline']           		= get_theme_mod( 'ppwp_pcp_form_headline', PPW_Constants::DEFAULT_SHORTCODE_HEADLINE );
+			$attrs['description']        		= get_theme_mod( 'ppwp_pcp_form_description', PPW_Constants::DEFAULT_SHORTCODE_DESCRIPTION );
+			$attrs['label']              		= get_theme_mod( 'ppwp_pcp_form_label', PPW_Constants::DEFAULT_SHORTCODE_LABEL );
+			$attrs['placeholder']        		= get_theme_mod( 'ppwp_pcp_form_placeholder', '' );
+			$attrs['error_msg']          		= get_theme_mod( 'ppwp_pcp_err_msg_text', PPW_Constants::DEFAULT_SHORTCODE_ERROR_MSG );
+			$attrs['button']             		= get_theme_mod( 'ppwp_pcp_button_text', PPW_Constants::DEFAULT_SHORTCODE_BUTTON );
+			$attrs['loading']            		= get_theme_mod( 'ppwp_pcp_button_loading_text', PPW_Constants::DEFAULT_SHORTCODE_LOADING );
+			$attrs['show_password']      		= get_theme_mod( 'ppwp_pcp_form_is_show_password', PPW_Constants::DEFAULT_SHORTCODE_SHOW_PASSWORD );
+			$attrs['show_password_text'] 		= get_theme_mod( 'ppwp_pcp_form_show_password_text', PPW_Constants::DEFAULT_SHORTCODE_SHOW_PASSWORD_TEXT );
+			// $attrs['desc_above_btn'] 			= get_theme_mod( 'ppwp_pcp_description_above_btn', PPW_Constants::DEFAULT_SHORTCODE_DESC_ABOVE_PWD_BTN );
+			$attrs['desc_below_form'] 			= get_theme_mod( 'ppwp_pcp_description_below_form', PPW_Constants::DEFAULT_SHORTCODE_DESC_BELOW_PWD_FORM );
 
 			return $attrs;
 		}
@@ -100,7 +102,7 @@ if ( ! class_exists( 'PPW_Customizer_PCP' ) ) {
 			$wp_customize->add_panel(
 				self::PANEL,
 				array(
-					'priority'       => 1010,
+					'priority'       => 9990,
 					'capability'     => 'edit_theme_options',
 					'theme_supports' => '',
 					'title'          => __( 'PPWP Partial Protection Form', 'password-protect-page' ),
@@ -214,7 +216,7 @@ if ( ! class_exists( 'PPW_Customizer_PCP' ) ) {
 				'default' => PPW_Constants::DEFAULT_HEADLINE_FONT_SIZE,
 			) );
 			$wp_customize->add_control( 'ppwp_pcp_form_headline_font_size_control', array(
-				'label'       => __( 'Headline Font Size', 'password-protect-page' ),
+				'label'       => __( 'Font Size', 'password-protect-page' ),
 				'description' => __( 'Font size in px', 'password-protect-page' ),
 				'section'     => self::GENERAL_SECTION,
 				'settings'    => 'ppwp_pcp_form_headline_font_size',
@@ -226,7 +228,7 @@ if ( ! class_exists( 'PPW_Customizer_PCP' ) ) {
 				'default' => PPW_Constants::DEFAULT_HEADLINE_FONT_WEIGHT,
 			) );
 			$wp_customize->add_control( 'ppwp_pcp_form_headline_font_weight_control', array(
-				'label'    => __( 'Headline Font Weight', 'password-protect-page' ),
+				'label'    => __( 'Font Weight', 'password-protect-page' ),
 				'section'  => self::GENERAL_SECTION,
 				'settings' => 'ppwp_pcp_form_headline_font_weight',
 				'type'     => 'number',
@@ -240,7 +242,7 @@ if ( ! class_exists( 'PPW_Customizer_PCP' ) ) {
 				new \WP_Customize_Color_Control(
 					$wp_customize,
 					'ppwp_pcp_form_headline_color_control', array(
-					'label'    => __( 'Headline Color', 'password-protect-page' ),
+					'label'    => __( 'Text Color', 'password-protect-page' ),
 					'section'  => self::GENERAL_SECTION,
 					'settings' => 'ppwp_pcp_form_headline_color',
 					'priority' => 90,
@@ -281,7 +283,7 @@ if ( ! class_exists( 'PPW_Customizer_PCP' ) ) {
 				'default' => PPW_Constants::DEFAULT_TEXT_FONT_SIZE,
 			) );
 			$wp_customize->add_control( 'ppwp_pcp_form_description_font_size_control', array(
-				'label'       => __( 'Description Font Size', 'password-protect-page' ),
+				'label'       => __( 'Font Size', 'password-protect-page' ),
 				'description' => __( 'Font size in px', 'password-protect-page' ),
 				'section'     => self::GENERAL_SECTION,
 				'settings'    => 'ppwp_pcp_form_description_font_size',
@@ -293,7 +295,7 @@ if ( ! class_exists( 'PPW_Customizer_PCP' ) ) {
 				'default' => PPW_Constants::DEFAULT_TEXT_FONT_WEIGHT,
 			) );
 			$wp_customize->add_control( 'ppwp_pcp_form_description_font_weight_control', array(
-				'label'    => __( 'Description Font Weight', 'password-protect-page' ),
+				'label'    => __( 'Font Weight', 'password-protect-page' ),
 				'section'  => self::GENERAL_SECTION,
 				'settings' => 'ppwp_pcp_form_description_font_weight',
 				'type'     => 'number',
@@ -307,12 +309,149 @@ if ( ! class_exists( 'PPW_Customizer_PCP' ) ) {
 				new \WP_Customize_Color_Control(
 					$wp_customize,
 					'ppwp_pcp_form_description_color_control', array(
-					'label'    => __( 'Description Text Color', 'password-protect-page' ),
+					'label'    => __( 'Text Color', 'password-protect-page' ),
 					'section'  => self::GENERAL_SECTION,
 					'settings' => 'ppwp_pcp_form_description_color',
 					'priority' => 140,
 				) )
 			);
+
+			$wp_customize->add_setting( 'ppwp_pcp_form_desc_title' );
+			$wp_customize->add_control(
+				new PPW_Title_Group_Control(
+					$wp_customize,
+					'ppwp_pcp_form_desc_title',
+					array(
+						'label'    => __( 'Description Below Form', 'password-protect-page' ),
+						'section'  => 'ppwp_pcp_form',
+						'settings' => 'ppwp_pcp_form_desc_title',
+						'type'     => 'control_title',
+						'priority' => 145,
+					)
+				)
+			);
+
+			$wp_customize->add_setting( 'ppwp_pcp_description_below_form', array(
+				'default' => PPW_Constants::DEFAULT_SHORTCODE_DESC_BELOW_PWD_FORM,
+			) );
+			$wp_customize->add_control( 
+				new PPW_Text_Editor_Custom_Control(
+				$wp_customize,
+				'ppwp_pcp_description_below_form', array(
+					'label'    => __( 'Description', 'password-protect-page' ),
+					'section'  => self::GENERAL_SECTION,
+					'settings' => 'ppwp_pcp_description_below_form',
+					'type'     => 'textarea',
+					'priority' => 146,
+				)
+			) );
+
+			$wp_customize->add_setting( 'ppwp_pcp_form_description_below_form_font_size', array(
+				'default' => PPW_Constants::DEFAULT_TEXT_FONT_SIZE,
+			) );
+			$wp_customize->add_control( 'ppwp_pcp_form_description_below_form_font_size_control', array(
+				'label'       => __( 'Font Size', 'password-protect-page' ),
+				'description' => __( 'Font size in px', 'password-protect-page' ),
+				'section'     => self::GENERAL_SECTION,
+				'settings'    => 'ppwp_pcp_form_description_below_form_font_size',
+				'type'        => 'number',
+				'priority'    => 147,
+			) );
+
+			$wp_customize->add_setting( 'ppwp_pcp_form_description_below_form_font_weight', array(
+				'default' => PPW_Constants::DEFAULT_TEXT_FONT_WEIGHT,
+			) );
+			$wp_customize->add_control( 'ppwp_pcp_form_description_below_form_font_weight_control', array(
+				'label'    => __( 'Font Weight', 'password-protect-page' ),
+				'section'  => self::GENERAL_SECTION,
+				'settings' => 'ppwp_pcp_form_description_below_form_font_weight',
+				'type'     => 'number',
+				'priority' => 148,
+			) );
+
+			$wp_customize->add_setting( 'ppwp_pcp_form_description_below_form_color', array(
+				'default' => PPW_Constants::DEFAULT_TEXT_FONT_COLOR,
+			) );
+			$wp_customize->add_control(
+				new \WP_Customize_Color_Control(
+					$wp_customize,
+					'ppwp_pcp_form_description_below_form_color_control', array(
+					'label'    => __( 'Text Color', 'password-protect-page' ),
+					'section'  => self::GENERAL_SECTION,
+					'settings' => 'ppwp_pcp_form_description_below_form_color',
+					'priority' => 149,
+				) )
+			);
+
+			// $wp_customize->add_setting( 'ppwp_pcp_desc_above_btn' );
+			// $wp_customize->add_control(
+			// 	new PPW_Title_Group_Control(
+			// 		$wp_customize,
+			// 		'ppwp_pcp_desc_above_btn',
+			// 		array(
+			// 			'label'    => __( 'Description Above Button', 'password-protect-page' ),
+			// 			'section'  => 'ppwp_pcp_form',
+			// 			'settings' => 'ppwp_pcp_desc_above_btn',
+			// 			'type'     => 'control_title',
+			// 			'priority' => 150,
+			// 		)
+			// 	)
+			// );
+
+
+			// $wp_customize->add_setting( 'ppwp_pcp_description_above_btn', array(
+			// 	'default' => PPW_Constants::DEFAULT_SHORTCODE_DESC_ABOVE_PWD_BTN,
+			// ) );
+			// $wp_customize->add_control(
+			// 	new PPW_Text_Editor_Custom_Control(
+			// 		$wp_customize,
+			// 		'ppwp_pcp_description_above_btn',
+			// 		array(
+			// 			'label'    => __( 'Description', 'password-protect-page' ),
+			// 			'section'  => self::GENERAL_SECTION,
+			// 			'settings' => 'ppwp_pcp_description_above_btn',
+			// 			'type'     => 'textarea',
+			// 			'priority' => 152,
+			// 		)
+			// 	)
+			// );
+
+			// $wp_customize->add_setting( 'ppwp_pcp_form_description_above_btn_font_size', array(
+			// 	'default' => PPW_Constants::DEFAULT_TEXT_FONT_SIZE,
+			// ) );
+			// $wp_customize->add_control( 'ppwp_pcp_form_description_above_btn_font_size_control', array(
+			// 	'label'       => __( 'Font Size', 'password-protect-page' ),
+			// 	'description' => __( 'Font size in px', 'password-protect-page' ),
+			// 	'section'     => self::GENERAL_SECTION,
+			// 	'settings'    => 'ppwp_pcp_form_description_above_btn_font_size',
+			// 	'type'        => 'number',
+			// 	'priority'    => 153,
+			// ) );
+
+			// $wp_customize->add_setting( 'ppwp_pcp_form_description_above_btn_font_weight', array(
+			// 	'default' => PPW_Constants::DEFAULT_TEXT_FONT_WEIGHT,
+			// ) );
+			// $wp_customize->add_control( 'ppwp_pcp_form_description_above_btn_font_weight_control', array(
+			// 	'label'    => __( 'Font Weight', 'password-protect-page' ),
+			// 	'section'  => self::GENERAL_SECTION,
+			// 	'settings' => 'ppwp_pcp_form_description_above_btn_font_weight',
+			// 	'type'     => 'number',
+			// 	'priority' => 154,
+			// ) );
+
+			// $wp_customize->add_setting( 'ppwp_pcp_form_description_above_btn_color', array(
+			// 	'default' => PPW_Constants::DEFAULT_TEXT_FONT_COLOR,
+			// ) );
+			// $wp_customize->add_control(
+			// 	new \WP_Customize_Color_Control(
+			// 		$wp_customize,
+			// 		'ppwp_pcp_form_description_above_btn_color_control', array(
+			// 		'label'    => __( 'Text Color', 'password-protect-page' ),
+			// 		'section'  => self::GENERAL_SECTION,
+			// 		'settings' => 'ppwp_pcp_form_description_above_btn_color',
+			// 		'priority' => 155,
+			// 	) )
+			// );
 
 			$wp_customize->add_setting( 'ppwp_pcp_form_label_title' );
 			$wp_customize->add_control(
@@ -324,7 +463,7 @@ if ( ! class_exists( 'PPW_Customizer_PCP' ) ) {
 						'section'  => 'ppwp_pcp_form',
 						'settings' => 'ppwp_pcp_form_label_title',
 						'type'     => 'control_title',
-						'priority' => 150,
+						'priority' => 159,
 					)
 				)
 			);
@@ -344,7 +483,7 @@ if ( ! class_exists( 'PPW_Customizer_PCP' ) ) {
 				'default' => PPW_Constants::DEFAULT_TEXT_FONT_SIZE,
 			) );
 			$wp_customize->add_control( 'ppwp_pcp_form_label_font_size_control', array(
-				'label'       => __( 'Label Font Size', 'password-protect-page' ),
+				'label'       => __( 'Font Size', 'password-protect-page' ),
 				'description' => __( 'Font size in px', 'password-protect-page' ),
 				'section'     => 'ppwp_pcp_form',
 				'settings'    => 'ppwp_pcp_form_label_font_size',
@@ -356,7 +495,7 @@ if ( ! class_exists( 'PPW_Customizer_PCP' ) ) {
 				'default' => PPW_Constants::DEFAULT_TEXT_FONT_WEIGHT,
 			) );
 			$wp_customize->add_control( 'ppwp_pcp_form_label_font_weight_control', array(
-				'label'    => __( 'Label Font Weight', 'password-protect-page' ),
+				'label'    => __( 'Font Weight', 'password-protect-page' ),
 				'section'  => 'ppwp_pcp_form',
 				'settings' => 'ppwp_pcp_form_label_font_weight',
 				'type'     => 'number',
@@ -371,7 +510,7 @@ if ( ! class_exists( 'PPW_Customizer_PCP' ) ) {
 				new \WP_Customize_Color_Control(
 					$wp_customize,
 					'ppwp_pcp_form_label_color_control', array(
-					'label'    => __( 'Label Text Color', 'password-protect-page' ),
+					'label'    => __( 'Text Color', 'password-protect-page' ),
 					'section'  => 'ppwp_pcp_form',
 					'settings' => 'ppwp_pcp_form_label_color',
 					'priority' => 190,
@@ -451,7 +590,7 @@ if ( ! class_exists( 'PPW_Customizer_PCP' ) ) {
 					$wp_customize,
 					'ppwp_pcp_err_msg_text',
 					array(
-						'label'    => __( 'Error Message', 'password-protect-page' ),
+						'label'    => __( 'Wrong Password Message', 'password-protect-page' ),
 						'section'  => self::ERR_MSG_SECTION,
 						'settings' => 'ppwp_pcp_err_msg_text',
 						'type'     => 'textarea',
@@ -623,6 +762,16 @@ if ( ! class_exists( 'PPW_Customizer_PCP' ) ) {
 				font-size: " . get_theme_mod( 'ppwp_pcp_form_description_font_size', PPW_Constants::DEFAULT_TEXT_FONT_SIZE ) . "px!important;
 				font-weight: " . get_theme_mod( 'ppwp_pcp_form_description_font_weight', PPW_Constants::DEFAULT_TEXT_FONT_WEIGHT ) . "!important;
 				color: " . get_theme_mod( 'ppwp_pcp_form_description_color', PPW_Constants::DEFAULT_TEXT_FONT_COLOR ) . "!important;
+			}
+
+			.ppw-pcp-pf-desc-above-btn {
+				display: block;
+			}
+
+			.ppw-pcp-pf-desc-below-form {
+				font-size: " . get_theme_mod( 'ppwp_pcp_form_description_below_form_font_size', PPW_Constants::DEFAULT_TEXT_FONT_SIZE ) . "px!important;
+				font-weight: " . get_theme_mod( 'ppwp_pcp_form_description_below_form_font_weight', PPW_Constants::DEFAULT_TEXT_FONT_WEIGHT ) . "!important;
+				color: " . get_theme_mod( 'ppwp_pcp_form_description_below_form_color', PPW_Constants::DEFAULT_TEXT_FONT_COLOR ) . "!important;
 			}
 
 			.ppw-input label.ppw-pcp-password-label {

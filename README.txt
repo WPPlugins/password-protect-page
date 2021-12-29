@@ -4,7 +4,7 @@ Donate link: https://passwordprotectwp.com/features/?utm_source=wp.org&utm_mediu
 Tags: password protect, password, restrict content, sitewide, password protection
 Requires at least: 4.7
 Requires PHP: 5.6
-Tested up to: 5.8.1
+Tested up to: 5.8.2
 Stable tag: 5.4.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -17,7 +17,7 @@ Password Protect WordPress (PPWP) plugin offers a powerful and **all-in-one solu
 
 Whether you want to password protect WordPress categories, WooCommerce products, a few posts, or your entire website, PPWP plugin will help you do so with ease.
 
-This plugin does not protect images or uploaded files so if you attach the media files to the protected pages or posts, they are still accessible to anyone with the link. Use [Prevent Direct Access (PDA) Gold](https://preventdirectaccess.com/features/?utm_source=wp.org&utm_medium=ref-link&utm_campaign=password-protect-page-lite) to block their direct file URL access.
+This plugin does not protect images or uploaded files so if you attach the media files to the protected pages or posts, they are still accessible to anyone with the link. Use [Prevent Direct Access (PDA) Gold](https://preventdirectaccess.com/features/?utm_source=wp.org&utm_medium=pda-gold-link&utm_campaign=ppwp-free) to block their direct file URL access.
 
 Please note that the passwords will be stored in the post meta and this plugin will set a cookie to allow access to the protected pages or posts.
 
@@ -31,13 +31,13 @@ The Lite version of Password Protect WordPress (PPWP) plugin offers the followin
 The plugin extends WordPress built-in password protection feature and allows you to set multiple passwords per Page and Post. What's more, you can protect the content with just a single click. Once protected, a random password will be automatically generated for you.
 
 = Password Protect WordPress Pages & Posts by User Roles =
-There is an option allowing you to password protect your WordPress Pages & Posts by user roles. In other words, you can set different passwords for different user roles, i.e. one for subscribers, one for editors, e.g. one for subscribers and one for editors.
+There is an option allowing you to password protect your WordPress Pages & Posts by user roles. In other words, you can set different passwords for different user roles, e.g. one for subscribers and one for editors.
 
 = Prevent Password Abuse with reCAPTCHA =
 Stop password abuse and spam by bots and automated software with Google reCAPTCHA v2 or v3. Real users will be able to access protected content with ease as usual.
 
 = Unlock Password Protected Content without Page Refresh =
-[Use Ajax to display protected content](https://passwordprotectwp.com/docs/unlock-password-protected-content-without-page-refresh/) without having to reload the entire page. It will help improve user experience and avoid server caching after users enter their password.
+[Use Ajax to display protected content](https://passwordprotectwp.com/docs/unlock-password-protected-content-without-page-refresh/??utm_source=wp.org&utm_medium=ajax-link&utm_campaign=ppwp-free) without having to reload the entire page. It will help improve user experience and avoid server caching after users enter their password.
 
 == Password Protect WordPress Categories ==
 Instead of creating an individual password for each post, you can protect all posts under one or multiple categories at once. Once users unlock a post successfully, they will be able to access the rest of the content automatically.
@@ -46,7 +46,10 @@ Instead of creating an individual password for each post, you can protect all po
 You can password protect the whole WordPress site with a single password. All your website content including pages, posts, and other custom post types (but not media files) are locked as well.
 
 == Partial Content Protection ==
-Partial Content Protection feature allows you to [password protect certain sections](https://passwordprotectwp.com/features/password-protect-partial-content/?utm_source=wp.org&utm_medium=plugin_desc_link&utm_campaign=password-protect-page-lite) of a page or post instead of hiding the entire content under a password form. This is useful when you want to create a teaser of premium content that encourages visitors to register/sign up to unlock the entire post.
+Partial Content Protection feature allows you to [password protect certain sections](https://passwordprotectwp.com/features/password-protect-partial-content/?utm_source=wp.org&utm_medium=free-pcp-link&utm_campaign=ppwp-free) of a page or post instead of hiding the entire content under a password form. This is useful when you want to create a teaser of premium content that encourages visitors to register/sign up to unlock the entire post.
+
+= Section Protection =
+Section Protection feature allows you to create and add [password-protected sections](https://passwordprotectwp.com/docs/section-protection/?utm_source=wp.org&utm_medium=section-protection-link&utm_campaign=ppwp-free) to other pages or posts instead of protecting the partial content directly.
 
 = Show/Hide Premium Content at a Specific Time =
 
@@ -68,12 +71,12 @@ Instead of using our shortcode to protect part of content, you can use our built
 
 These built-in modules allow you to set passwords, whitelisted roles, customize password forms, and so on via our friendly User Interface. You no longer have to deal with the complex shortcode attributes.
 
-What's more, with PPWP Pro, you can even [protect the entire Elementor's templates](https://passwordprotectwp.com/docs/password-protect-partial-content-elementor/?utm_source=wp.org&utm_medium=guide-link&utm_campaign=password-protect-page-lite), Beaver Builder's rows, columns, and page templates as well as limiting and tracking password usage.
+What's more, with PPWP Pro, you can even [protect the entire Elementor's templates](https://passwordprotectwp.com/docs/password-protect-partial-content-elementor/?utm_source=wp.org&utm_medium=pro-elementor-guide-link&utm_campaign=ppwp-free), Beaver Builder's rows, columns, and page templates as well as limiting and tracking password usage.
 
 == Master Passwords ==
 When there are many password protected posts on your website, it becomes difficult and time-consuming to create or manage passwords for each content. That’s when master passwords come in handy.
 
-Users will be able to [unlock all protected posts at once](https://passwordprotectwp.com/docs/master-passwords-unlock-all-protected-content/?utm_source=wp.org&utm_medium=plugin_desc_link&utm_campaign=password-protect-page-lite&utm_content=global-pwd) with just one master password.
+Users will be able to [unlock all protected posts at once](https://passwordprotectwp.com/docs/master-passwords-unlock-all-protected-content/?utm_source=wp.org&utm_medium=master-pwd-link&utm_campaign=ppwp-free) with just one master password.
 
 Please note that this feature **does not** password protect all posts automatically. It simply allows you to use master passwords to unlock those that you’ve already password protected. Original passwords attached to each post will still be working, together with these master passwords.
 
@@ -82,11 +85,11 @@ The master passwords feature also comes with an easy-to-use interface allowing y
 == Customize Password Form & Messages with WordPress Customizer ==
 Customize all your password forms, i.e. the sitewide login form, single and partial content protection (PCP) password form, via WordPress Customizer.
 
-Regarding sitewide login form, you’re allowed to remove or change our default logo to your own. Also, you can change the color and design of the form to match the look and feel of your website.
+You’re allowed to remove or change our default logo to your own in the sitewide login form. You can also change the color, background and design of the form to match your theme’s color scheme.
 
-[Besides the default login page](https://passwordprotectwp.com/docs/customize-wp-password-protected-entire-site-login-page/?utm_source=wp.org&utm_medium=guide-link&utm_campaign=password-protect-page-lite), you can now select one from our pre-designed themes that suits your site best.
+[Besides the default login page](https://passwordprotectwp.com/docs/customize-sitewide-login-page/?utm_source=wp.org&utm_medium=customize-sitewide-link&utm_campaign=ppwp-free), you can now select one from our pre-designed themes that suits your site best.
 
-As for the [single password form](https://passwordprotectwp.com/docs/customize-password-form-wordpress-customizer/?utm_source=wp.org&utm_medium=guide-link&utm_campaign=password-protect-page-lite) and the [PCP password form](https://passwordprotectwp.com/docs/customize-pcp-form-wordpress-customizer/?utm_source=wp.org&utm_medium=guide-link&utm_campaign=password-protect-page-lite), you will be able to change the WordPress default error message as well as password form instructions, namely headline, description, password input placeholder, and button text.
+As for [single password form](https://passwordprotectwp.com/docs/customize-password-form-wordpress-customizer/?utm_source=wp.org&utm_medium=customize-pcp-link&utm_campaign=ppwp-free), you're able to change the WordPress default error message as well as password form instructions, namely headline, descriptions, password input placeholder, and button text.
 
 The button and text's font-size, color, and background can also be customized through a friendly WYSIWYG HTML Editor.
 
@@ -116,15 +119,15 @@ By default, users won't have to re-enter passwords to access a protected page or
 
 
 > #### Pro Version
-> Our [PPWP Pro version](https://passwordprotectwp.com/features/?utm_source=wp.org&utm_medium=plugin_desc_link&utm_campaign=password-protect-page-lite&utm_content=premium-after-pro-heading) offers many more advanced features:
+> Our [PPWP Pro version](https://passwordprotectwp.com/features/?utm_source=wp.org&utm_medium=ppwp-pro-link&utm_campaign=ppwp-free) offers many more advanced features:
 >
 >* Password protect all WordPress custom post types including WooCommerce Products
 >* Password protect custom fields and custom page templates
 >* Manage all passwords while editing content or via our friendly popup
 >* Create unlimited passwords per user role
 >* Create the same passwords for multiple user roles
->* Bypass password protection via quick access links
->* Customize quick access links
+>* Bypass password protection with Quick Access Links
+>* Customize Quick Access Links
 >* Create wildcard passwords
 >* Unlock Partial Content Protection (PCP) with master passwords
 >* Automatically protect all sub pages with one password
@@ -132,36 +135,37 @@ By default, users won't have to re-enter passwords to access a protected page or
 >* Set the same password for multiple pages
 >* Create unlimited global passwords for partial content protection shortcode
 >* Redirect to specific URLs after entering site-wide protection passwords
->* Unlock all content at once and unlock partial sitewide protection with [Group Password Protection extension](https://passwordprotectwp.com/extensions/group-protection/?utm_source=wp.org&utm_medium=plugin-desc&utm_campaign=password-protect-page-lite&utm_content=pro-features)
->* Use reCAPTCHA or Contact Form 7 in place of the password form with [Passwordless Authentication extension](https://passwordprotectwp.com/extensions/passwordless-authentication/)
->* Track password usage, i.e. the time they're logged in, IP address and browser used, with Statistics extension
->* [Password protect WordPress categories](https://passwordprotectwp.com/extensions/access-levels/?utm_source=wp.org&utm_medium=plugin-desc&utm_campaign=password-protect-page-lite&utm_content=pro-features) with different access levels
->* Integrate with Prevent Direct Access Gold to protect files embedded in content
->* Sell password protected whole or partial content with [WooCommerce Integration extension](https://passwordprotectwp.com/extensions/woocommerce-integration/?utm_source=wp.org&utm_medium=plugin-desc&utm_campaign=password-protect-page-lite&utm_content=pro-features).
+>* Unlock all content at once and unlock partial sitewide protection with [Group Password Protection extension](https://passwordprotectwp.com/extensions/group-protection/?utm_source=wp.org&utm_medium=group-ext-link&utm_campaign=ppwp-free)
+>* Give users access to password-protected content upon form submissions with [Forms Integration extension](https://passwordprotectwp.com/extensions/forms-integration/?utm_source=wp.org&utm_medium=forms-integrate-ext-link&utm_campaign=ppwp-free)
+>* Use reCAPTCHA or Contact Form 7 in place of the password form with [Passwordless Authentication extension](https://passwordprotectwp.com/extensions/passwordless-authentication/?utm_source=wp.org&utm_medium=pa-ext-link&utm_campaign=ppwp-free)
+>* Track password usage, i.e. the time they're logged in, IP address and browser used, with [Statistics extension](https://passwordprotectwp.com/extensions/password-statistics/?utm_source=wp.org&utm_medium=stats-ext-link&utm_campaign=ppwp-free)
+>* [Password protect WordPress categories](https://passwordprotectwp.com/extensions/access-levels/?utm_source=wp.org&utm_medium=al-ext-link&utm_campaign=ppwp-free) with different access levels
+>* Integrate with [Prevent Direct Access Gold](https://preventdirectaccess.com/features/?utm_source=wp.org&utm_medium=pda-gold-link&utm_campaign=ppwp-free) to password protect files embedded in content
+>* Sell password-protected content via WooCommerce with [WooCommerce Integration extension](https://passwordprotectwp.com/extensions/woocommerce-integration/?utm_source=wp.org&utm_medium=woo-integrate-ext-link&utm_campaign=ppwp-free).
 >* Protect the entire shop page, including individual products and category pages with the same passwords.
->* Import and export passwords as well as requiring users to provide both password and username or email to unlock protected content with [Password Suite extension](https://passwordprotectwp.com/extensions/password-suite/?utm_source=wp.org&utm_medium=plugin-desc&utm_campaign=password-protect-page-lite&utm_content=pro-features).
->* Restrict password usage based on WordPress users or IP addresses as well as setting password expiration time after first use with [Smart Restriction extension](https://passwordprotectwp.com/extensions/smart-restriction/?utm_source=wp.org&utm_medium=plugin-desc&utm_campaign=password-protect-page-lite&utm_content=pro-features).
+>* Import and export passwords as well as requiring users to provide both password and username or email to unlock protected content with [Password Suite extension](https://passwordprotectwp.com/extensions/password-suite/?utm_source=wp.org&utm_medium=suite-ext-link&utm_campaign=ppwp-free).
+>* Restrict password usage based on WordPress users or IP addresses as well as setting password expiration time after first use with [Smart Restriction extension](https://passwordprotectwp.com/extensions/smart-restriction/?utm_source=wp.org&utm_medium=sr-ext-link&utm_campaign=ppwp-free).
 >* Password protect files outside Media Library
 >
-> Check out [Password Protect WordPress (PPWP) Pro](https://passwordprotectwp.com/pricing/?utm_source=wp.org&utm_medium=plugin-desc&utm_campaign=password-protect-page-lite&utm_content=premium-after-pro-features) now!
+> Check out [Password Protect WordPress (PPWP) Pro](https://passwordprotectwp.com/pricing/?utm_source=wp.org&utm_medium=plugin-desc-link&utm_campaign=ppwp-free) now!
 
-Get access to all extensions and priority support with any of our [PPWP Pro membership](https://passwordprotectwp.com/membership?utm_source=wp.org&utm_medium=plugin-desc&utm_campaign=password-protect-page-lite&utm_content=premium-after-pro-features) plans.
+Get access to all extensions and priority support with any of our [PPWP Pro membership](https://passwordprotectwp.com/membership?utm_source=wp.org&utm_medium=pro-memberships-link&utm_campaign=ppwp-free) plans.
 
 = Multilingual supported =
-Our plugin works out of the box with the top leading multilingual WordPress plugins such as WPML, Polylang, and Loco Translate. In other words, you can [translate the password forms](https://passwordprotectwp.com/docs/how-to-translate-password-protect-wordpress-plugin/?utm_source=wp.org&utm_medium=guide-link&utm_campaign=password-protect-page-lite), including its headline, description, error message as well as placeholder and button text into the different languages.
+Our plugin works out of the box with the top leading multilingual WordPress plugins such as WPML, Polylang, and Loco Translate. In other words, you can [translate the password forms](https://passwordprotectwp.com/docs/how-to-translate-password-protect-wordpress-plugin/?utm_source=wp.org&utm_medium=guide-translate-link&utm_campaign=ppwp-free), including its headline, description, error message as well as placeholder and button text into the different languages.
 
 = Documentation and support =
 
-* For documentation and tutorials go to our [Documentation](https://passwordprotectwp.com/docs/?utm_source=wp.org&utm_medium=guide-link&utm_campaign=password-protect-page-lite)
-* Check out [compatible hostings, themes, and plugins](https://passwordprotectwp.com/docs/compatible-wordpress-plugins/?utm_source=wp.org&utm_medium=guide-link&utm_campaign=password-protect-page-lite) with PPWP
-* Visit our [PPWP Pro landing pages](http://ppwp.pro/?utm_source=wp.org&utm_medium=guide-link&utm_campaign=password-protect-page-lite) for more examples
-* If you have any more questions or want to request new features, contact us through [this form](https://passwordprotectwp.com/contact/?utm_source=wp.org&utm_medium=plugin_desc_link&utm_campaign=ppwp_lite&utm_content=contact-after-pro-features) or drop us an email at [hello@preventdirectaccess.com](mailto:hello@preventdirectaccess.com)
+* For documentation and tutorials go to our [Documentation](https://passwordprotectwp.com/docs/?utm_source=wp.org&utm_medium=ppwp-pro-link&utm_campaign=ppwp-free)
+* Check out [compatible hostings, themes, and plugins](https://passwordprotectwp.com/docs/compatible-wordpress-plugins/?utm_source=wp.org&utm_medium=utm_medium=pro-compatiable-link&utm_campaign=ppwp-free) with PPWP
+* Visit our [PPWP Pro landing pages](http://ppwp.pro/?utm_source=wp.org&utm_medium=pro-landing-link&utm_campaign=ppwp-free) for more examples
+* If you have any more questions or want to request new features, contact us through [this form](https://passwordprotectwp.com/contact/?utm_source=wp.org&utm_medium=faq-link&utm_campaign=ppwp-free) or drop us an email at [hello@preventdirectaccess.com](mailto:hello@preventdirectaccess.com)
 
 Note that we have to **migrate your default WordPress passwords** to our systems for our protection to work properly.
 
 You may want to restore all your previously created passwords before deactivating the plugin to avoid all protected pages and posts becoming public.
 
-Please check out these guides on [how to password protect WordPress page](https://passwordprotectwp.com/docs/getting-started/?utm_source=wp.org&utm_medium=guide-link&utm_campaign=password-protect-page-lite) the right way.
+Please check out these guides on [how to password protect WordPress page](https://passwordprotectwp.com/docs/getting-started/?utm_source=wp.org&utm_medium=guide-link&utm_campaign=ppwp-free) the right way.
 
 == Installation ==
 
@@ -196,31 +200,31 @@ Below are 4 common reasons why the issue happens:
 * You're using a conflicting theme and unsupported page builder plugin
 * You're using an unsupported caching method and/or plugin
 
-Please follow this guide on how to quickly [troubleshoot these common issues](https://passwordprotectwp.com/docs/basic-troubleshooting/?utm_source=wp.org&utm_medium=faq-link&utm_campaign=ppwp-lite). Learn more about [why password protected page is not working](https://passwordprotectwp.com/docs/wordpress-password-protected-page-not-working/?utm_source=wp.org&utm_medium=faq-link&utm_campaign=ppwp-lite).
+Please follow this guide on how to quickly [troubleshoot these common issues](https://passwordprotectwp.com/docs/basic-troubleshooting/?utm_source=wp.org&utm_medium=troubleshoot-faq-link&utm_campaign=ppwp-free). Learn more about [why password protected page is not working](https://passwordprotectwp.com/docs/wordpress-password-protected-page-not-working/?utm_source=wp.org&utm_medium=troubleshoot-faq-link&utm_campaign=ppwp-free).
 
 = Does the plugin password protect WooCommerce products? =
 
-Yes, the Pro version helps [password protect any WordPress custom post types](https://passwordprotectwp.com/docs/password-protect-wordpress-custom-post-types/?utm_source=wp.org&utm_medium=faq-link&utm_campaign=ppwp-lite), including WooCommerce product pages.
+Yes, the Pro version helps [password protect any WordPress custom post types](https://passwordprotectwp.com/docs/password-protect-wordpress-custom-post-types/?utm_source=wp.org&utm_medium=woo-faq-link&utm_campaign=ppwp-free), including WooCommerce product pages.
 
 = Will my password protected content show up in Google search results? =
 
-The Free version doesn't [block search engines from finding and indexing your content](https://passwordprotectwp.com/docs/block-google-search-indexing/?utm_source=wp.org&utm_medium=faq-link&utm_campaign=ppwp-lite). However, your content won’t appear on Google and other search engine results once password protected by the Pro version.
+The Free version doesn't [block search engines from finding and indexing your content](https://passwordprotectwp.com/docs/block-google-search-indexing/?utm_source=wp.org&utm_medium=google-index-faq-link&utm_campaign=ppwp-free). However, your content won’t appear on Google and other search engine results once password protected by the Pro version.
 
 = Can I password protect parts of WordPress page content? =
 
-Yes, you can [secure parts of your post and page content](https://passwordprotectwp.com/docs/password-protect-wordpress-content-sections/?utm_source=wp.org&utm_medium=faq-link&utm_campaign=ppwp-lite) with a password using our [ppwp] shortcode.
+Yes, you can [secure parts of your post and page content](https://passwordprotectwp.com/docs/password-protect-wordpress-content-sections/?utm_source=wp.org&utm_medium=pcp-protection-faq-link&utm_campaign=ppwp-free) with a password using our [ppwp] shortcode.
 
 = Could I create and manage all shortcode passwords at one place? =
 
-Yes, you will be able to generate passwords under our plugin's settings page and then add them to [ppwp] shortcode in order to protect your content sections with Pro version. All these passwords will be [tracked and controlled in one place](https://passwordprotectwp.com/docs/manage-shortcode-global-passwords/?utm_source=wp.org&utm_medium=faq-link&utm_campaign=ppwp-lite).
+Yes, you will be able to generate passwords under our plugin's settings page and then add them to [ppwp] shortcode in order to protect your content sections with Pro version. All these passwords will be [tracked and controlled in one place](https://passwordprotectwp.com/docs/manage-shortcode-global-passwords/?utm_source=wp.org&utm_medium=manage-pwd-faq-link&utm_campaign=ppwp-free).
 
 = Could users see which passwords they're typing?
 
-Yes, you can add a "show password" button allowing users to see what they're typing. This button can be added either via [WordPress Customizer](https://passwordprotectwp.com/docs/customize-password-form-wordpress-customizer/#pwd-reveal-btn?utm_source=wp.org&utm_medium=faq-link&utm_campaign=ppwp-lite) or [manual template modification](https://passwordprotectwp.com/docs/customize-password-protected-form/#show-hide-pwd/?utm_source=wp.org&utm_medium=faq-link&utm_campaign=ppwp-lite).
+Yes, you can add a "show password" button allowing users to see what they're typing. This button can be added either via [WordPress Customizer](https://passwordprotectwp.com/docs/customize-password-form-wordpress-customizer/#pwd-reveal-btn?utm_source=wp.org&utm_medium=customizer-faq-link&utm_campaign=ppwp-free) or [manual template modification](https://passwordprotectwp.com/docs/customize-password-protected-form/#show-hide-pwd/?utm_source=wp.org&utm_medium=customizer-faq-link&utm_campaign=ppwp-free).
 
 = Could I password protect a parent and all its child pages at once? =
 
-Yes, the Pro version enables you to [automatically password protect child pages](https://passwordprotectwp.com/docs/password-protect-sub-pages-and-categories/?utm_source=wp.org&utm_medium=faq-link&utm_campaign=ppwp-lite) once the parent page is locked up.
+Yes, the Pro version enables you to [automatically password protect child pages](https://passwordprotectwp.com/docs/password-protect-sub-pages-and-categories/?utm_source=wp.org&utm_medium=parent-child-pages-faq-link&utm_campaign=ppwp-free) once the parent page is locked up.
 
 == Screenshots ==
 
@@ -269,6 +273,15 @@ Yes, the Pro version enables you to [automatically password protect child pages]
 N/A
 
 == Changelog ==
+
+= 1.8.0 =
+
+* [Improvement] Allow customizing description below PCP password form
+* [Improvement] Provide a shortcode attribute to add description above PCP password form submit button
+* [Improvement] Provide a hook to add a custom checkbox to single password form
+* [Improvement] Remove “Use Custom Form Action” option under Settings > Advanced
+* [Improvement] Update WordPress Customizer UI
+* [BugFix] Add <html> tags to display sitewide password form
 
 = 1.7.10 =
 

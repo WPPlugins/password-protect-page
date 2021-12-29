@@ -13,7 +13,7 @@ $is_running       = $password_recovery_service->is_running();
 		<p>
 			<label><?php echo esc_html__( 'Restore Default WordPress Passwords', 'password-protect-page' ); ?></label>
 			<a target="_blank" rel="noopener noreferrer"
-			   href="https://passwordprotectwp.com/docs/password-migration/#backup">Restore all your backup
+			   href="https://passwordprotectwp.com/docs/password-migration/?utm_source=user-website&utm_medium=settings-advanced-tab&utm_campaign=ppwp-free#backup">Restore all your backup
 				passwords</a> to maintain your content's protection status after plugin deactivation.
 			<br>
 			The process runs in the background. You will get a notification once it’s completed.
@@ -35,7 +35,7 @@ $is_running       = $password_recovery_service->is_running();
 			>
 			<div class="ppw-warning">
 				<strong><?php echo __( 'Warning', 'password-protect-page' ) ?></strong>: <?php echo __( 'Do not restore default WordPress
-				passwords unless you are to deactivate our plugin', 'password-protect-page' ) ?>
+				passwords unless you are to deactivate our plugins', 'password-protect-page' ) ?>
 			</div>
 		</p>
 	</td>

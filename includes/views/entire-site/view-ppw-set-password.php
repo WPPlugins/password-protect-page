@@ -20,7 +20,10 @@ $is_display           = $is_protected ? '' : 'ppwp-hidden-password';
 	<td>
 		<p>
 			<label><?php echo esc_html__( 'Password Protect Entire Site', PPW_Constants::DOMAIN ) ?></label>
-			<?php echo sprintf( '%1$s <a href="%2$s">%3$s</a>.', __( 'Set passwords to protect your entire WordPress site. Customize password login form using', 'password-protect-page' ), admin_url( 'customize.php?autofocus[panel]=ppwp_sitewide' ), __( 'WordPress Customizer', 'password-protect-page' ) ) ?>
+			<?php echo __( 'Set passwords to ', 'password-protect-page' ); ?>
+			<a target="_blank" rel="noopener" href="https://passwordprotectwp.com/docs/password-protect-wordpress-lite/?utm_source=user-website&utm_medium=sitewide-protection-general&utm_campaign=ppwp-free#sitewide">
+				<?php echo __( 'protect your entire WordPress site', 'password-protect-page' ); ?></a>.
+			<?php echo sprintf('%1$s<a href="%2$s">%3$s</a>', __('Customize password login form using ', 'password-protect-page' ), admin_url( 'customize.php?autofocus[panel]=ppwp_sitewide' ), __( 'WordPress Customizer', 'password-protect-page' ) ) ?>
 		</p>
 	</td>
 </tr>

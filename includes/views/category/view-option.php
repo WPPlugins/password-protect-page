@@ -12,7 +12,7 @@
 			<?php echo esc_html__('Password Protect Categories', 'password-protect-page') ?>
 		</span>
 	</div>
-	<p class="form__desc"><?php echo sprintf( '<a target="_blank" rel="noreferrer noopener" href="%1$s">%2$s</a> %3$s <a href="%4$s">%5$s</a>.', 'https://passwordprotectwp.com/docs/password-protect-wordpress-categories/', __( 'Protect all posts under protected categories', 'password-protect-page' ), __( 'with a single password. Customize the password form using', 'password-protect-page' ), admin_url( 'customize.php?autofocus[panel]=ppwp' ), __( 'WordPress Customizer', 'password-protect-page' ) ) ?></p>
+	<p class="form__desc"><?php echo sprintf( '<a target="_blank" rel="noreferrer noopener" href="%1$s">%2$s</a> %3$s <a href="%4$s">%5$s</a>.', 'https://passwordprotectwp.com/docs/password-protect-wordpress-categories/?utm_source=user-website&utm_medium=category-protection&utm_campaign=ppwp-free', __( 'Protect all posts under protected categories', 'password-protect-page' ), __( 'with a single password. Customize the password form using', 'password-protect-page' ), admin_url( 'customize.php?autofocus[panel]=ppwp' ), __( 'WordPress Customizer', 'password-protect-page' ) ) ?></p>
 	<p class="form__select-wrapper form__input-wrapper">
 		<label class="form__label form__label-cats" for="ppwp-cat-select"><?php echo esc_html__('Select your private categories', 'password-protect-page') ?></label>
 		<select class="form__select" id="ppwp_protected_categories_selected" multiple="multiple">
@@ -23,10 +23,12 @@
 			}
 			?>
 		</select>
+		<div id="ppwp_error_protected_categories_selected" style="display: none; color: red; position: absolute; font-size: 12px;">This field is required.</div>
 	</p>
 	<p class="form__input-wrapper">
-		<label class="form__label" for="ppwp_categories_password"><?php echo esc_html__('Set a password', 'password-protect-page') ?></label>
-		<input class="form__input" id="ppwp_categories_password" type="text" autocomplete="off" placeholder="Enter a password" name="cat_password" required="required" value="<?php echo esc_html( $password ) ?>">
+		<label class="form__label form__label__pass" for="ppwp_categories_password"><?php echo esc_html__('Set a password', 'password-protect-page') ?></label>
+		<input class="form__input" id="ppwp_categories_password" type="text" placeholder="Enter a password" value="<?php echo esc_html( $password ) ?>">
+		<div id="ppwp_error_categories_password" style="display: none; color: red; position: absolute; font-size: 12px;">This field is required.</div>
 	</p>
 	<p class="form__btn-wrapper">
 		<input type="submit" name="submit" id="ppwp-submit" class="button button-primary" value="Save Changes">

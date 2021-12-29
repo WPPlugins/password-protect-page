@@ -205,6 +205,10 @@ if ( ! class_exists( 'PPW_Constants' ) ) {
 		const SHORTCODE_ABOVE_PASSWORD_INPUT = '[PPWP_FORM_ABOVE_PASSWORD_INPUT]';
 
 		const SHORTCODE_BELOW_PASSWORD_INPUT = '[PPWP_FORM_BELOW_PASSWORD_INPUT]';
+
+		const SHORTCODE_DESC_ABOVE_BTN = '[SHORTCODE_DESC_ABOVE_BTN]';
+
+		const SHORTCODE_DESC_BELOW_FORM = '[SHORTCODE_DESC_BELOW_FORM]';
 		//phpcs:ignore #endregion
 
 		//phpcs:ignore
@@ -265,6 +269,10 @@ if ( ! class_exists( 'PPW_Constants' ) ) {
 		//phpcs:ignore
 		#region Message
 		const DEFAULT_FORM_MESSAGE = 'This content is password protected. To view it please enter your password below:';
+
+		const DEFAULT_SHORTCODE_DESC_ABOVE_PWD_BTN = '';
+
+		const DEFAULT_SHORTCODE_DESC_BELOW_PWD_FORM = '';
 
 		const DEFAULT_WRONG_PASSWORD_MESSAGE = 'Please enter the correct password!';
 

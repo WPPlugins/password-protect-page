@@ -17,7 +17,7 @@
 					</a>
 				</span>
 			</label>
-			<?php echo _e( '<a target="_blank" rel="noopener noreferrer" href="https://passwordprotectwp.com/docs/settings/#block-indexing">Prevent search engines from indexing</a> your password protected content.', PPW_Constants::DOMAIN ); ?>
+			<?php echo _e( '<a target="_blank" rel="noopener noreferrer" href="https://passwordprotectwp.com/docs/settings/?utm_source=user-website&utm_medium=settings-general-tab&utm_campaign=ppwp-free#block-indexing">Prevent search engines from indexing</a> your password protected content.', PPW_Constants::DOMAIN ); ?>
 		</p>
 	</td>
 </tr>

@@ -8,8 +8,11 @@
 			<label class="ppw-pcp-password-label">[PPWP_FORM_PASSWORD_LABEL] <input placeholder="[PPW_PLACEHOLDER]" type="password" tabindex="1" name="[PPW_AUTH]" class="ppw-password-input ppw-pcp-pf-password-input" autocomplete="new-password">
 			</label>
 			<input class="ppw-page" type="hidden" value="[PPW_PAGE]" />[PPW_CHECKBOX]
+			[SHORTCODE_DESC_ABOVE_BTN]
+			<?php do_action('ppw_pcp_pf_desc_above_btn') ?>
 			<input name="submit" type="submit" data-loading="[PPW_BUTTON_LOADING]" class="ppw-submit ppw-pcp-pf-submit-btn" value="[PPW_BUTTON_LABEL]"/>
 		</p>
+		<div class="ppw-pcp-pf-desc-below-form">[SHORTCODE_DESC_BELOW_FORM]</div>
 		[PPWP_FORM_BELOW_PASSWORD_INPUT]
 		<div class="ppw-error ppw-pcp-pf-error-msg" style="color: <?php echo esc_attr( PPW_Constants::PPW_ERROR_MESSAGE_COLOR ); ?>">
 			[PPW_ERROR_MESSAGE]

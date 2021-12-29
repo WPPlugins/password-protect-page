@@ -1,10 +1,10 @@
 <?php
 $ppw_post_types   = ppw_core_get_post_type_for_hide_protect_content();
-$link_description = sprintf( '<a target="_blank" rel="noopener" href="%s">Select which views to hide</a>', 'https://passwordprotectwp.com/docs/how-to-hide-password-protected-wordpress-content/' );
+$link_description = sprintf( '<a target="_blank" rel="noopener" href="%s">Hide your password protected content</a>', 'https://passwordprotectwp.com/docs/how-to-hide-password-protected-wordpress-content/?utm_source=user-website&utm_medium=settings-general-tab&utm_campaign=ppwp-free' );
 // translators: %s: Link to documentation.
-$link_description_rss = sprintf( '<a target="_blank" rel="noopener" href="%s">show protected content in RSS feeds</a>', 'https://passwordprotectwp.com/docs/display-protected-content-rss-feed/' );
+$link_description_rss = sprintf( '<a target="_blank" rel="noopener" href="%s">show protected content in RSS feeds</a>', 'https://passwordprotectwp.com/docs/display-protected-content-rss-feed/?utm_source=user-website&utm_medium=settings-general-tab&utm_campaign=ppwp-free' );
 
-$description = sprintf( esc_html__( '%s your password protected content. Learn how to %s.', 'password-protect-page' ), $link_description, $link_description_rss );
+$description = sprintf( esc_html__( '%s from selected views. Learn how to %s.', 'password-protect-page' ), $link_description, $link_description_rss );
 ?>
 <tr>
 	<td class="feature-input"><span class="feature-input"></span></td>

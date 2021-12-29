@@ -9,20 +9,38 @@ $user_meta    = get_user_meta( get_current_user_id(), PPW_Constants::USER_SUBSCR
 		<div style="padding-left: 15px;padding-right: 15px;">
 			<ul style="list-style: disc;">
 				<li>
-					<?php echo __( 'Since version 1.7.10, we will', 'password-protect-page' ); ?>
-						<a target="_blank" style="color: red;" rel="noopener" href="https://passwordprotectwp.com/docs/customize-pcp-form-wordpress-customizer?utm_source=user-website&utm_medium=whats-news&utm_campaign=pda-lite#headline">
-							<?php echo __( 'use &lt;div&gt; tag', 'password-protect-page' ); ?></a>
-					<?php echo __( 'to display the PCP password form headline.', 'password-protect-page' ); ?>
+					<?php echo __( '[Improvement] Allow', 'password-protect-page' ); ?>
+						<a target="_blank" rel="noopener" href="https://passwordprotectwp.com/docs/customize-pcp-form-wordpress-customizer/?utm_source=user-website&utm_medium=sidebar-free-version&utm_campaign=ppwp-free">
+							<?php echo __( 'customizing a description below', 'password-protect-page' ); ?></a>
+					<?php echo __( ' PCP password form.', 'password-protect-page' ); ?>
 				</li>
 				<li>
-					<?php echo __( 'Since Lite version 1.7.8, you can unlock Partial Content Protection (PCP)', 'password-protect-page' ); ?>
-					<a target="_blank" rel="noopener" href="https://passwordprotectwp.com/docs/unlock-password-protected-content-without-page-refresh/?utm_source=user-website&utm_medium=whats-news&utm_campaign=pda-lite">
-						<?php echo __( 'without a page refresh', 'password-protect-page' ); ?></a>.
+					<?php echo __( '[Improvement] Provide a ', 'password-protect-page' ); ?>
+					<a target="_blank" rel="noopener" href="https://passwordprotectwp.com/docs/password-protect-wordpress-content-sections/?utm_source=user-website&utm_medium=sidebar-free-version&utm_campaign=ppwp-free#password-form">
+							<?php echo __( 'shortcode attribute', 'password-protect-page' ); ?></a>
+					<?php echo __( ' to add a description above PCP password form submit button.', 'password-protect-page' ); ?>
 				</li>
 				<li>
-					<?php echo __( 'Since Pro version 1.3.7, you can unlock both PCP and Individual content protection', 'password-protect-page' ); ?>
-					<a target="_blank" rel="noopener" href="https://passwordprotectwp.com/docs/master-passwords-unlock-all-protected-content?utm_source=user-website&utm_medium=whats-news&utm_campaign=pda-lite#protection-type">
-						<?php echo __( 'using one Master password', 'password-protect-page' ); ?></a>.
+					<?php echo __( '[Improvement] Provide a hook to add a ', 'password-protect-page' ); ?>
+					<a target="_blank" rel="noopener" href="https://passwordprotectwp.com/docs/custom-checkbox-password-form/?utm_source=user-website&utm_medium=sidebar-free-version&utm_campaign=ppwp-free">
+							<?php echo __( 'custom checkbox', 'password-protect-page' ); ?></a>
+					<?php echo __( ' to single password form.', 'password-protect-page' ); ?>
+				</li>
+				<li>
+					<?php echo __( '[Improvement] Remove option ', 'password-protect-page' ); ?>
+					<strong><?php echo __('Use Custom Form Action') ?></strong>
+					<?php echo __(' in Setting - Advanced, since Lite version 1.8.0.', 'password-protect-page')?>
+				</li>
+				<li>
+					<?php echo __( '[Improvement] Update WordPress Customizer UI.', 'password-protect-page' ); ?>
+				</li>
+				<li>
+					<?php echo __( '[BugFix] Add <html> to sitewide password form.', 'password-protect-page' ); ?>
+				</li>
+				<li>
+					<?php echo __( 'We will ', 'password-protect-page' ); ?>
+					<strong><?php echo __('use &lt;div&gt; tag') ?></strong>
+					<?php echo __( ' to display input field of PCP password form in future versions.', 'password-protect-page' ); ?>
 				</li>
 			</ul>
 		</div>

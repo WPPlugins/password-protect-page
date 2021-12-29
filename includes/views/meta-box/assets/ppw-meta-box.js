@@ -21,7 +21,7 @@
 			}, function (result, error) {
 				$('#save_password').text('Submit');
 				$('#save_password').prop("disabled", false);
-				const pluginName = 'Password Protect WordPress';
+				const pluginName = 'PPWP Lite';
 				if (result) {
 					changeValueRoles(result);
 					if (roleSelected === 'global') {
@@ -29,14 +29,14 @@
 					} else {
 						$('#post-protection-password').val(rolePassword);
 					}
-					toastr.success('Passwords updated successfully!', pluginName);
+					toastr.success('Great! You’ve updated the password successfully.', pluginName);
 				}
 
 				if (error) {
 					if (400 === error.status) {
 						toastr.error(error.responseJSON.message, pluginName);
 					} else {
-						toastr.error('Passwords update fail!', pluginName);
+						toastr.error('Opps! Something went wrong. Please try again.', pluginName);
 					}
 					console.log('Data error', error);
 				}

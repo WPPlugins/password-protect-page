@@ -28,7 +28,7 @@ $password_type_options = array(
 				<td>
 					<p style="margin-bottom: 6px;">
 						<label><?php _e( 'Enable Google reCAPTCHA Protection', 'password-protect-page' ) ?></label>
-						<a rel="noopener" target="_blank" href="https://passwordprotectwp.com/docs/add-google-recaptcha-wordpress-password-form/">Protect
+						<a rel="noopener" target="_blank" href="https://passwordprotectwp.com/docs/add-google-recaptcha-wordpress-password-form/?utm_source=user-website&utm_medium=integration-recaptcha&utm_campaign=ppwp-free">Protect
 							your password form</a> from abuse and spam while allowing real user access only
 					</p>
 					<div

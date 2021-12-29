@@ -305,8 +305,9 @@ function ppw_core_render_login_form() {
 	$inputs = [
 		'<label class="ppw-pwd-label" for="' . esc_attr( $label ) . '">' . $password_label . '<input placeholder="' . esc_attr( $place_holder ) . '" name="post_password" id="' . esc_attr( $label ) . '"  type="password" size="20"/></label> ',
 		$recaptcha_input,
-		'<input type="submit" name="Submit" value="' . esc_attr( $submit_label ) . '"/>',
 	];
+
+	$input_button = '<input class="ppw-pwd-submit-btn" type="submit" name="Submit" value="' . esc_attr( $submit_label ) . '"/>';
 
 	$inputs      = apply_filters( 'ppw_single_form_fields', $inputs, $post_id );
 	$inputs_html = implode( '', $inputs );
@@ -329,6 +330,8 @@ function ppw_core_render_login_form() {
 		<p class="ppw-ppf-field-container">
 			<?php do_action('ppwp_ppf_fields_before_password') ?>
 			<?php echo $inputs_html ?>
+			<?php do_action('ppwp_ppf_fields_after_password') ?>
+			<?php echo $input_button ?>
 		</p><?php if ( ! empty( $show_password ) ) echo $show_password; // phpcs:ignore ?></div>
 	<?php if ( ! empty( $wrong_message ) ) echo $wrong_message; // phpcs:ignore ?>
 	<?php

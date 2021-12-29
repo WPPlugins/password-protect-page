@@ -15,8 +15,8 @@ if ( ! class_exists( 'PPW_API' ) ) {
 		 * Messages.
 		 */
 		const MESSAGES = array(
-			'PASSWORD_UPDATE_SUCCESSFULLY' => 'Cool! You’ve updated the password successfully.',
-			'PASSWORD_UPDATE_FAILURE'      => 'Failed to update the password',
+			'PASSWORD_UPDATE_SUCCESSFULLY' => 'Great! You’ve updated the password successfully.',
+			'PASSWORD_UPDATE_FAILURE'      => 'Opps! Something went wrong. Please try again.',
 		);
 
 		/**
@@ -320,7 +320,7 @@ if ( ! class_exists( 'PPW_API' ) ) {
 					array(
 						'result'  => $is_deleted,
 						'success' => true,
-						'message' => 'Cool! You’ve successfully deleted the passwords'
+						'message' => 'Great! You’ve deleted the passwords successfully.'
 					),
 					200
 				);

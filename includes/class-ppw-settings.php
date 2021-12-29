@@ -7,7 +7,7 @@ if ( ! class_exists( "PPW_Settings" ) ) {
 		 */
 		public function render_ui() {
 			$plugin_info = apply_filters( PPW_Constants::HOOK_PLUGIN_INFO, array(
-				'name'    => 'Password Protect WordPress',
+				'name'    => 'Password Protect WordPress - PPWP',
 				'version' => PPW_VERSION
 			) );
 			?>

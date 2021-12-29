@@ -497,7 +497,7 @@ class PPW_Content_Protection {
 					<?php echo $button;?>
 				</div>
 				<a target="_blank" rel="noopener noreferrer"
-				   href="https://passwordprotectwp.com/docs/section-protection/">Protect section of your
+				   href="https://passwordprotectwp.com/docs/section-protection/?utm_source=user-website&utm_medium=section-protection-list&utm_campaign=ppwp-free">Protect section of your
 					content</a> by creating section templates below. Add these sections to your content using
 				auto-generated section shortcodes.
 			</p>
