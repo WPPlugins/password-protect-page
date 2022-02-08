@@ -25,11 +25,11 @@ $score         = PPW_Recaptcha::get_instance()->get_limit_score();
 				</td> 
 				<td>
 					<p>
-						<label><?php echo __( 'reCAPTCHA v3', 'password-protect-page' ) ?></label>
+						<label><?php echo esc_html__( 'reCAPTCHA v3', 'password-protect-page' ) ?></label>
 					</p>
 					<span>
 					<p>
-						<label><?php echo __( 'Site Key', 'password-protect-page' ) ?></label>
+						<label><?php echo esc_html__( 'Site Key', 'password-protect-page' ) ?></label>
 					</p>
 					<span class="ppwp-recaptcha-input">
                         <input id="<?php echo PPW_Constants::RECAPTCHA_API_KEY; ?>" type="text"
@@ -37,7 +37,7 @@ $score         = PPW_Recaptcha::get_instance()->get_limit_score();
 							   <div id="ppwp-error-require-v3-key" style="display: none; color: red; position: absolute; font-size: 12px;">This field is required.</div>
 					</span>
 					<p>
-						<label class="ppwp-title"><?php echo __( 'Secret Key', 'password-protect-page' ) ?></label>
+						<label class="ppwp-title"><?php echo esc_html__( 'Secret Key', 'password-protect-page' ) ?></label>
 					</p>
 					<span class="ppwp-recaptcha-input">
                         <input id="<?php echo PPW_Constants::RECAPTCHA_API_SECRET; ?>" type="text"
@@ -79,11 +79,11 @@ $score         = PPW_Recaptcha::get_instance()->get_limit_score();
 				</td>
 				<td>
 					<p>
-						<label><?php echo __( 'reCAPTCHA v2 - Checkbox', 'password-protect-page' ); ?></label>
+						<label><?php echo esc_html__( 'reCAPTCHA v2 - Checkbox', 'password-protect-page' ); ?></label>
 					</p>
 					<span>
 					<p>
-						<label><?php echo __( 'Site Key', 'password-protect-page' ) ?></label>
+						<label><?php echo esc_html__( 'Site Key', 'password-protect-page' ) ?></label>
 					</p>
 					<span class="ppwp-recaptcha-input">
                         <input id="<?php echo PPW_Constants::RECAPTCHA_V2_CHECKBOX_API_KEY; ?>" type="text"

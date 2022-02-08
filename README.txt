@@ -1,11 +1,10 @@
-=== WordPress Password Protect Page - PPWP Plugin ===
+=== PPWP - WordPress Password Protect Page Plugin ===
 Contributors: gaupoit, rexhoang, ppwp, buildwps
-Donate link: https://passwordprotectwp.com/features/?utm_source=wp.org&utm_medium=post&utm_campaign=plugin-link
 Tags: password protect, password, restrict content, sitewide, password protection
 Requires at least: 4.7
 Requires PHP: 5.6
-Tested up to: 5.8.2
-Stable tag: 5.4.1
+Tested up to: 5.9.0
+Stable tag: 1.8.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -167,6 +166,14 @@ You may want to restore all your previously created passwords before deactivatin
 
 Please check out these guides on [how to password protect WordPress page](https://passwordprotectwp.com/docs/getting-started/?utm_source=wp.org&utm_medium=guide-link&utm_campaign=ppwp-free) the right way.
 
+= Privacy Policy =
+PPWP is designed to fully respect and protect personal information of its users. It does not collect any user information without your consent.
+
+We're using GetResponse to communicate with our users in case they would like to opt in and receive future updates from us.
+User's emails will be first sent to an external API on our secure server before getting managed by GetResponse.
+
+Please see our complete [Privacy Policy](https://passwordprotectwp.com/privacy-policy/?utm_source=wp.org&utm_medium=privacy-policy-link&utm_campaign=ppwp-free) and [GetResponse's](https://www.getresponse.com/legal/privacy).
+
 == Installation ==
 
 There are 2 easy ways to install our plugin:
@@ -274,6 +281,11 @@ N/A
 
 == Changelog ==
 
+= 1.8.1 =
+
+* [Improvement] Update PPWP settings UI
+* [UI Improvement] Display correct sidebar on PPWP settings page when deactivating Pro version
+
 = 1.8.0 =
 
 * [Improvement] Allow customizing description below PCP password form
@@ -281,12 +293,12 @@ N/A
 * [Improvement] Provide a hook to add a custom checkbox to single password form
 * [Improvement] Remove “Use Custom Form Action” option under Settings > Advanced
 * [Improvement] Update WordPress Customizer UI
-* [BugFix] Add <html> tags to display sitewide password form
+* [BugFix] Add <code><html></code> tags to display sitewide password form
 
 = 1.7.10 =
 
 * [Improvement] Update GetResponse API to 3.0
-* [Improvement] Change the PCP password form headline from <h3> to the <div> tag
+* [Improvement] Change the PCP password form headline from <code><h3></code> to the <code><div></code> tag
 * [Improvement] Update PPWP settings UI
 
 = 1.7.9.1 =

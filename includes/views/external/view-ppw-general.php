@@ -64,7 +64,7 @@ $password_type_options = array(
 									value="pcp"
 							        disabled
 								>
-									<?php echo __( 'PCP password form', 'password-protect-page' ); ?>
+									<?php echo esc_html__( 'PCP password form', 'password-protect-page' ); ?>
 								</option>
 							</select>
 						</div>

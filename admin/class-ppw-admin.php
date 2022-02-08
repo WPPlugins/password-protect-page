@@ -114,6 +114,7 @@ class PPW_Admin {
 			$assert_services->load_assets_for_category_page();
 			$assert_services->load_assets_for_troubleshoot_tab();
 			$assert_services->load_assets_for_shortcode_setting();
+			wp_enqueue_style( 'ppw-pro-sidebar-css', PPW_DIR_URL . 'admin/css/ppw-pro-sidebar.css', array(), PPW_VERSION, 'all');
 		}
 	}
 
@@ -419,10 +420,7 @@ class PPW_Admin {
 		<div class="ppw_setting_page">
 			<?php
 			include PPW_DIR_PATH . 'includes/views/shortcode/view-ppw-shortcode-settings.php';
-			if ( ! is_pro_active_and_valid_license() ) {
-				include PPW_DIR_PATH . 'includes/views/sidebar/view-ppw-sidebar.php';
-			}
-			do_action( PPW_Constants::HOOK_SIDEBAR_SHORTCODE );
+			ppw_free_render_sidebar();
 			?>
 		</div>
 		<?php
@@ -433,9 +431,7 @@ class PPW_Admin {
 		<div class="ppw_setting_page">
 			<?php
 			include PPW_DIR_PATH . 'includes/views/partial-protection/view-ppw-pcp-general.php';
-			if ( ! is_pro_active_and_valid_license() ) {
-				include PPW_DIR_PATH . 'includes/views/sidebar/view-ppw-sidebar.php';
-			}
+			ppw_free_render_sidebar();
 			?>
 		</div>
 		<?php
@@ -446,9 +442,7 @@ class PPW_Admin {
 		<div class="ppw_setting_page">
 			<?php
 			include PPW_DIR_PATH . 'includes/views/external/view-ppw-general.php';
-			if ( ! is_pro_active_and_valid_license() ) {
-				include PPW_DIR_PATH . 'includes/views/sidebar/view-ppw-sidebar.php';
-			}
+			ppw_free_render_sidebar();
 			?>
 		</div>
 		<?php
@@ -459,9 +453,7 @@ class PPW_Admin {
 		<div class="ppw_setting_page">
 			<?php
 			include PPW_DIR_PATH . 'includes/views/external/view-ppw-general-configuration.php';
-			if ( ! is_pro_active_and_valid_license() ) {
-				include PPW_DIR_PATH . 'includes/views/sidebar/view-ppw-sidebar.php';
-			}
+			ppw_free_render_sidebar();
 			?>
 		</div>
 		<?php
@@ -508,9 +500,7 @@ class PPW_Admin {
 		<div class="ppw_setting_page">
 			<?php
 			include PPW_DIR_PATH . 'includes/views/misc/view-ppw-misc.php';
-			if ( ! is_pro_active_and_valid_license() ) {
-				include PPW_DIR_PATH . 'includes/views/sidebar/view-ppw-sidebar.php';
-			}
+			ppw_free_render_sidebar();
 			?>
 		</div>
 		<?php
@@ -524,7 +514,7 @@ class PPW_Admin {
 		<div class="ppw_setting_page">
 			<?php
 			include PPW_DIR_PATH . 'includes/views/troubleshooting/view-ppw-troubleshooting.php';
-			include PPW_DIR_PATH . 'includes/views/sidebar/view-ppw-sidebar.php';
+			ppw_free_render_sidebar();
 			?>
 		</div>
 		<?php

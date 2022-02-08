@@ -76,7 +76,7 @@ $use_shortcode_page_builder = ppw_core_get_setting_type_bool_by_option_name( PPW
 				<p><?php echo $pcp_notice; ?></p>
 				<div class="ppwp-shortcodes-wrap">
 					<textarea
-							onclick="ppwUtils.copy('ppwp-shortcode', '<?php echo esc_attr( $message, 'password-protect-page' ); ?>', '<?php echo 'PPWP Lite'; ?>')"
+							onclick="ppwUtils.copy('ppwp-shortcode', '<?php echo esc_attr( $message, 'password-protect-page' ); ?>', '<?php echo esc_html__('PPWP Lite', 'password-protect-page'); ?>')"
 							id="ppwp-shortcode" style="width: 100%" rows="3" cols="50" readonly>[ppwp passwords="password1 password2" whitelisted_roles="administrator, editor"]&#13;&#10;Your protected content&#13;&#10;[/ppwp]</textarea>
 				</div>
 			</div>

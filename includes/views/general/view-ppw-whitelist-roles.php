@@ -7,13 +7,6 @@ $roles = get_editable_roles();
 		<p>
 			<label>
 				<?php echo esc_html__( 'Whitelisted Roles', PPW_Constants::DOMAIN ) ?>
-				<span class="ppwp_upgrade_advice">
-					<a rel="noopener" target="_blank" href="http://bit.ly/ppwp-lsb-pro">
-						<span class="dashicons dashicons-lock">
-							<span class="ppwp_upgrade_tooltip"><?php echo esc_html__( 'Available in Pro version only', PPW_Constants::DOMAIN ) ?></span>
-						</span>
-					</a>
-				</span>
 			</label>
 			<?php echo _e( 'Select user roles who can access all protected content without having to enter passwords.', PPW_Constants::DOMAIN ) ?>
 		</p>

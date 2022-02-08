@@ -12,7 +12,7 @@
 		include PPW_DIR_PATH . 'includes/views/general/view-ppw-expired-cookie.php';
 		include PPW_DIR_PATH . 'includes/views/general/view-ppw-whitelist-roles.php';
 		include PPW_DIR_PATH . 'includes/views/general/view-ppw-auto-protect-child-page.php';
-		include PPW_DIR_PATH . 'includes/views/general/view-ppw-protect-private-pages.php';
+		// include PPW_DIR_PATH . 'includes/views/general/view-ppw-protect-private-pages.php';
 		include PPW_DIR_PATH . 'includes/views/general/view-ppw-hide-protected-post.php';
 		?>
 		<tr>

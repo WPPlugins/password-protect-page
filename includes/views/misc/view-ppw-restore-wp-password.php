@@ -20,9 +20,9 @@ $is_running       = $password_recovery_service->is_running();
 		<p>
 			<?php
 			if ( $is_running ) {
-				echo __( 'Restoring ', 'password-protect-page' ) . '<b>' . $num_wp_passwords . '</b>' . __( ' backup password(s)...', 'password-protect-page' );
+				echo esc_html__( 'Restoring ', 'password-protect-page' ) . '<b>' . $num_wp_passwords . '</b>' . esc_html__( ' backup password(s)...', 'password-protect-page' );
 			} else {
-				echo __( 'There are ', 'password-protect-page' ) . '<b>' . $num_wp_passwords . '</b>' . __( ' backup password(s).', 'password-protect-page' );
+				echo esc_html__( 'There are ', 'password-protect-page' ) . '<b>' . $num_wp_passwords . '</b>' . esc_html__( ' backup password(s).', 'password-protect-page' );
 			}
 			?>
 		</p>
@@ -34,7 +34,7 @@ $is_running       = $password_recovery_service->is_running();
 			       value="Restore Now"
 			>
 			<div class="ppw-warning">
-				<strong><?php echo __( 'Warning', 'password-protect-page' ) ?></strong>: <?php echo __( 'Do not restore default WordPress
+				<strong><?php echo esc_html__( 'Warning', 'password-protect-page' ) ?></strong>: <?php echo esc_html__( 'Do not restore default WordPress
 				passwords unless you are to deactivate our plugins', 'password-protect-page' ) ?>
 			</div>
 		</p>

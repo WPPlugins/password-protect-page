@@ -663,3 +663,10 @@ function ppw_get_value( $data, $key, $default = '' ) {
 	return $data[ $key ];
 }
 
+function ppw_free_render_sidebar() {
+	if ( ! is_pro_active_and_valid_license() ) {
+		include PPW_DIR_PATH . 'includes/views/sidebar/view-ppw-sidebar.php';
+	} else {
+		do_action( PPW_Constants::HOOK_SIDEBAR_SHORTCODE );
+	}
+}

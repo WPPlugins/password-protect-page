@@ -5,42 +5,42 @@ $user_meta    = get_user_meta( get_current_user_id(), PPW_Constants::USER_SUBSCR
 ?>
 <div class="ppw_wrap_subscribe_form">
 	<div class="ppw_subscribe_form">
-		<h3><?php echo __( 'What\'s news?', 'password-protect-page' ); ?></h3>
+		<h3><?php echo esc_html__( 'What\'s news?', 'password-protect-page' ); ?></h3>
 		<div style="padding-left: 15px;padding-right: 15px;">
 			<ul style="list-style: disc;">
 				<li>
-					<?php echo __( '[Improvement] Allow', 'password-protect-page' ); ?>
+					<?php echo esc_html__( '[Improvement] Allow', 'password-protect-page' ); ?>
 						<a target="_blank" rel="noopener" href="https://passwordprotectwp.com/docs/customize-pcp-form-wordpress-customizer/?utm_source=user-website&utm_medium=sidebar-free-version&utm_campaign=ppwp-free">
-							<?php echo __( 'customizing a description below', 'password-protect-page' ); ?></a>
-					<?php echo __( ' PCP password form.', 'password-protect-page' ); ?>
+							<?php echo esc_html__( 'customizing a description below', 'password-protect-page' ); ?></a>
+					<?php echo esc_html__( ' PCP password form.', 'password-protect-page' ); ?>
 				</li>
 				<li>
-					<?php echo __( '[Improvement] Provide a ', 'password-protect-page' ); ?>
+					<?php echo esc_html__( '[Improvement] Provide a ', 'password-protect-page' ); ?>
 					<a target="_blank" rel="noopener" href="https://passwordprotectwp.com/docs/password-protect-wordpress-content-sections/?utm_source=user-website&utm_medium=sidebar-free-version&utm_campaign=ppwp-free#password-form">
-							<?php echo __( 'shortcode attribute', 'password-protect-page' ); ?></a>
-					<?php echo __( ' to add a description above PCP password form submit button.', 'password-protect-page' ); ?>
+							<?php echo esc_html__( 'shortcode attribute', 'password-protect-page' ); ?></a>
+					<?php echo esc_html__( ' to add a description above PCP password form submit button.', 'password-protect-page' ); ?>
 				</li>
 				<li>
-					<?php echo __( '[Improvement] Provide a hook to add a ', 'password-protect-page' ); ?>
+					<?php echo esc_html__( '[Improvement] Provide a hook to add a ', 'password-protect-page' ); ?>
 					<a target="_blank" rel="noopener" href="https://passwordprotectwp.com/docs/custom-checkbox-password-form/?utm_source=user-website&utm_medium=sidebar-free-version&utm_campaign=ppwp-free">
-							<?php echo __( 'custom checkbox', 'password-protect-page' ); ?></a>
-					<?php echo __( ' to single password form.', 'password-protect-page' ); ?>
+							<?php echo esc_html__( 'custom checkbox', 'password-protect-page' ); ?></a>
+					<?php echo esc_html__( ' to single password form.', 'password-protect-page' ); ?>
 				</li>
 				<li>
-					<?php echo __( '[Improvement] Remove option ', 'password-protect-page' ); ?>
-					<strong><?php echo __('Use Custom Form Action') ?></strong>
-					<?php echo __(' in Setting - Advanced, since Lite version 1.8.0.', 'password-protect-page')?>
+					<?php echo esc_html__( '[Improvement] Remove option ', 'password-protect-page' ); ?>
+					<strong><?php echo esc_html__('Use Custom Form Action') ?></strong>
+					<?php echo esc_html__(' in Setting - Advanced, since Lite version 1.8.0.', 'password-protect-page')?>
 				</li>
 				<li>
-					<?php echo __( '[Improvement] Update WordPress Customizer UI.', 'password-protect-page' ); ?>
+					<?php echo esc_html__( '[Improvement] Update WordPress Customizer UI.', 'password-protect-page' ); ?>
 				</li>
 				<li>
-					<?php echo __( '[BugFix] Add <html> to sitewide password form.', 'password-protect-page' ); ?>
+					<?php echo esc_html__( '[BugFix] Add <html> to sitewide password form.', 'password-protect-page' ); ?>
 				</li>
 				<li>
-					<?php echo __( 'We will ', 'password-protect-page' ); ?>
-					<strong><?php echo __('use &lt;div&gt; tag') ?></strong>
-					<?php echo __( ' to display input field of PCP password form in future versions.', 'password-protect-page' ); ?>
+					<?php echo esc_html__( 'We will ', 'password-protect-page' ); ?>
+					<strong><?php echo esc_html__('use &lt;div&gt; tag') ?></strong>
+					<?php echo esc_html__( ' to display input field of PCP password form in future versions.', 'password-protect-page' ); ?>
 				</li>
 			</ul>
 		</div>

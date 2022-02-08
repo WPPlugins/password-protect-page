@@ -333,7 +333,7 @@ function ppw_core_render_login_form() {
 			<?php do_action('ppwp_ppf_fields_after_password') ?>
 			<?php echo $input_button ?>
 		</p><?php if ( ! empty( $show_password ) ) echo $show_password; // phpcs:ignore ?></div>
-	<?php if ( ! empty( $wrong_message ) ) echo $wrong_message; // phpcs:ignore ?>
+		<?php if ( ! empty( $wrong_message ) ) echo $wrong_message; // phpcs:ignore ?>
 	<?php
 	$default_element = ob_get_clean();
 
