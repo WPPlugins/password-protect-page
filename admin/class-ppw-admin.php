@@ -114,6 +114,7 @@ class PPW_Admin {
 			$assert_services->load_assets_for_category_page();
 			$assert_services->load_assets_for_troubleshoot_tab();
 			$assert_services->load_assets_for_shortcode_setting();
+
 			wp_enqueue_style( 'ppw-pro-sidebar-css', PPW_DIR_URL . 'admin/css/ppw-pro-sidebar.css', array(), PPW_VERSION, 'all');
 		}
 	}
@@ -1067,5 +1068,362 @@ _end_;
 		array_unshift( $links, $plugin_link );
 
 		return $links;
+	}
+
+	public function ppw_sitewide_countdown() {
+		$is_show_countdown   = get_theme_mod( 'ppwp_sitewide_is_shown_countdown', '' );
+		if ( $is_show_countdown || $is_show_countdown === '' ) {
+			include PPW_DIR_PATH . 'includes/views/entire-site/view-ppw-countdown.php';
+		}
+	}
+	
+	public function ppw_sitewide_hide_password_form () {
+		$enable_form   		 = get_theme_mod( 'ppwp_hide_sitewide_password_form' );
+		if ( $enable_form ) {
+			?>
+				.ppw-swp-form {
+					display: none !important;
+				}
+				.pda-form-login form {
+					display: none !important;
+				}
+			<?php
+		}
+	}
+
+	public function ppw_customizer_custom_fields ($wp_customize) {
+		if ( ! class_exists( 'PPW_Datetime_Control' ) ) {
+			include PPW_DIR_PATH . 'includes/customizers/class-ppw-datetime.php';
+		}
+
+		$wp_customize->register_control_type( 'PPW_Datetime_Control' );
+
+		/* hide password form */
+		$wp_customize->add_setting( 'ppwp_hide_sitewide_password_form' );
+		$wp_customize->add_control(
+			new PPW_Toggle_Control(
+				$wp_customize,
+				'ppwp_hide_sitewide_password_form_control', array(
+				'label'       => __( 'Disable Password Form', 'password-protect-page' ),
+				'section'     => 'ppwp_pro_form_instructions',
+				'type'        => 'toggle',
+				'settings'    => 'ppwp_hide_sitewide_password_form',
+			) )
+		);
+
+		/* countdown section group */
+		$wp_customize->add_setting( 'ppwp_sitewide_countdown' );
+		$wp_customize->add_control(
+			new PPW_Title_Group_Control(
+				$wp_customize,
+				'ppwp_sitewide_countdown', array(
+				'label'			=> __( 'COUNTDOWN TIMER', 'password-protect-page' ),
+				'section'  		=> 'ppwp_sitewide_countdown',
+				'settings' 		=> 'ppwp_sitewide_countdown',
+				'type'     		=> 'control_title',
+			) )
+		);
+
+		$wp_customize->add_section( 'ppwp_sitewide_countdown', array(
+			'title'    => __( 'Countdown Timer', 'password-protect-page' ),
+			'panel'    => 'ppwp_sitewide',
+			'priority' => 500,
+		) );
+
+		$wp_customize->add_setting( 'ppwp_sitewide_is_shown_countdown', array(
+			'default' => 0,
+		) );
+
+		$wp_customize->add_control(
+			new PPW_Toggle_Control(
+				$wp_customize,
+				'ppwp_sitewide_is_shown_countdown', array(
+				'label'       => __( 'Enable Countdown Timer', 'password-protect-page' ),
+				'section'     => 'ppwp_sitewide_countdown',
+				'type'        => 'toggle',
+				'description'  => __( 'Time zone: '.ppw_get_utc(), 'password-protect-page' ),
+				'settings'    => 'ppwp_sitewide_is_shown_countdown',
+			))
+		);
+
+		// $wp_customize->add_setting( 'ppwp_sitewide_is_show_day', array(
+		// 	'default' => 0,
+		// ) );
+
+		// $wp_customize->add_control(
+		// 	new PPW_Toggle_Control(
+		// 		$wp_customize,
+		// 		'ppwp_sitewide_is_show_day', array(
+		// 		'label'       => __( 'Show Day in Countdown', 'password-protect-page' ),
+		// 		'section'     => 'ppwp_sitewide_countdown',
+		// 		'type'        => 'toggle',
+		// 		'settings'    => 'ppwp_sitewide_is_show_day',
+		// 	))
+		// );
+
+		$date = current_time( 'timestamp' );
+		$wp_customize->add_setting( 'ppwp_sitewide_start_time', array(
+			'default' => '',
+			'min'     => date('Y-m-d\TH:i', $date),
+		) );
+
+		$wp_customize->add_control(
+			new PPW_Datetime_Control(
+				$wp_customize,
+				'ppwp_sitewide_start_time', array(
+				'label'       => __( 'Start Time (Optional)', 'password-protect-page' ),
+				'section'     => 'ppwp_sitewide_countdown',
+				'type'        => 'datetime',
+				'settings'    => 'ppwp_sitewide_start_time',
+			))
+		);
+
+		$start_date 		= get_theme_mod( 'ppwp_sitewide_start_time', '' ) ? get_theme_mod( 'ppwp_sitewide_start_time' ) : date('Y-m-d\TH:i', $date);
+
+		$wp_customize->add_setting( 'ppwp_sitewide_end_time', array(
+			'default' => $start_date,
+			'min'     => $start_date,
+		) );
+
+		$wp_customize->add_control(
+			new PPW_Datetime_Control(
+				$wp_customize,
+				'ppwp_sitewide_end_time', array(
+				'label'       => __( 'End Time', 'password-protect-page' ),
+				'section'     => 'ppwp_sitewide_countdown',
+				'type'        => 'datetime',
+				'settings'    => 'ppwp_sitewide_end_time',
+			))
+		);
+
+		/* time unit section group */
+		$wp_customize->add_setting( 'ppwp_countdown_time_unit' );
+		$wp_customize->add_control(
+			new PPW_Title_Group_Control(
+				$wp_customize,
+				'ppwp_countdown_time_unit', array(
+				'label'			=> __( 'COUNTDOWN TIMER STYLES', 'password-protect-page' ),
+				'section'  		=> 'ppwp_sitewide_countdown',
+				'settings' 		=> 'ppwp_countdown_time_unit',
+				'type'     		=> 'control_title',
+			) )
+		);
+
+		$wp_customize->add_setting( 'ppwp_countdown_day_text', array(
+			'default' => __( 'Days', 'password-protect-page' ),
+		) );
+		$wp_customize->add_control( 'ppwp_countdown_day_text', array(
+			'label'    => __( 'Days Label', 'password-protect-page' ),
+			'section'  => 'ppwp_sitewide_countdown',
+			'settings' => 'ppwp_countdown_day_text',
+			'type'     => 'text',
+		) );
+
+		$wp_customize->add_setting( 'ppwp_countdown_hour_text', array(
+			'default' => __( 'Hours ', 'password-protect-page' ),
+		) );
+		$wp_customize->add_control( 'ppwp_countdown_hour_text', array(
+			'label'    => __( 'Hours Label', 'password-protect-page' ),
+			'section'  => 'ppwp_sitewide_countdown',
+			'settings' => 'ppwp_countdown_hour_text',
+			'type'     => 'text',
+		) );
+
+		$wp_customize->add_setting( 'ppwp_countdown_minute_text', array(
+			'default' => __( 'Minutes', 'password-protect-page' ),
+		) );
+		$wp_customize->add_control( 'ppwp_countdown_minute_text', array(
+			'label'    => __( 'Minutes Label', 'password-protect-page' ),
+			'section'  => 'ppwp_sitewide_countdown',
+			'settings' => 'ppwp_countdown_minute_text',
+			'type'     => 'text',
+		) );
+
+		$wp_customize->add_setting( 'ppwp_countdown_second_text', array(
+			'default' => __( 'Seconds', 'password-protect-page' ),
+		) );
+		$wp_customize->add_control( 'ppwp_countdown_second_text', array(
+			'label'    => __( 'Seconds Label', 'password-protect-page' ),
+			'section'  => 'ppwp_sitewide_countdown',
+			'settings' => 'ppwp_countdown_second_text',
+			'type'     => 'text',
+		) );
+
+		/* coutdown font size */
+		$wp_customize->add_setting( 'ppwp_countdown_font_size' );
+		$wp_customize->add_control( 'ppwp_countdown_font_size_control', array(
+			'label'			=> __( 'Font Size', 'password-protect-page' ),
+			'section'  		=> 'ppwp_sitewide_countdown',
+			'settings' 		=> 'ppwp_countdown_font_size',
+			'description'	=> 'Font size in px',
+			'type'     		=> 'number',
+		) );
+
+		/* password form background color */
+		$wp_customize->add_setting( 'ppwp_countdown_text_color', array(
+			'default' => '',
+		) );
+
+		$wp_customize->add_control(
+			new WP_Customize_Color_Control(
+				$wp_customize,
+				'ppwp_countdown_text_color_control', array(
+				'label'    => __( 'Text Color', 'password-protect-page' ),
+				'section'  => 'ppwp_sitewide_countdown',
+				'settings' => 'ppwp_countdown_text_color',
+			) )
+		);
+
+		/* descript section group */
+		$wp_customize->add_setting( 'ppwp_sitewide_above_countdown_text' );
+		$wp_customize->add_control(
+			new PPW_Title_Group_Control(
+				$wp_customize,
+				'ppwp_sitewide_above_countdown_text', array(
+				'label'			=> __( 'DESCRIPTION ABOVE TIMER', 'password-protect-page' ),
+				'section'  		=> 'ppwp_sitewide_countdown',
+				'settings' 		=> 'ppwp_sitewide_above_countdown_text',
+				'type'     		=> 'control_title',
+			) )
+		);
+
+		/* Text above sitewide */
+		$wp_customize->add_setting( 'ppwp_sitewide_above_countdown', array(
+			'default' => __( '', 'password-protect-page' ),
+		) );
+		$wp_customize->add_control(
+			new PPW_Text_Editor_Custom_Control(
+				$wp_customize,
+				'ppwp_sitewide_above_countdown',
+				array(
+					'label'    => __( 'Description', 'password-protect-page' ),
+					'section'  => 'ppwp_sitewide_countdown',
+					'settings' => 'ppwp_sitewide_above_countdown',
+					'type'     => 'textarea',
+				)
+			)
+		);
+
+		/* Text below font size */
+		$wp_customize->add_setting( 'ppwp_text_above_font_size' );
+		$wp_customize->add_control( 'ppwp_text_above_font_size_control', array(
+			'label'			=> __( 'Font Size', 'password-protect-page' ),
+			'section'  		=> 'ppwp_sitewide_countdown',
+			'settings' 		=> 'ppwp_text_above_font_size',
+			'description'	=> 'Font size in px',
+			'type'     		=> 'number',
+		) );
+
+		/* Text above background color */
+		$wp_customize->add_setting( 'ppwp_text_above_color', array(
+			'default' => '',
+		) );
+
+		$wp_customize->add_control(
+			new WP_Customize_Color_Control(
+				$wp_customize,
+				'ppwp_text_above_color_control', array(
+				'label'    => __( 'Text Color', 'password-protect-page' ),
+				'section'  => 'ppwp_sitewide_countdown',
+				'settings' => 'ppwp_text_above_color',
+			) )
+		);
+
+		/* descript section group */
+		$wp_customize->add_setting( 'ppwp_sitewide_below_countdown_text' );
+		$wp_customize->add_control(
+			new PPW_Title_Group_Control(
+				$wp_customize,
+				'ppwp_sitewide_below_countdown_text', array(
+				'label'			=> __( 'DESCRIPTION BELOW TIMER', 'password-protect-page' ),
+				'section'  		=> 'ppwp_sitewide_countdown',
+				'settings' 		=> 'ppwp_sitewide_below_countdown_text',
+				'type'     		=> 'control_title',
+			) )
+		);
+
+		/* Text below sitewide */
+		$wp_customize->add_setting( 'ppwp_sitewide_below_countdown', array(
+			'default' => __( '', 'password-protect-page' ),
+		) );
+		$wp_customize->add_control(
+			new PPW_Text_Editor_Custom_Control(
+				$wp_customize,
+				'ppwp_sitewide_below_countdown',
+				array(
+					'label'    => __( 'Description', 'password-protect-page' ),
+					'section'  => 'ppwp_sitewide_countdown',
+					'settings' => 'ppwp_sitewide_below_countdown',
+					'type'     => 'textarea',
+				)
+			)
+		);
+
+		/* Text below font size */
+		$wp_customize->add_setting( 'ppwp_text_below_font_size' );
+		$wp_customize->add_control( 'ppwp_text_below_font_size_control', array(
+			'label'			=> __( 'Font Size', 'password-protect-page' ),
+			'section'  		=> 'ppwp_sitewide_countdown',
+			'settings' 		=> 'ppwp_text_below_font_size',
+			'description'	=> 'Font size in px',
+			'type'     		=> 'number',
+		) );
+
+		/* Text below background color */
+		$wp_customize->add_setting( 'ppwp_text_below_color', array(
+			'default' => '',
+		) );
+
+		$wp_customize->add_control(
+			new WP_Customize_Color_Control(
+				$wp_customize,
+				'ppwp_text_below_color_control', array(
+				'label'    => __( 'Text Color', 'password-protect-page' ),
+				'section'  => 'ppwp_sitewide_countdown',
+				'settings' => 'ppwp_text_below_color',
+			) )
+		);
+
+		return $wp_customize;
+	}
+
+	public function register_countdown_timer_style() {
+		$sw_custom_css = "
+			.ppwp-sitewide-countdown {
+				font-size: " . get_theme_mod( 'ppwp_countdown_font_size' ) . "px!important;
+				color: " . get_theme_mod( 'ppwp_countdown_text_color' ) . "!important;
+				display: flex;
+				justify-content: center;
+			}
+
+			#ppwp_desc_above_countdown {
+				font-size: " . get_theme_mod( 'ppwp_text_above_font_size' ) . "px!important;
+				color: " . get_theme_mod( 'ppwp_text_above_color' ) . "!important;
+			}
+
+			#ppwp_desc_below_countdown {
+				font-size: " . get_theme_mod( 'ppwp_text_below_font_size' ) . "px!important;
+				color: " . get_theme_mod( 'ppwp_text_below_color' ) . "!important;
+			}
+			.ppwp-countdown-container {
+				text-align: center;
+			}
+			#ppwp_desc_above_countdown,
+			#ppwp_desc_below_countdown {
+				display: none;
+			}
+			.ppwp_countdown_timer_day,
+			.ppwp_countdown_timer_hour,
+			.ppwp_countdown_timer_minute,
+			.ppwp_countdown_timer_second {
+				text-align: center;
+				padding: 0px 10px;
+			}
+			.ppwp_coundown_colon_spacing {
+				display: flex;
+				align-items: center;
+			}
+		";
+		echo $sw_custom_css;
 	}
 }

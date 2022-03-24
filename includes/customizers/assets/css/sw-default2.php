@@ -11,6 +11,14 @@ margin: 0 0 0 auto;
 padding: 0;
 }
 
+.ppwp-countdown-container {
+position: absolute;
+bottom: 0;
+right: 2px;
+width: 50%;
+margin: 0 0 0 auto;
+}
+
 .pda-form-login form {
 max-width: 350px;
 top: 50%;

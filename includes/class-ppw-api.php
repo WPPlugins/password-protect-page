@@ -27,10 +27,27 @@ if ( ! class_exists( 'PPW_API' ) ) {
 				'wppp/v1',
 				'check-content-password/(?P<id>\d+)',
 				array(
-					'methods'  => 'POST',
-					'callback' => array(
+					'methods'             => 'POST',
+					'callback'            => array(
 						$this,
 						'ppwp_check_content_password',
+					),
+					'args'                => array(
+						'id' => array(
+							'description'       => __( 'Post ID' ),
+							'sanitize_callback' => 'absint',
+							'type'              => 'integer',
+						),
+						'page' => array(
+							'description'       => __( 'Page index' ),
+							'sanitize_callback' => 'absint',
+							'type'              => 'integer',
+						),
+						'idx' => array(
+							'description'       => __( 'Form index' ),
+							'sanitize_callback' => 'absint',
+							'type'              => 'integer',
+						),
 					),
 					'permission_callback' => '__return_true',
 				)

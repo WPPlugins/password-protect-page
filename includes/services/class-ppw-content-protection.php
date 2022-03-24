@@ -289,9 +289,9 @@ class PPW_Content_Protection {
 			);
 			exit();
 		}
-		$password = $_POST['pss'];
-		$area     = $_POST['area'];
-		$post_id  = $_POST['post_id'];
+		$password = wp_unslash( $_POST['pss'] );
+		$area     = absint( $_POST['area'] );
+		$post_id  = absint( $_POST['post_id'] );
 
 		$post = get_post( $area );
 		if ( empty( $post ) ) {

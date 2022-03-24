@@ -670,3 +670,10 @@ function ppw_free_render_sidebar() {
 		do_action( PPW_Constants::HOOK_SIDEBAR_SHORTCODE );
 	}
 }
+
+function ppw_get_utc() {
+	$min    = 60 * get_option('gmt_offset');
+	$sign   = $min < 0 ? "-" : "+";
+	$absmin = abs($min);
+	return sprintf("UTC%s%02d:%02d", $sign, $absmin/60, $absmin%60);
+}

@@ -43,7 +43,7 @@ $is_display           = $is_protected ? '' : 'ppwp-hidden-password';
 				<div class="ppwp_wrap_new_password">
 					<label class="pda_switch"></label>
 					<span class="ppwp-set-new-password-input">
-                    <input required type="password" autocomplete="off" placeholder="Enter new password"
+                    <input required type="text" autocomplete="off" placeholder="Enter new password"
                            id="ppwp_password_for_entire_site" name="ppwp_password_for_entire_site">
                 </span>
 				</div>
@@ -55,7 +55,7 @@ $is_display           = $is_protected ? '' : 'ppwp-hidden-password';
 		<td></td>
 		<td class="ppwp_text_after_enter_password_succes">
 			<p><?php echo esc_html__( 'Set a password', PPW_Constants::DOMAIN ) ?></p>
-			<input required type="password" autocomplete="off" placeholder="Enter a password"
+			<input required type="text" autocomplete="off" placeholder="Enter a password"
 			       id="ppwp_password_for_entire_site" name="ppwp_password_for_entire_site">
 		</td>
 	</tr>

@@ -10,6 +10,13 @@ margin: 0 0 0 auto;
 padding: 0;
 }
 
+.ppwp-countdown-container {
+position: absolute;
+bottom: 0;
+right: 2px;
+width: 50%;
+}
+
 .pda-form-login a.ppw-swp-logo {
 top: 22%;
 position: absolute;

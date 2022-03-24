@@ -3,8 +3,8 @@ Contributors: gaupoit, rexhoang, ppwp, buildwps
 Tags: password protect, password, restrict content, sitewide, password protection
 Requires at least: 4.7
 Requires PHP: 5.6
-Tested up to: 5.9.0
-Stable tag: 1.8.1
+Tested up to: 5.9.2
+Stable tag: 1.8.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -46,9 +46,6 @@ You can password protect the whole WordPress site with a single password. All yo
 
 == Partial Content Protection ==
 Partial Content Protection feature allows you to [password protect certain sections](https://passwordprotectwp.com/features/password-protect-partial-content/?utm_source=wp.org&utm_medium=free-pcp-link&utm_campaign=ppwp-free) of a page or post instead of hiding the entire content under a password form. This is useful when you want to create a teaser of premium content that encourages visitors to register/sign up to unlock the entire post.
-
-= Section Protection =
-Section Protection feature allows you to create and add [password-protected sections](https://passwordprotectwp.com/docs/section-protection/?utm_source=wp.org&utm_medium=section-protection-link&utm_campaign=ppwp-free) to other pages or posts instead of protecting the partial content directly.
 
 = Show/Hide Premium Content at a Specific Time =
 
@@ -280,6 +277,12 @@ Yes, the Pro version enables you to [automatically password protect child pages]
 N/A
 
 == Changelog ==
+
+= 1.8.2 =
+
+* [Feature] Display countdown timer in sitewide password form
+* [Improvement] Provide an option to hide sitewide password form
+* [Improvement] Secure input data
 
 = 1.8.1 =
 

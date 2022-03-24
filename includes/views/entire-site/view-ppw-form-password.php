@@ -9,6 +9,9 @@ $is_wrong_password   = isset( $_GET['action'] ) && $_GET['action'] === 'ppw_post
 $internal_css        = '<link rel="stylesheet" href="' . PPW_VIEW_URL . 'dist/ppw-form-entire-site.css" type="text/css">' . PHP_EOL;
 $form_action         = apply_filters( 'ppw_sitewide_form_action', '?action=ppw_postpass' );
 $err_msg             = apply_filters( 'ppw_sitewide_error_message', esc_html__( 'Please enter the correct password!', 'password-protect-page' ) );
+$start_date			 = get_theme_mod( 'ppwp_sitewide_start_time' );
+$end_date			 = get_theme_mod( 'ppwp_sitewide_end_time' );
+$is_show_form		 = $end_date ? true : false;
 
 ?>
 <html>
@@ -25,6 +28,8 @@ $err_msg             = apply_filters( 'ppw_sitewide_error_message', esc_html__( 
 			<?php
 				do_action( 'ppw_sitewide_custom_internal_css' );
 				do_action( PPW_Constants::HOOK_CUSTOM_STYLE_FORM_ENTIRE_SITE );
+				do_action( 'ppwp_sitewide_hide_password_form' );
+				do_action( 'ppwp_countdown_timer_styles' );
 			?>
 		</style>
 		<?php wp_custom_css_cb(); ?>
@@ -56,6 +61,9 @@ $err_msg             = apply_filters( 'ppw_sitewide_error_message', esc_html__( 
 				<?php do_action( 'ppw_sitewide_below_password_form' ); ?>
 			</form>
 		</div>
+		<?php
+			do_action('ppwp_render_sitewide_countdown');
+		?>
 		<?php do_action( PPW_Constants::HOOK_CUSTOM_FOOTER_FORM_ENTIRE_SITE ); ?>
 	</body>
 </html>

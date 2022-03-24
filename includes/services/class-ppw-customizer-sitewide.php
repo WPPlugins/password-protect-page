@@ -185,6 +185,10 @@ if ( ! class_exists( 'PPW_Customizer_Sitewide' ) ) {
 				) )
 			);
 
+			/* form countdown section */
+
+			apply_filters('ppwp_customizer_custom_fields', $wp_customize, $wp_customize);
+
 			/* enable form transparency */
 			$wp_customize->add_setting( 'ppwp_pro_form_enable_transparency' );
 			$wp_customize->add_control(
@@ -318,7 +322,6 @@ if ( ! class_exists( 'PPW_Customizer_Sitewide' ) ) {
 					'settings' => 'ppwp_pro_form_button_background_color',
 				) )
 			);
-
         }
 
 		/**
