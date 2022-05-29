@@ -6,6 +6,7 @@
 			<?php
 			include PPW_DIR_PATH . 'includes/views/misc/view-ppw-protect-excerpt.php';
 			include PPW_DIR_PATH . 'includes/views/misc/view-ppw-no-reload-page.php';
+			do_action('ppwp_settings_advanced_top_options');
 			?>
 		</table>
 		<?php submit_button();?>
