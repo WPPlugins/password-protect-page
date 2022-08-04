@@ -4,7 +4,7 @@ Tags: password protect, password, restrict content, sitewide, password protectio
 Requires at least: 4.7
 Requires PHP: 5.6
 Tested up to: 6.0
-Stable tag: 1.8.3
+Stable tag: 1.8.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -42,7 +42,7 @@ Stop password abuse and spam by bots and automated software with Google reCAPTCH
 Instead of creating an individual password for each post, you can protect all posts under one or multiple categories at once. Once users unlock a post successfully, they will be able to access the rest of the content automatically.
 
 == Password Protect Entire WordPress Site ==
-You can password protect the whole WordPress site with a single password. All your website content including pages, posts, and other custom post types (but not media files) are locked as well.
+You can [password protect the whole WordPress site](https://passwordprotectwp.com/features/password-protect-entire-wordpress-site/?utm_source=wp.org&utm_medium=sitewide-link&utm_campaign=ppwp-free) with a single password. All your website content including pages, posts, and other custom post types (but not media files) are locked as well.
 
 == Partial Content Protection ==
 Partial Content Protection feature allows you to [password protect certain sections](https://passwordprotectwp.com/features/password-protect-partial-content/?utm_source=wp.org&utm_medium=free-pcp-link&utm_campaign=ppwp-free) of a page or post instead of hiding the entire content under a password form. This is useful when you want to create a teaser of premium content that encourages visitors to register/sign up to unlock the entire post.
@@ -66,7 +66,7 @@ Instead of using our shortcode to protect part of content, you can use our built
 * WPBakery Page Builder*
 * Divi Builder*
 
-*Supported; built-in UI block to be released soon
+*Supported; built-in UI block to be released soon.
 
 These built-in modules allow you to set passwords, whitelisted roles, customize password forms, and so on via our friendly User Interface. You no longer have to deal with the complex shortcode attributes.
 
@@ -280,6 +280,10 @@ Yes, the Pro version enables you to [automatically password protect child pages]
 N/A
 
 == Changelog ==
+
+= 1.8.4 =
+
+* [Improvement] Allow customizing error messages when entering wrong passwords for Section Protection
 
 = 1.8.3 =
 

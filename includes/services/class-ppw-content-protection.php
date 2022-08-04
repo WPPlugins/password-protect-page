@@ -341,7 +341,7 @@ class PPW_Content_Protection {
 		wp_send_json(
 			array(
 				'success' => false,
-				'message' => 'Please enter the correct password!',
+				'message' => get_theme_mod( 'ppwp_pcp_err_msg_text', PPW_Constants::DEFAULT_SHORTCODE_ERROR_MSG ),
 			),
 			400
 		);
