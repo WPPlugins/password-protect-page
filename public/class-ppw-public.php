@@ -513,6 +513,9 @@ class PPW_Public {
 
 		$post_content     = ppw_support_third_party_content_plugin( $post_id, $post->post_content );
 		$post_content     = apply_filters( 'the_content', $post_content );
+
+		do_action( 'ppw_ajax_before_validate_password', $post_id, $password, $post_content );
+
 		$password_service = new PPW_Password_Services();
 		$is_valid         = $password_service->is_valid_password_from_request( $post_id, $password );
 

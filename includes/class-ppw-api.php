@@ -487,6 +487,16 @@ if ( ! class_exists( 'PPW_API' ) ) {
 			// Get all arguments of shortcode.
 			$shortcode = $matches[ $data['idx'] ];
 
+			if ( PPW_Recaptcha::get_instance()->using_pcp_recaptcha()
+			     && ! PPW_Recaptcha::get_instance()->is_valid_recaptcha() ) {
+				$result['message'] = PPW_Recaptcha::get_instance()->get_error_message();
+
+				return wp_send_json(
+					$result,
+					400
+				);
+			}
+
 			// Valid passwords.
 			$array_values = ppw_free_valid_pcp_password( $shortcode, $data['pss'] );
 			if ( $array_values['is_valid_password'] ) {

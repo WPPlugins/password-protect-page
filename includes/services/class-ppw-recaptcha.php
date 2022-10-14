@@ -12,6 +12,7 @@ class PPW_Recaptcha {
 	const RECAPTCHA_V2_CHECKBOX_TYPE = 'recaptcha_v2_checkbox';
 	const RECAPTCHA_V2_INVISIBLE_TYPE = 'recaptcha_v2_invisible';
 	const SINGLE_PASSWORD = 'single';
+	const PCP_PASSWORD = 'pcp';
 	const SITEWIDE_PASSWORD = 'sitewide';
 
 	private $show_message = false;
@@ -313,6 +314,15 @@ class PPW_Recaptcha {
 	 */
 	public function using_sitewide_recaptcha() {
 		return $this->using_recaptcha() && in_array( self::SITEWIDE_PASSWORD, $this->get_password_types() );
+	}
+
+	/**
+	 * Using sitewide recaptcha
+	 *
+	 * @return bool
+	 */
+	public function using_pcp_recaptcha() {
+		return $this->using_recaptcha() && in_array( self::PCP_PASSWORD, $this->get_password_types() );
 	}
 
 	/**

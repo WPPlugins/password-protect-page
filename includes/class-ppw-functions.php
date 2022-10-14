@@ -677,3 +677,23 @@ function ppw_get_utc() {
 	$absmin = abs($min);
 	return sprintf("UTC%s%02d:%02d", $sign, $absmin/60, $absmin%60);
 }
+
+function ppw_get_terms_with_all_lang( $args ) {
+	global $sitepress;
+
+	if ( $sitepress ) {
+		remove_filter( 'get_terms_args', array( $sitepress, 'get_terms_args_filter' ) );
+		remove_filter( 'get_term', array( $sitepress, 'get_term_adjust_id' ) );
+		remove_filter( 'terms_clauses', array( $sitepress, 'terms_clauses' ) );
+
+		$terms = get_terms( $args );
+
+		add_filter( 'terms_clauses', array( $sitepress, 'terms_clauses' ), 10, 4 );
+		add_filter( 'get_term', array( $sitepress, 'get_term_adjust_id' ), 1, 1 );
+		add_filter( 'get_terms_args', array( $sitepress, 'get_terms_args_filter' ), 10, 2 );
+	} else {
+		$terms = get_terms( $args );
+	}
+
+	return $terms;
+}

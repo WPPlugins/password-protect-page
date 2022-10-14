@@ -9,6 +9,7 @@ $type_options          = array(
 $password_type_options = array(
 	PPW_Recaptcha::SINGLE_PASSWORD   => __( 'Single password form', 'password-protect-page' ),
 	PPW_Recaptcha::SITEWIDE_PASSWORD => __( 'Sitewide login form', 'password-protect-page' ),
+	PPW_Recaptcha::PCP_PASSWORD      => __( 'PCP password form', 'password-protect-page' ),
 );
 
 ?>
@@ -60,12 +61,6 @@ $password_type_options = array(
 									echo '<option value="' . $key . '" ' . $selected . '>' . $value . '</option>';
 								}
 								?>
-								<option
-									value="pcp"
-							        disabled
-								>
-									<?php echo esc_html__( 'PCP password form', 'password-protect-page' ); ?>
-								</option>
 							</select>
 						</div>
 					</div>

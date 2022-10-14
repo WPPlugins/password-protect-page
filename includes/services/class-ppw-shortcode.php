@@ -262,7 +262,9 @@ if ( ! class_exists( 'PPW_Shortcode' ) ) {
 				);
 			}
 
-			return $this->get_restricted_content_form( $attrs, $number );
+			$password_form = $this->get_restricted_content_form( $attrs, $number );
+
+			return apply_filters( 'ppw_pcp_password_form', $password_form, $attrs );
 		}
 
 		/**
@@ -309,7 +311,12 @@ if ( ! class_exists( 'PPW_Shortcode' ) ) {
 		 * Require javascript bundle file for shortcode.
 		 */
 		public function add_scripts() {
-			$assert_folder = '/public/js/dist';
+			static $count_script = 0;
+			$count_script ++;
+
+			$assert_folder          = '/public/js/dist';
+			$is_using_pcp_recaptcha = PPW_Recaptcha::get_instance()->using_pcp_recaptcha();
+
 			wp_enqueue_script(
 				'ppw-cookie',
 				PPW_DIR_URL . "$assert_folder/ppw-rc-form.bundle.js",
@@ -335,8 +342,18 @@ if ( ! class_exists( 'PPW_Shortcode' ) ) {
 					'label'               => array(
 						'LOADING' => _x( 'Loading...', PPW_Constants::CONTEXT_PCP_PASSWORD_FORM, 'password-protect-page' ),
 					),
+					'isUsingPCPRecaptcha' => $is_using_pcp_recaptcha
 				)
 			);
+
+			// Avoid conflict with updating post on Gutenberg when updating post.
+			if ( ! defined( 'REST_REQUEST' ) || ! REST_REQUEST ) {
+				if ( $is_using_pcp_recaptcha && $count_script === 1 ) {
+					add_action( 'wp_footer', function () {
+						PPW_Recaptcha::get_instance()->add_recaptcha_to_head();
+					} );
+				}
+			}
 		}
 
 		/**
@@ -447,6 +464,13 @@ if ( ! class_exists( 'PPW_Shortcode' ) ) {
 				$desc_above_btn = '<span class="ppw-pcp-pf-desc-above-btn">'._x( $this->massage_attributes( $attrs['desc_above_btn'] ), PPW_Constants::CONTEXT_PCP_PASSWORD_FORM, 'password-protect-page' ).'</span>';
 			}
 
+			// Temp hide recaptcha on section protection.
+			if ( PPW_Recaptcha::get_instance()->using_pcp_recaptcha() && empty( $attrs['section'] ) ) {
+				$recaptcha_input = PPW_Recaptcha::get_instance()->get_recaptcha_input();
+			} else {
+				$recaptcha_input = '';
+			}
+
 			ob_start();
 			include apply_filters(
 				PPW_Constants::HOOK_SHORT_CODE_TEMPLATE,
@@ -474,6 +498,7 @@ if ( ! class_exists( 'PPW_Shortcode' ) ) {
 				'[PPW_CHECKBOX]'                              => $checkbox,
 				'[PPW_BUTTON_LOADING]'                        => esc_attr_x( $attrs['loading'], PPW_Constants::CONTEXT_PCP_PASSWORD_FORM, 'password-protect-page' ),
 				'[AREA]'                                      => absint( $attrs['section'] ),
+				'[PPW_RECAPTCHA_INPUT]'                       => $this->massage_attributes( $recaptcha_input ),
 			);
 			// phpcs:enable
 

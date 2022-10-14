@@ -92,8 +92,9 @@ class PPW_Category_Service {
 	 * Display category UI.
 	 */
 	public function display_category_ui() {
-		$categories           = get_categories(
+		$categories = ppw_get_terms_with_all_lang(
 			array(
+				'taxonomy'   => 'category',
 				'orderby'    => 'name',
 				'order'      => 'ASC',
 				'hide_empty' => false,

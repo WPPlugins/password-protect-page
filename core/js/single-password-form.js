@@ -37,6 +37,11 @@
 		  return;
 		}
 
+		if (data.redirect) {
+		  window.location.href = data['redirect_to'];
+		  return;
+		}
+
 		$message.remove();
 		$form.parent().replaceWith(data.post_content)
 	  }
