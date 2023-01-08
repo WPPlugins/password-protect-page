@@ -211,7 +211,8 @@ function ppw_core_get_setting_entire_site_type_array( $name_settings ) {
 }
 
 function ppw_core_get_query_param() {
-	$current_url = ( isset( $_SERVER['HTTPS'] ) && 'on' === $_SERVER['HTTPS'] ? 'https' : 'http' ) . "://$_SERVER[HTTP_HOST]$_SERVER[REQUEST_URI]";
+	$_server     = wp_unslash( $_SERVER );
+	$current_url = esc_url_raw( ( isset( $_server['HTTPS'] ) && 'on' === $_server['HTTPS'] ? 'https' : 'http' ) . "://$_server[HTTP_HOST]$_server[REQUEST_URI]" );
 	$query_str   = parse_url( $current_url, PHP_URL_QUERY );
 	parse_str( $query_str, $query_params );
 
@@ -255,7 +256,7 @@ function ppw_core_render_login_form() {
 	$form_message        = _x( $form_message, PPW_Constants::CONTEXT_PASSWORD_FORM, 'password-protect-page' );
 	$wrong_password_text = _x( $wrong_password_text, PPW_Constants::CONTEXT_PASSWORD_FORM, 'password-protect-page' );
 	// phpcs:enable
-	$show_password_text = _x( $show_password_text, PPW_Constants::CONTEXT_PASSWORD_FORM, 'password-protect-page' ); // phpcs:ignore
+	$show_password_text = _x( $show_password_text, PPW_Constants::CONTEXT_PASSWORD_FORM, 'password-protect-page' ); 
 
 	/**
 	 * Fire hooks that can customize the from text.
@@ -281,7 +282,7 @@ function ppw_core_render_login_form() {
 	$show_password_text  = $customized_elements['show_password_label'];
 
 	// We need to wrap the div for input to prevent the <p> tag generated when view HTML source.
-	$show_password      = get_theme_mod( 'ppwp_form_instructions_is_show_password', PPW_Constants::DEFAULT_IS_SHOW_PASSWORD ) ? '<div class="ppw-ppf-show-pwd-btn" ><input id="ppw_' . $post_id . '" onclick="ppwShowPassword(' . $post_id . ')" type="checkbox"/><label for="ppw_' . $post_id . '">' . _x( $show_password_text, PPW_Constants::CONTEXT_PASSWORD_FORM, 'password-protect-page' ) . '</label></div>' : ''; // phpcs:ignore
+	$show_password      = get_theme_mod( 'ppwp_form_instructions_is_show_password', PPW_Constants::DEFAULT_IS_SHOW_PASSWORD ) ? '<div class="ppw-ppf-show-pwd-btn" ><input id="ppw_' . $post_id . '" onclick="ppwShowPassword(' . $post_id . ')" type="checkbox"/><label for="ppw_' . $post_id . '">' . _x( $show_password_text, PPW_Constants::CONTEXT_PASSWORD_FORM, 'password-protect-page' ) . '</label></div>' : '';
 	/**
 	 * Generate Password Form.
 	 */
@@ -302,10 +303,10 @@ function ppw_core_render_login_form() {
 		$recaptcha_input = '';
 	}
 
-	$inputs = [
+	$inputs = array(
 		'<label class="ppw-pwd-label" for="' . esc_attr( $label ) . '">' . $password_label . '<input placeholder="' . esc_attr( $place_holder ) . '" name="post_password" id="' . esc_attr( $label ) . '"  type="password" size="20"/></label> ',
 		$recaptcha_input,
-	];
+	);
 
 	$input_button = '<input class="ppw-pwd-submit-btn" type="submit" name="Submit" value="' . esc_attr( $submit_label ) . '"/>';
 
@@ -322,18 +323,18 @@ function ppw_core_render_login_form() {
 		<?php
 		if ( ! empty( $headline_text ) ) {
 			?>
-			<div class="ppw-ppf-headline"><?php echo $headline_text; // phpcs:ignore ?></div>
+			<div class="ppw-ppf-headline"><?php echo $headline_text; // phpcs:ignore -- we cannot escape html ?></div>
 			<?php
 		}
 		?>
-		<div class="ppw-ppf-desc"><?php echo $form_message; // phpcs:ignore ?></div>
+		<div class="ppw-ppf-desc"><?php echo $form_message; // phpcs:ignore -- we cannot escape html?></div>
 		<p class="ppw-ppf-field-container">
 			<?php do_action('ppwp_ppf_fields_before_password') ?>
 			<?php echo $inputs_html ?>
 			<?php do_action('ppwp_ppf_fields_after_password') ?>
 			<?php echo $input_button ?>
-		</p><?php if ( ! empty( $show_password ) ) echo $show_password; // phpcs:ignore ?></div>
-		<?php if ( ! empty( $wrong_message ) ) echo $wrong_message; // phpcs:ignore ?>
+		</p><?php if ( ! empty( $show_password ) ) echo $show_password; // phpcs:ignore -- we cannot escape html?></div>
+		<?php if ( ! empty( $wrong_message ) ) echo $wrong_message; // phpcs:ignore -- we cannot escape html?>
 	<?php
 	$default_element = ob_get_clean();
 
@@ -384,7 +385,7 @@ function ppw_core_render_login_form() {
 	ob_start();
 	?>
 	<div class="ppw-post-password-container">
-		<form action="<?php echo esc_attr( esc_url( $url ) ); ?>" class="ppw-post-password-form post-password-form" method="post"><?php echo $form_content; // phpcs:ignore ?><div><input type="hidden" name="post_id" value="<?php echo esc_attr( $post_id ); ?>"/></div></form><?php echo ! empty( $script ) ? $script: ''; ?>
+		<form action="<?php echo esc_attr( esc_url( $url ) ); ?>" class="ppw-post-password-form post-password-form" method="post"><?php echo $form_content; // phpcs:ignore -- we cannot escape html ?><div><input type="hidden" name="post_id" value="<?php echo esc_attr( $post_id ); ?>"/></div></form><?php echo ! empty( esc_js( $script ) ) ? esc_js( $script ) : ''; ?>
 	</div>
 	<?php
 	$output = ob_get_clean();
@@ -949,12 +950,14 @@ function ppw_core_ui_hide_protected_content( $ppw_hide, $ppw_options, $ppw_selec
 	foreach ( $ppw_options as $ppw_page_option ) {
 		$post_selected = in_array( $ppw_page_option['value'], $ppw_selected, true ) ? esc_attr( 'selected' ) : '';
 		$value         = esc_attr( $ppw_page_option['value'] );
-		$label         = $ppw_page_option['label'];
+		$label         = esc_attr( $ppw_page_option['label'] );
 		$options       .= "<option $post_selected value='$value' >$label</option>";
 	}
 	// translators: %s: Subtitle.
-	$sub_title = sprintf( __( 'Exclude the password protected %s from the following views', 'password-protect-page' ), strtolower( $ppw_label ) );
-	echo "
+	$sub_title    = sprintf( esc_html__( 'Exclude the password protected %s from the following views', 'password-protect-page' ), strtolower( $ppw_label ) );
+	$ppw_type     = esc_attr( $ppw_type );
+	$checked      = esc_attr( $checked );
+	$html_content = "
 		<tr class='ppw_wrap_$ppw_type ppw_hide_protect_content' style='display: none'>
 			<td></td>
 			<td>
@@ -975,6 +978,7 @@ function ppw_core_ui_hide_protected_content( $ppw_hide, $ppw_options, $ppw_selec
 			</td>
 		</tr>
 	";
+	echo $html_content; // phpcs:ignores -- we already escape value inside the html
 }
 
 function ppw_core_get_error_msg( $post_id ) {

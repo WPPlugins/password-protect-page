@@ -113,7 +113,7 @@ class PPW_Category_Service {
 
 		ob_start();
 		include PPW_DIR_PATH . 'includes/views/category/view-option.php';
-		echo ob_get_clean();
+		echo ob_get_clean(); // phpcs:ignore -- we already escape on the view-option.php
 	}
 
 	/**
@@ -292,11 +292,12 @@ class PPW_Category_Service {
 	 * @return bool
 	 */
 	public function is_valid_cookie() {
-		if ( ! isset( $_COOKIE[ self::COOKIE_NAME . COOKIEHASH ] ) ) {
+		$_cookie = wp_unslash( $_COOKIE );
+		if ( ! isset( $_cookie[ self::COOKIE_NAME . COOKIEHASH ] ) ) {
 			return false;
 		}
 
-		$cookie_value = $_COOKIE[ self::COOKIE_NAME . COOKIEHASH ];
+		$cookie_value = $_cookie[ self::COOKIE_NAME . COOKIEHASH ];
 		$cookie_value = explode( '|', $cookie_value );
 		if ( count( $cookie_value ) < 2 ) {
 			return false;

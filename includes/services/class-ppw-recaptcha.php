@@ -163,13 +163,14 @@ class PPW_Recaptcha {
 	 * @return bool
 	 */
 	public function is_valid_recaptcha() {
-		if ( ! isset( $_POST['g-recaptcha-response'] ) ) {
+		$_post = wp_unslash( $_POST );
+		if ( ! isset( $_post['g-recaptcha-response'] ) ) {
 			$this->show_message = true;
 
 			return false;
 		}
 
-		$result = $this->verify_recaptcha( $_POST['g-recaptcha-response'] );
+		$result = $this->verify_recaptcha( $_post['g-recaptcha-response'] );
 		if ( ! $result['success'] ) {
 			$this->show_message = true;
 
@@ -295,7 +296,7 @@ class PPW_Recaptcha {
 	public function get_password_types() {
 		$password_types = ppw_core_get_setting_type_array_by_option_name( PPW_Constants::RECAPTCHA_PASSWORD_TYPES, PPW_Constants::EXTERNAL_OPTIONS );
 
-		return $password_types ? $password_types : [ 'single' ];
+		return $password_types ? $password_types : array( 'single' );
 	}
 
 	/**
@@ -334,7 +335,7 @@ class PPW_Recaptcha {
 		<script src="https://www.google.com/recaptcha/api.js" async defer></script>
 		<?php
 
-		echo ob_get_clean();
+		echo ob_get_clean(); // phpcs:ignore -- we cannot escape ob_start ob_get_clean(), there are no variable to escape in statement above
 	}
 
 	/**
@@ -345,10 +346,10 @@ class PPW_Recaptcha {
 
 		ob_start();
 		?>
-		<script src="https://www.google.com/recaptcha/api.js?render=<?php echo $recaptcha_key; ?>"></script>
+		<script src="https://www.google.com/recaptcha/api.js?render=<?php echo esc_attr( $recaptcha_key ); ?>"></script>
 		<script>
 		  grecaptcha.ready(function () {
-			grecaptcha.execute('<?php echo $recaptcha_key; ?>', {action: 'enter_password'}).then(function (token) {
+			grecaptcha.execute('<?php echo esc_attr( $recaptcha_key ); ?>', {action: 'enter_password'}).then(function (token) {
 			  var recaptchaResponse = document.getElementById('ppwRecaptchaResponse');
 			  recaptchaResponse.value = token;
 			});
@@ -356,7 +357,7 @@ class PPW_Recaptcha {
 		</script>
 		<?php
 
-		echo ob_get_clean();
+		echo ob_get_clean(); // phpcs:ignore -- we already escape the $recaptcha_key above
 	}
 
 	/**

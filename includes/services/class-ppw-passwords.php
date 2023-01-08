@@ -154,11 +154,12 @@ if ( ! class_exists( 'PPW_Password_Services' ) ) {
 		 * @return bool
 		 */
 		public function is_valid_cookie( $post_id, $passwords, $cookie_name ) {
-			if ( ! isset( $_COOKIE[ $cookie_name . $post_id . COOKIEHASH ] ) ) {
+			$_cookie = wp_unslash( $_COOKIE );
+			if ( ! isset( $_cookie[ $cookie_name . $post_id . COOKIEHASH ] ) ) {
 				return false;
 			}
 
-			$cookie  = sanitize_text_field( $_COOKIE[ $cookie_name . $post_id . COOKIEHASH ] );
+			$cookie  = sanitize_text_field( $_cookie[ $cookie_name . $post_id . COOKIEHASH ] );
 			$hash    = wp_unslash( $cookie );
 			$checked = apply_filters( 'ppw_check_md5_format', true );
 			if ( $checked && 0 !== strpos( $hash, '$P$B' ) ) {
@@ -276,8 +277,8 @@ if ( ! class_exists( 'PPW_Password_Services' ) ) {
 				// We need to get the callback URL in the password form action URL.
 				// in case Referrer-Policy is set no-referrer.
 				$cb_param = PPW_Constants::CALL_BACK_URL_PARAM;
-				if ( isset( $_GET[ $cb_param ] ) ) { //phpcs:ignore
-					$referrer_url = rawurldecode( $_GET[ $cb_param ] ); //phpcs:ignore
+				if ( isset( $_GET[ $cb_param ] ) ) { 
+					$referrer_url = rawurldecode( esc_url_raw( wp_unslash( $_GET[ $cb_param ] ) ) ); 
 				}
 			}
 
@@ -583,13 +584,13 @@ if ( ! class_exists( 'PPW_Password_Services' ) ) {
 
 		public function get_data_to_migrate() {
 			$ids    = $this->get_protected_post_ids();
-			$result = [];
+			$result = array();
 			foreach ( $ids as $post_id ) {
 				$passwords = $this->get_pw_meta( $post_id );
-				$result[]  = [
+				$result[]  = array(
 					'post_id'   => $post_id,
 					'passwords' => $this->massage_pw_from_post_meta( $passwords ),
-				];
+				);
 			}
 			$old = get_option( 'ppw_data_checksum', false );
 			if ( false === $old ) {
@@ -613,7 +614,7 @@ if ( ! class_exists( 'PPW_Password_Services' ) ) {
 			}
 
 			$post_ids = array_column( $small, 'post_id' );
-			$result   = [];
+			$result   = array();
 			foreach ( $large as $cur ) {
 				$post_id     = $cur['post_id'];
 				$found_index = array_search( $post_id, $post_ids );
@@ -672,19 +673,19 @@ if ( ! class_exists( 'PPW_Password_Services' ) ) {
 		 * @return array
 		 */
 		public function massage_pw_for_roles_from_post_meta( $meta_value ) {
-			$result = [];
+			$result = array();
 			if ( ! is_array( $meta_value ) ) {
 				return $result;
 			}
 
 			foreach ( $meta_value as $role => $pw ) {
 
-				if ( "" === $pw ) {
+				if ( '' === $pw ) {
 					continue;
 				}
 
 				if ( ! array_key_exists( $pw, $result ) ) {
-					$result[ $pw ] = [ $role ];
+					$result[ $pw ] = array( $role );
 				}
 
 				if ( ! in_array( $role, $result[ $pw ] ) ) {

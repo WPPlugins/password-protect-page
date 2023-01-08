@@ -15,11 +15,11 @@ class PPW_Password_Recovery_Manager extends PPW_Background_Task_Manager {
 		$action = 'admin_notices';
 
 		if ( $this->is_completed() ) {
-			add_action( $action, [ $this, 'admin_notice_upgrade_is_completed' ] );
+			add_action( $action, array( $this, 'admin_notice_upgrade_is_completed' ) );
 		}
 
 		if ( $this->is_running() ) {
-			add_action( $action, [ $this, 'admin_notice_upgrade_is_running' ] );
+			add_action( $action, array( $this, 'admin_notice_upgrade_is_running' ) );
 		}
 	}
 
@@ -69,16 +69,18 @@ class PPW_Password_Recovery_Manager extends PPW_Background_Task_Manager {
 		}
 
 		foreach ( $restore_password_callbacks as $callback ) {
-			$updater->push_to_queue( [
-				'callback' => $callback
-			] );
+			$updater->push_to_queue(
+				array(
+					'callback' => $callback,
+				)
+			);
 		}
 
 		$updater->save()->dispatch();
 	}
 
 	public function get_restore_password_callbacks() {
-		$callbacks[] = [ 'PPW_Password_Recovery_Manager', 'restore_passwords' ];
+		$callbacks[] = array( 'PPW_Password_Recovery_Manager', 'restore_passwords' );
 
 		return $callbacks;
 	}
@@ -95,14 +97,14 @@ class PPW_Password_Recovery_Manager extends PPW_Background_Task_Manager {
 		                   . '<p>'
 		                   . sprintf( 'Taking a while? <a href="%s" class="button-primary">Click here to run it now</a>', $continue_action )
 		                   . '</p>';
-		echo '<div class="notice notice-warning">' . $message . '</div>';
+		echo '<div class="notice notice-warning">' . wp_kses_post( $message ) . '</div>';
 	}
 
 	public function admin_notice_upgrade_is_completed() {
 		$this->delete_flag( 'completed' );
 		$message = $this->get_success_message();
 		if ( ! empty( $message ) ) {
-			echo '<div class="notice notice-success">' . $message . '</div>';
+			echo '<div class="notice notice-success">' . wp_kses_post( $message ) . '</div>';
 		}
 	}
 

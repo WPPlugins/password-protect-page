@@ -450,13 +450,13 @@ if ( ! class_exists( 'PPW_Repository_Passwords' ) ) {
 		public function find_activated_password( $password, $params ) {
 			$args = wp_parse_args(
 				$params,
-				[
+				array(
 					'post_id'                => 0,
-					'roles'                  => [],
+					'roles'                  => array(),
 					'global_type'            => '',
 					'role_type'              => '',
 					'allow_to_check_expired' => true,
-				]
+				)
 			);
 
 			$like_where = '';
@@ -466,7 +466,7 @@ if ( ! class_exists( 'PPW_Repository_Passwords' ) ) {
 
 			$expired_where = '';
 			if ( $args['allow_to_check_expired'] ) {
-				$expired_where = " AND (expired_date IS NULL OR expired_date > UNIX_TIMESTAMP()) AND (usage_limit IS NULL OR hits_count < usage_limit) ";
+				$expired_where = ' AND (expired_date IS NULL OR expired_date > UNIX_TIMESTAMP()) AND (usage_limit IS NULL OR hits_count < usage_limit) ';
 			}
 
 			$query = $this->wpdb->prepare( "
@@ -488,13 +488,13 @@ if ( ! class_exists( 'PPW_Repository_Passwords' ) ) {
 		public function find_activated_passwords_by_ids( $password_ids, $params ) {
 			$args = wp_parse_args(
 				$params,
-				[
+				array(
 					'post_id'                => 0,
-					'roles'                  => [],
+					'roles'                  => array(),
 					'global_type'            => '',
 					'role_type'              => '',
 					'allow_to_check_expired' => true,
-				]
+				)
 			);
 
 			$password_ids     = array_map( 'absint', $password_ids );

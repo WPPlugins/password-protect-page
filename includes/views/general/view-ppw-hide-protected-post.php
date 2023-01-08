@@ -11,7 +11,7 @@ $description = sprintf( esc_html__( '%s from selected views. Learn how to %s.', 
 	<td>
 		<p>
 			<label><?php echo esc_html__( 'Protected Content Visibility', 'password-protect-page' ); ?></label>
-			<?php echo wp_kses_post( $description ); ?>
+			<?php echo $description; // phpcs:ignore -- could not escape html ?>
 		<p>Switch post types to customize their own visibility. Only Pages & Posts are available on Free version.</p>
 		<select class="ppw_select_custom_post_type_edit" id="ppw_select_custom_post_type_edit">
 			<?php

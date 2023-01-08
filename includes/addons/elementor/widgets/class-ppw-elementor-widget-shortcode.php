@@ -58,10 +58,10 @@ if ( ! class_exists( 'PPW_Shortcode_Widget' ) ) {
 		/**
 		 * Add Controls to Widgets
 		 */
-		protected function _register_controls() {    //phpcs:ignore
+		protected function _register_controls() {    //phpcs:ignore -- this is not our function
 			$is_gold_activate     = defined( 'PDA_GOLD_V3_VERSION' );
 			$is_ppwp_pro_activate = is_pro_active_and_valid_license();
-			$roles                = [];
+			$roles                = array();
 			$raw_roles            = apply_filters(
 				'ppw_supported_white_list_roles',
 				array(
@@ -82,29 +82,29 @@ if ( ! class_exists( 'PPW_Shortcode_Widget' ) ) {
 				)
 			);
 
-			$controls = [
-				[
+			$controls = array(
+				array(
 					'key'   => 'ppwp_protect_options',
-					'value' => [
+					'value' => array(
 						'label'     => __( 'Partial Content Protection', 'password-protect-page' ),
 						'type'      => \Elementor\Controls_Manager::HEADING,
 						'separator' => 'before',
-					],
-				],
-				[
+					),
+				),
+				array(
 					'key'   => 'ppwp_passwords',
-					'value' => [
+					'value' => array(
 						'label'       => __( 'Passwords', 'password-protect-page' ),
 						'type'        => \Elementor\Controls_Manager::TEXT,
 						'placeholder' => __( 'Enter your password, e.g. password1 password2', 'password-protect-page' ),
 						'default'     => 'password1 password2',
 						'description' => 'Multiple passwords are separated by space, case-sensitivity, no more than 100 characters and don’t contain [, ], “, ‘',
 						'label_block' => true,
-					],
-				],
-				[
+					),
+				),
+				array(
 					'key'   => 'ppwp_whitelisted_roles',
-					'value' => [
+					'value' => array(
 						'label'       => __( 'Whitelisted Roles', 'password-protect-page' ),
 						'type'        => \Elementor\Controls_Manager::SELECT2,
 						'placeholder' => __( 'Select whitelisted roles', 'password-protect-page' ),
@@ -112,26 +112,26 @@ if ( ! class_exists( 'PPW_Shortcode_Widget' ) ) {
 						'options'     => $roles,
 						'description' => 'Select user roles who can access protected area without having to enter passwords',
 						'label_block' => true,
-					],
-				],
-				[
+					),
+				),
+				array(
 					'key'   => 'ppwp_protected_content_headline',
-					'value' => [
+					'value' => array(
 						'label'     => __( 'Protected Content', 'password-protect-page' ),
 						'type'      => \Elementor\Controls_Manager::HEADING,
 						'separator' => 'before',
-					],
-				],
-				[
+					),
+				),
+				array(
 					'key'   => 'ppwp_protected_content',
-					'value' => [
+					'value' => array(
 						'type'    => \Elementor\Controls_Manager::WYSIWYG,
 						'default' => __( 'This is your protected content.', 'password-protect-page' ),
-					],
-				],
-				[
+					),
+				),
+				array(
 					'key'   => 'ppwp_show_content',
-					'value' => [
+					'value' => array(
 						'label'        => __( 'Show Content', 'password-protect-page' ),
 						'type'         => \Elementor\Controls_Manager::SWITCHER,
 						'default'      => 'no',
@@ -139,80 +139,80 @@ if ( ! class_exists( 'PPW_Shortcode_Widget' ) ) {
 						'label_off'    => __( 'Hide', 'essential-addons-elementor' ),
 						'return_value' => 'yes',
 						'description'  => 'You can force show content in order to style them properly.',
-					],
-				],
-				[
+					),
+				),
+				array(
 					'key'   => 'ppwp_protect_instruction',
-					'value' => [
+					'value' => array(
 						'label'     => __( 'Password Form', 'password-protect-page' ),
 						'type'      => \Elementor\Controls_Manager::HEADING,
 						'separator' => 'before',
-					],
-				],
-				[
+					),
+				),
+				array(
 					'key'   => 'ppwp_headline',
-					'value' => [
+					'value' => array(
 						'label'       => __( 'Headline', 'password-protect-page' ),
 						'type'        => \Elementor\Controls_Manager::TEXT,
 						'default'     => 'Restricted Content',
 						'label_block' => true,
-					],
-				],
-				[
+					),
+				),
+				array(
 					'key'   => 'ppwp_label',
-					'value' => [
+					'value' => array(
 						'label'       => __( 'Label', 'password-protect-page' ),
 						'type'        => \Elementor\Controls_Manager::TEXT,
 						'default'     => PPW_Constants::DEFAULT_SHORTCODE_LABEL,
 						'label_block' => true,
-					],
-				],
-				[
+					),
+				),
+				array(
 					'key'   => 'ppwp_description',
-					'value' => [
+					'value' => array(
 						'label'       => __( 'Description', 'password-protect-page' ),
 						'type'        => \Elementor\Controls_Manager::WYSIWYG,
 						'default'     => 'To view this protected content, enter the password below:',
 						'label_block' => true,
-					],
-				],
-				[
+					),
+				),
+				array(
 					'key'   => 'ppwp_placeholder',
-					'value' => [
+					'value' => array(
 						'label'       => __( 'Placeholder', 'password-protect-page' ),
 						'type'        => \Elementor\Controls_Manager::TEXT,
 						'default'     => '',
 						'label_block' => true,
-					],
-				],
-				[
+					),
+				),
+				array(
 					'key'   => 'ppwp_loading',
-					'value' => [
+					'value' => array(
 						'label'       => __( 'Loading', 'password-protect-page' ),
 						'type'        => \Elementor\Controls_Manager::TEXT,
 						'default'     => PPW_Constants::DEFAULT_SHORTCODE_LOADING,
 						'label_block' => true,
-					],
-				],
-				[
+					),
+				),
+				array(
 					'key'   => 'ppwp_button',
-					'value' => [
+					'value' => array(
 						'label'       => __( 'Button', 'password-protect-page' ),
 						'type'        => \Elementor\Controls_Manager::TEXT,
 						'default'     => 'Enter',
 						'label_block' => true,
-					],
-				],
-				[
+					),
+				),
+				array(
 					'key'   => 'ppwp_error_msg',
-					'value' => [
+					'value' => array(
 						'label'       => __( 'Error message', 'password-protect-page' ),
 						'type'        => \Elementor\Controls_Manager::TEXT,
 						'default'     => PPW_Constants::DEFAULT_SHORTCODE_ERROR_MSG,
 						'label_block' => true,
-					],
-				],
-			];
+					),
+				),
+			);
 
 			$controls = apply_filters( PPW_Constants::HOOK_SHORTCODE_ELEMENTOR_CONTROLS, $controls );
 
@@ -230,9 +230,9 @@ if ( ! class_exists( 'PPW_Shortcode_Widget' ) ) {
 		 * Render content.
 		 */
 		protected function render() {
-			$shortcode = do_shortcode( ( $this->generate_shortcode() ) );
+			$shortcode = do_shortcode( esc_html( $this->generate_shortcode() ) );
 			?>
-			<div class="elementor-shortcode"><?php echo $shortcode; ?></div>
+			<div class="elementor-shortcode"><?php echo $shortcode; // phpcs:ignores -- we already escape inside the $shortcode.?></div>
 			<?php
 		}
 
@@ -247,7 +247,7 @@ if ( ! class_exists( 'PPW_Shortcode_Widget' ) ) {
 		public function render_plain_content() {
 			// In plain mode, render without shortcode.
 
-			echo $this->generate_shortcode();
+			echo esc_html( $this->generate_shortcode() );
 		}
 
 		/**

@@ -17,9 +17,9 @@ $message_shortcode = sprintf(
 	__( '%s instead if you\'re using popular page builders, e.g. Elementor and Beaver Builder.', 'password-protect-page' ),
 	$link_shortcode
 );
-
-$page = isset( $_GET['page'] ) ? $_GET['page'] : null;
-$tab  = isset( $_GET['tab'] ) ? $_GET['tab'] : null;
+$_get = wp_unslash( $_GET );
+$page = isset( $_get['page'] ) ? $_get['page'] : null;
+$tab  = isset( $_get['tab'] ) ? $_get['tab'] : null;
 
 
 

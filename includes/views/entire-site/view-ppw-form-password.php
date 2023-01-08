@@ -37,27 +37,27 @@ $is_show_form		 = $end_date ? true : false;
 	<body class="ppwp-sitewide-protection">
 		<div class="pda-form-login ppw-swp-form-container">
 			<h1>
-				<a style="display: <?php echo $disable_logo ?>" title="<?php echo esc_attr__( 'This site is password protected by PPWP plugin', 'password-protect-page') ?>" class="ppw-swp-logo">Password Protect WordPress plugin</a>
+				<a style="display: <?php echo esc_attr( $disable_logo ); ?>" title="<?php echo esc_attr__( 'This site is password protected by PPWP plugin', 'password-protect-page') ?>" class="ppw-swp-logo">Password Protect WordPress plugin</a>
 			</h1>
 			<?php
 			do_action( 'ppw_sitewide_above_password_form_container' );
 			?>
-			<form <?php echo $form_transparency ?> class="ppw-swp-form" action="<?php echo $form_action; ?>" method="post">
+			<form <?php echo wp_kses_post( $form_transparency ); ?> class="ppw-swp-form" action="<?php echo esc_attr( $form_action ); ?>" method="post">
 				<?php do_action( 'ppw_sitewide_above_password_form' ); ?>
-				<label for="input_wp_protect_password"><?php echo $password_label ?></label>
+				<label for="input_wp_protect_password"><?php echo esc_html( $password_label ); ?></label>
 				<input class="input_wp_protect_password" type="password" id="input_wp_protect_password"
-					name="input_wp_protect_password" placeholder="<?php echo $password_placehoder ?>"/>
+					name="input_wp_protect_password" placeholder="<?php echo esc_attr( $password_placehoder ); ?>"/>
 				<?php
 					if ( $is_wrong_password ) {
 						?>
 							<div id="ppw_entire_site_wrong_password" class="ppw-entire-site-password-error">
-								<?php echo $err_msg; ?>
+								<?php echo wp_kses_post( $err_msg ); ?>
 							</div>
 						<?php
 					}
 					do_action( 'ppw_sitewide_above_submit_button' );
 				?>
-				<input type="submit" class="button button-primary button-login" value="<?php echo $btn_label ?>">
+				<input type="submit" class="button button-primary button-login" value="<?php echo esc_html( $btn_label ); ?>">
 				<?php do_action( 'ppw_sitewide_below_password_form' ); ?>
 			</form>
 		</div>

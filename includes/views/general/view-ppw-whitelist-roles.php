@@ -21,10 +21,10 @@ $roles = get_editable_roles();
 </tr>
 <tr id="wpp_free_roles_access" class="wpp_hide_role_access ppwp_free_version">
 	<td></td>
-	<td><p><?php echo esc_html__( 'Grant access to these user roles only', PPW_Constants::DOMAIN ) ?></p>
+	<td><p><?php echo esc_html__( 'Grant access to these user roles only', PPW_Constants::DOMAIN ); ?></p>
 		<select multiple="multiple" class="wpp_roles_select ppwp_select2">
 			<?php foreach ( $roles as $role_name => $role_info ) { ?>
-				<option><?php echo $role_name ?></option>
+				<option><?php echo esc_html( $role_name ); ?></option>
 			<?php } ?>
 		</select>
 	</td>

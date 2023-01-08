@@ -29,14 +29,15 @@ if ( ! class_exists( 'PPW_Entire_Site_Services' ) ) {
 		 * @return array|bool
 		 */
 		function parse_cookie_entire_site() {
+			$_cookie     = wp_unslash( $_COOKIE );
 			$cookie_name = PPW_Constants::ENTIRE_SITE_COOKIE_NAME;
-			if ( empty( $_COOKIE[ $cookie_name ] ) ) {
+			if ( empty( $_cookie[ $cookie_name ] ) ) {
 				return false;
 			}
 
-			$cookie          = $_COOKIE[ $cookie_name ];
+			$cookie          = $_cookie[ $cookie_name ];
 			$cookie_elements = explode( '|', $cookie );
-			if ( count( $cookie_elements ) != 2 ) {
+			if ( count( $cookie_elements ) !== 2 ) {
 				return false;
 			}
 
@@ -51,11 +52,12 @@ if ( ! class_exists( 'PPW_Entire_Site_Services' ) ) {
 		 * @return bool
 		 */
 		public function entire_site_is_valid_password( $password ) {
-			if ( ! isset( $_REQUEST['input_wp_protect_password'] ) ) {
+			$_request = wp_unslash( $_REQUEST );
+			if ( ! isset( $_request['input_wp_protect_password'] ) ) {
 				return false;
 			}
 
-			$password_input = $_REQUEST['input_wp_protect_password'];
+			$password_input = $_request['input_wp_protect_password'];
 
 			$validated = md5( $password_input ) === $password;
 
@@ -91,8 +93,9 @@ if ( ! class_exists( 'PPW_Entire_Site_Services' ) ) {
 		public function entire_site_redirect_after_enter_password() {
 			// Can get the HTTP_REFERER first as the redirect URL that:
 			// Fixes the private link redirection belonged to PPP Pro.
-			if ( ! empty( $_SERVER['HTTP_REFERER'] ) ) {
-				$current_url = $_SERVER['HTTP_REFERER']; //phpcs:ignore
+			$_server = wp_unslash( $_SERVER );
+			if ( ! empty( $_server['HTTP_REFERER'] ) ) {
+				$current_url = $_server['HTTP_REFERER'];
 			} else {
 				global $wp;
 				$current_url = add_query_arg( $wp->query_string, '', home_url( $wp->request ) );

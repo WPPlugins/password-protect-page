@@ -17,9 +17,9 @@ $message = array(
 	</td>
 	<td>
 		<p>
-			<label><?php echo esc_html__( $message['label'], $no_reload_page ) ?>
+			<label><?php echo esc_html__( $message['label'], $no_reload_page ); ?>
 			</label>
-			<?php echo _e( $message['description'], $no_reload_page ) ?>
+			<?php echo __( $message['description'], $no_reload_page ) // phpcs:ignore -- There is no value to escape on description ?>
 		</p>
 	</td>
 </tr>

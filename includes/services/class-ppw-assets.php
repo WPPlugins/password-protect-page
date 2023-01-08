@@ -335,12 +335,12 @@ if ( ! class_exists( 'PPW_Asset_Services' ) ) {
 		public function load_css_hide_feature_set_password_wp() {
 			$page_post_screens = apply_filters(
 				PPW_Constants::HOOK_HIDE_DEFAULT_PW_WP_POSITION,
-				[
+				array(
 					'edit-post',
 					'edit-page',
 					'page',
 					'post',
-				]
+				)
 			);
 			if ( in_array( $this->screen, $page_post_screens, true ) ) {
 				wp_enqueue_style( 'ppw-hide-default-css', PPW_DIR_URL . 'admin/css/ppw-hide-default.css', array(), PPW_VERSION, 'all' );

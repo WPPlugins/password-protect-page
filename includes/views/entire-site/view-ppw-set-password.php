@@ -31,7 +31,7 @@ $is_display           = $is_protected ? '' : 'ppwp-hidden-password';
 	<tr class="ppwp_logic_show_input_password <?php echo esc_attr( $is_display ) ?>">
 		<td></td>
 		<td class="ppwp_set_height_for_password_entire_site">
-			<p><?php _e( 'You’ve set a password to protect your site.', PPW_Constants::DOMAIN ) ?></p>
+			<p><?php esc_html_e( 'You’ve set a password to protect your site.', PPW_Constants::DOMAIN ); ?></p>
 			<div class="ppwp_wrap_new_password_for_entire_site ppwp_wrap_new_password">
 				<label class="pda_switch" for="ppwp_set_new_password_for_entire_site">
 					<input type="checkbox" id="ppwp_set_new_password_for_entire_site"/>

@@ -357,7 +357,7 @@ class PPW_Public {
 			exit();
 		}
 
-		$password = wp_unslash( $_POST['post_password'] );
+		$password = wp_unslash( $_POST['post_password'] ); // phpcs:ignore -- not sanitize password because we allow all character.
 
 		$this->password_services->handle_after_enter_password_in_password_form( $post_id, $password );
 	}
@@ -370,6 +370,7 @@ class PPW_Public {
 	 * @return string Action URL after generated.
 	 */
 	public function ppw_core_get_ppf_action_url( $action_url ) {
+		$_get = wp_unslash( $_GET );
 		if ( ! ppw_core_get_setting_type_bool_by_option_name( PPW_Constants::USE_CUSTOM_FORM_ACTION, PPW_Constants::MISC_OPTIONS ) ) {
 			return $action_url;
 		}
@@ -384,8 +385,8 @@ class PPW_Public {
 			null
 		);
 
-		if ( isset( $_GET['ppws'] ) ) {
-			$url = add_query_arg( 'ppws', $_GET['ppws'], $url );
+		if ( isset( $_get['ppws'] ) ) {
+			$url = add_query_arg( 'ppws', $_get['ppws'], $url );
 		}
 
 		return $url;
@@ -414,8 +415,9 @@ class PPW_Public {
 	 * @return integer
 	 */
 	public function set_sitewide_form_action( $form_action ) {
-		if ( isset( $_GET['ppws'] ) ) {
-			$form_action = $form_action . '&ppws=' . $_GET['ppws'];
+		$_get = wp_unslash( $_GET );
+		if ( isset( $_get['ppws'] ) ) {
+			$form_action = $form_action . '&ppws=' . $_get['ppws'];
 		}
 
 		return $form_action;
@@ -432,7 +434,7 @@ class PPW_Public {
 			return;
 		}
 
-		$password    = wp_unslash( $_GET['ppw_ac'] );
+		$password    = wp_unslash( $_GET['ppw_ac'] ); // phpcs:ignore -- not sanitize password because we allow all character.
 		$post_id     = get_the_ID();
 		$permalink   = get_permalink( $post_id );
 		$current_url = apply_filters( 'ppwp_access_link', $permalink, $post_id );
@@ -480,10 +482,8 @@ class PPW_Public {
 			);
 			wp_die();
 		}
-		$post_id  = $_POST['post_id'];
-		$password = $_POST['post_password'];
-		$post_id  = absint( $post_id );
-		$password = wp_unslash( $password );
+		$post_id  = absint( $_POST['post_id'] );
+		$password = wp_unslash( $_POST['post_password'] ); // phpcs:ignore -- we allow all value for password
 
 		// Not check password if post does not exist.
 		$post = get_post( $post_id );

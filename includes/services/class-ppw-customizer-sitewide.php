@@ -331,40 +331,40 @@ if ( ! class_exists( 'PPW_Customizer_Sitewide' ) ) {
 		 * @return void
 		 */
 	    public function dynamic_styles() {
-	    	$sw_custom_css = $this->get_preset_css();
-		    $sw_custom_css = $sw_custom_css . "
+		    $sw_custom_css = $this->get_preset_css();
+		    $sw_custom_css = $sw_custom_css . '
 			.pda-form-login {
-				width: " . get_theme_mod( 'ppwp_pro_form_instructions_width' ) . "px!important;
+				width: ' . esc_attr( get_theme_mod( 'ppwp_pro_form_instructions_width' ) ) . 'px!important;
 			}
 
 			.pda-form-login label {
-				font-size: " . get_theme_mod( 'ppwp_pro_form_instructions_password_label_font_size' ) . "px!important;
-				color: " . get_theme_mod( 'ppwp_pro_form_instructions_password_label_color' ) . "!important;
+				font-size: ' . esc_attr( get_theme_mod( 'ppwp_pro_form_instructions_password_label_font_size' ) ) . 'px!important;
+				color: ' . esc_attr( get_theme_mod( 'ppwp_pro_form_instructions_password_label_color' ) ) . '!important;
 			}
 
 			.pda-form-login form {
-				background-color: " . get_theme_mod( 'ppwp_pro_form_instructions_background_color' ) . "!important;
-				border-radius: " . get_theme_mod( 'ppwp_pro_form_instructions_border_radius' ) . "px!important;
+				background-color: ' . esc_attr( get_theme_mod( 'ppwp_pro_form_instructions_background_color' ) ) . '!important;
+				border-radius: ' . esc_attr( get_theme_mod( 'ppwp_pro_form_instructions_border_radius' ) ) . 'px!important;
 			}
 
 			.pda-form-login a.ppw-swp-logo {
-				background-image: none, url(" . get_theme_mod( 'ppwp_pro_logo_customize', PPW_DIR_URL . 'includes/views/entire-site/assets/ppwp-logo.png' ) . ")!important;
+				background-image: none, url(' . esc_url( get_theme_mod( 'ppwp_pro_logo_customize', PPW_DIR_URL . 'includes/views/entire-site/assets/ppwp-logo.png' ) ) . ')!important;
 				background-size: cover;
-				width: " . get_theme_mod( 'ppwp_pro_logo_customize_width', '' ) . "px!important;
-				height: " . get_theme_mod( 'ppwp_pro_logo_customize_height', '' ) . "px!important;
-				border-radius: " . get_theme_mod( 'ppwp_pro_logo_customize_border_radius', '' ) . "%!important;
+				width: ' . esc_attr( get_theme_mod( 'ppwp_pro_logo_customize_width', '' ) ) . 'px!important;
+				height: ' . esc_attr( get_theme_mod( 'ppwp_pro_logo_customize_height', '' ) ) . 'px!important;
+				border-radius: ' . esc_attr( get_theme_mod( 'ppwp_pro_logo_customize_border_radius', '' ) ) . '%!important;
 			}
 			
 			.pda-form-login .button-login {
-				color: " .  get_theme_mod( 'ppwp_pro_form_button_text_color' ) . "!important;
-				background-color: " . get_theme_mod( 'ppwp_pro_form_button_background_color' ) . "!important;
-				border-color: " . get_theme_mod( 'ppwp_pro_form_button_background_color' ) . "!important;
+				color: ' . esc_attr( get_theme_mod( 'ppwp_pro_form_button_text_color' ) ) . '!important;
+				background-color: ' . esc_attr( get_theme_mod( 'ppwp_pro_form_button_background_color' ) ) . '!important;
+				border-color: ' . esc_attr( get_theme_mod( 'ppwp_pro_form_button_background_color' ) ) . '!important;
 			}
-			";
+			';
 
 			// remove space in $sw_custom_css.
 			$sw_custom_css = $this->optimize_css( $sw_custom_css );
-			echo $sw_custom_css;
+			echo $sw_custom_css; // phpcs:ignore -- we already escase inside the css
 		}
 
 		/*
@@ -407,7 +407,7 @@ if ( ! class_exists( 'PPW_Customizer_Sitewide' ) ) {
 	     */
 	    public function get_preset_css() {
 		    $default_preset = 'default0';
-		    $preset         = get_theme_mod( 'ppw_customize_presets_settings', $default_preset );
+		    $preset         = esc_attr( get_theme_mod( 'ppw_customize_presets_settings', $default_preset ) );
 		    $sw_custom_css  = '';
 		    if ( $preset !== $default_preset ) {
 			    $templates = $this->get_templates();
@@ -432,7 +432,7 @@ if ( ! class_exists( 'PPW_Customizer_Sitewide' ) ) {
 	    }
 
 	    public function load_css_to_pro() {
-	    	echo $this->optimize_css( $this->get_preset_css() );
+		    echo $this->optimize_css( $this->get_preset_css() ); // phpcs:ignores -- we don't need to escape css, already escape $preset above
 	    }
 
 

@@ -252,7 +252,7 @@ class Password_Protect_Page {
 				$curr_theme = wp_get_theme();
 				$theme_name = $curr_theme->get( 'Name' );
 				if ( method_exists( $curr_theme, 'get' )
-				     && in_array( $theme_name, [ 'Edubin', 'StoreVilla' ] ) ) {
+				     && in_array( $theme_name, array( 'Edubin', 'StoreVilla' ) ) ) {
 					require_once( ABSPATH . WPINC . '/class-wp-customize-section.php' );
 				}
 			}
@@ -407,16 +407,13 @@ class Password_Protect_Page {
 
 		// Register ppwp_content_protector shortcode with WordPress.
 		$this->loader->add_action( 'init', $plugin_public, 'register_shortcodes' );
-
-		//phpcs:ignore
-		#region add hook to handle feature "Hide Protected Content"
+		// Add hook to handle feature "Hide Protected Content".
 		$this->loader->add_filter( 'posts_where_paged', $plugin_public, 'handle_hide_post_protected', 10, 2 );
 		$this->loader->add_filter( 'widget_posts_args', $plugin_public, 'handle_hide_post_protected_recent_post', 10, 1 );
 		$this->loader->add_filter( 'get_next_post_where', $plugin_public, 'handle_hide_post_protected_next_and_previous', 10, 1 );
 		$this->loader->add_filter( 'get_previous_post_where', $plugin_public, 'handle_hide_post_protected_next_and_previous', 10, 1 );
 		$this->loader->add_filter( 'get_pages', $plugin_public, 'handle_hide_page_protected', 10, 2 );
 		$this->loader->add_filter( 'wpseo_exclude_from_sitemap_by_post_ids', $plugin_public, 'handle_hide_page_protected_yoast_seo_sitemaps', 10, 1 );
-		//phpcs:ignore #endregion
 
 		$this->loader->add_filter( 'ppwp_ppf_action_url', $plugin_public, 'ppw_core_get_ppf_action_url' );
 		$this->loader->add_action( 'wp', $plugin_public, 'ppw_core_validate_login', 5 );

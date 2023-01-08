@@ -1,5 +1,5 @@
 body.ppwp-sitewide-protection {
-background: #2a2c2e url("<?php echo ppw_get_background_image( 'sw-default2.jpg' ); ?>") no-repeat center/cover !important;
+background: #2a2c2e url("<?php echo esc_url( ppw_get_background_image( 'sw-default2.jpg' ) ); ?>") no-repeat center/cover !important;
 }
 
 .pda-form-login {

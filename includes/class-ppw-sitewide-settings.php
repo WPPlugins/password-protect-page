@@ -6,6 +6,7 @@ if ( ! class_exists( 'PPW_Sitewide_Settings' ) ) {
 		 * Render UI sitewide submenu settings page
 		 */
         public function render_ui() {
+	        $_get       = wp_unslash( $_GET );
 	        $head_title = is_pro_active_and_valid_license() ? 'PPWP Pro' : 'PPWP Lite';
 			?>
 			<div class="wrap">
@@ -14,8 +15,8 @@ if ( ! class_exists( 'PPW_Sitewide_Settings' ) ) {
 					<?php echo esc_html__( $head_title . ': Sitewide Protection', 'password-protect-page' ); ?>
 				</h2>
 				<?php
-				$general_tab  = apply_filters( PPW_Constants::HOOK_SITEWIDE_TAB, 'general' );
-				$activated_tab = isset( $_GET['tab'] ) ? $_GET['tab'] : $general_tab;
+				$general_tab   = apply_filters( PPW_Constants::HOOK_SITEWIDE_TAB, 'general' );
+				$activated_tab = isset( $_get['tab'] ) ? $_get['tab'] : $general_tab;
 				$this->render_tabs( $activated_tab );
 				$this->render_content( $activated_tab );
 				?>
@@ -55,7 +56,7 @@ if ( ! class_exists( 'PPW_Sitewide_Settings' ) ) {
 					}
 					?>
 					<a href="?page=<?php echo esc_html( PPW_Constants::SITEWIDE_PAGE_PREFIX ); ?>&tab=<?php echo esc_attr( $tab['tab'] ); ?>"
-					   class="nav-tab <?php echo $active_tab === $tab['tab'] ? 'nav-tab-active' : ''; ?>"><?php _e( $tab['tab_name'], PPW_Constants::DOMAIN ); ?></a>
+					   class="nav-tab <?php echo $active_tab === $tab['tab'] ? 'nav-tab-active' : ''; ?>"><?php esc_attr_e( $tab['tab_name'], PPW_Constants::DOMAIN ); ?></a>
 				<?php } ?>
 			</h2>
 			<?php

@@ -1,6 +1,6 @@
 <form class="ppw_main_container" id="wp_protect_password_general_form">
 	<input type="hidden" id="ppw_general_form_nonce"
-	       value="<?php echo wp_create_nonce( PPW_Constants::GENERAL_FORM_NONCE ); ?>"/>
+	       value="<?php echo esc_attr( wp_create_nonce( PPW_Constants::GENERAL_FORM_NONCE ) ); ?>"/>
 	<table class="ppwp_settings_table" cellpadding="4">
 		<tr id="pda-password-protection">
 			<td colspan="2">

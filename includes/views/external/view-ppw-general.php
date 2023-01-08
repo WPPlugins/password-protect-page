@@ -16,19 +16,19 @@ $password_type_options = array(
 <div class="ppw_main_container" id="ppw_shortcodes_form">
 	<form id="wpp_external_form" method="post">
 		<input type="hidden" id="ppw_general_form_nonce"
-		       value="<?php echo wp_create_nonce( PPW_Constants::GENERAL_FORM_NONCE ); ?>"/>
+		       value="<?php echo esc_attr( wp_create_nonce( PPW_Constants::GENERAL_FORM_NONCE ) ); ?>"/>
 		<table class="ppwp_settings_table" cellpadding="4">
 			<tr>
 				<td>
-					<label class="pda_switch" for="<?php echo PPW_Constants::USING_RECAPTCHA; ?>">
+					<label class="pda_switch" for="<?php echo esc_attr( PPW_Constants::USING_RECAPTCHA ); ?>">
 						<input type="checkbox"
-						       id="<?php echo PPW_Constants::USING_RECAPTCHA; ?>" <?php echo $using_recaptcha; ?>>
+						       id="<?php echo esc_attr( PPW_Constants::USING_RECAPTCHA ); ?>" <?php echo esc_html( $using_recaptcha ); ?>>
 						<span class="pda-slider round"></span>
 					</label>
 				</td>
 				<td>
 					<p style="margin-bottom: 6px;">
-						<label><?php _e( 'Enable Google reCAPTCHA Protection', 'password-protect-page' ) ?></label>
+						<label><?php esc_attr_e( 'Enable Google reCAPTCHA Protection', 'password-protect-page' ) ?></label>
 						<a rel="noopener" target="_blank" href="https://passwordprotectwp.com/docs/add-google-recaptcha-wordpress-password-form/?utm_source=user-website&utm_medium=integration-recaptcha&utm_campaign=ppwp-free">Protect
 							your password form</a> from abuse and spam while allowing real user access only
 					</p>
@@ -37,7 +37,7 @@ $password_type_options = array(
 						id="wpp_recaptcha_options"
 					>
 						<div>
-							<p><?php _e( 'Choose reCAPTCHA type', 'password-protect-page' ); ?></p>
+							<p><?php esc_attr_e( 'Choose reCAPTCHA type', 'password-protect-page' ); ?></p>
 							<select
 								class="ppw_main_container select"
 								id="wpp_recaptcha_type"
@@ -45,20 +45,20 @@ $password_type_options = array(
 								<?php
 								foreach ( $type_options as $key => $value ) {
 									$selected = $key === $recaptcha_type ? 'selected="selected"' : '';
-									echo '<option value="' . $key . '" ' . $selected . '>' . $value . '</option>';
+									echo '<option value="' . esc_attr( $key ) . '" ' . esc_html( $selected ) . '>' . esc_html( $value ) . '</option>';
 								}
 								?>
 								<option value="recaptcha_v2_invisible"
-								        disabled><?php echo __( 'reCAPTCHA v2 - Invisible', 'password-protect-page' ); ?></option>
+								        disabled><?php echo esc_html__( 'reCAPTCHA v2 - Invisible', 'password-protect-page' ); ?></option>
 							</select>
 						</div>
 						<div style="max-width: 25rem;">
-							<p><?php _e( 'Choose which password form to apply reCAPTCHA', 'password-protect-page' ); ?></p>
+							<p><?php esc_attr_e( 'Choose which password form to apply reCAPTCHA', 'password-protect-page' ); ?></p>
 							<select id="wpp_recaptcha_password_types" class="ppw_main_container select ppw_select_types" required multiple="multiple">
 								<?php
 								foreach ( $password_type_options as $key => $value ) {
 									$selected = in_array( $key, $password_types) ? 'selected="selected"' : '';
-									echo '<option value="' . $key . '" ' . $selected . '>' . $value . '</option>';
+									echo '<option value="' . esc_attr( $key ) . '" ' . esc_html( $selected ) . '>' . esc_html( $value ) . '</option>';
 								}
 								?>
 							</select>

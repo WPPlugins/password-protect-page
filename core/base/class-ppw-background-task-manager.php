@@ -38,7 +38,14 @@ abstract class PPW_Background_Task_Manager extends PPW_Module {
 			$this->continue_run();
 		}
 
-		wp_safe_redirect( remove_query_arg( [ $this->get_action(), '_wpnonce' ] ) );
+		wp_safe_redirect(
+			remove_query_arg(
+				array(
+					$this->get_action(),
+					'_wpnonce',
+				)
+			)
+		);
 		die;
 	}
 

@@ -24,13 +24,13 @@ if ( ! class_exists( 'PPW_Migration_Manager' ) ) {
 			$action = 'admin_notices';
 
 			if ( is_admin() && $this->get_flag( 'completed' ) ) {
-				add_action( $action, [ $this, 'admin_notice_upgrade_is_completed' ] );
+				add_action( $action, array( $this, 'admin_notice_upgrade_is_completed' ) );
 			}
 
 			$migration = $this->get_task_runner();
 
 			if ( $migration->is_running() ) {
-				add_action( $action, [ $this, 'admin_notice_upgrade_is_running' ] );
+				add_action( $action, array( $this, 'admin_notice_upgrade_is_running' ) );
 			}
 		}
 
@@ -69,9 +69,11 @@ if ( ! class_exists( 'PPW_Migration_Manager' ) ) {
 			}
 
 			foreach ( $upgrade_callbacks as $callback ) {
-				$updater->push_to_queue( [
-					'callback' => $callback
-				] );
+				$updater->push_to_queue(
+					array(
+						'callback' => $callback,
+					)
+				);
 			}
 
 			$updater->save()->dispatch();
@@ -83,7 +85,7 @@ if ( ! class_exists( 'PPW_Migration_Manager' ) ) {
 			$prefix               = 'migrate_v_';
 			$migrations_class     = $this->get_migrations_class();
 			$migration_reflection = new ReflectionClass( $migrations_class );
-			$callbacks            = [];
+			$callbacks            = array();
 
 			$methods = $migration_reflection->getMethods();
 			foreach ( $methods as $method ) {
@@ -102,7 +104,7 @@ if ( ! class_exists( 'PPW_Migration_Manager' ) ) {
 					continue;
 				}
 
-				$callbacks[] = [ $migrations_class, $method_name ];
+				$callbacks[] = array( $migrations_class, $method_name );
 			}
 
 			return $callbacks;
@@ -112,14 +114,14 @@ if ( ! class_exists( 'PPW_Migration_Manager' ) ) {
 			$upgrade_link = $this->get_continue_action_url();
 			$message      = '<p>' . sprintf( __( '%s To keep password protecting your private content, we have to <a href="https://passwordprotectwp.com/password-migration/" target="_blank"  rel="noopener noreferrer">migrate your passwords</a> to our plugin. The migration process is running in the background.', 'password-protect-page' ), $this->get_updater_label() ) . '</p>';
 			$message      .= '<p>' . sprintf( 'Taking a while? <a href="%s" class="button-primary">Click here to run it now</a>', $upgrade_link ) . '</p>';
-			echo '<div class="notice notice-warning">' . $message . '</div>';
+			echo '<div class="notice notice-warning">' . $message . '</div>'; // phpcs:ignore -- we don’t need to escape for this
 		}
 
 		public function admin_notice_upgrade_is_completed() {
 			$this->delete_flag( 'completed' );
 			$message = $this->get_success_message();
 			if ( ! empty( $message ) ) {
-				echo '<div class="notice notice-success">' . $message . '</div>';
+				echo '<div class="notice notice-success">' . $message . '</div>'; // phpcs:ignore -- we don’t need to escape for this
 			}
 		}
 

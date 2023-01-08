@@ -38,7 +38,7 @@ function ppw_free_feature_set_password_in_meta_box( $post ) {
 	?>
 	<div id="passwords-roles-map" class="ppwp-post-protection">
 		<input type="hidden" id="ppw_meta_box_nonce"
-		       value="<?php echo wp_create_nonce( PPW_Constants::META_BOX_NONCE ); ?>">
+		       value="<?php echo esc_attr( wp_create_nonce( PPW_Constants::META_BOX_NONCE ) ); ?>">
 		<span id="post-protection-status"> Password protected by
                 <span id="number_roles"><?php echo esc_html( $no_roles ); ?></span>
             </span><a href="#protection" class="edit-post-protection hide-if-no-js pup-tooltip" role="button"
@@ -62,7 +62,7 @@ function ppw_free_feature_set_password_in_meta_box( $post ) {
 				<select class="pda-selected-role-select2" name="post-protection-role" id="is_role_selected">
 					<option value="global">global</option>
 					<?php foreach ( $roles as $role_name => $role_info ): ?>
-						<option <?php echo esc_attr( in_array( $role_name, [] ) ? 'selected="selected"' : '' ); ?>" value="<?php echo esc_attr( $role_name ); ?>">
+						<option <?php echo esc_attr( in_array( $role_name, array() ) ? 'selected="selected"' : '' ); ?>" value="<?php echo esc_attr( $role_name ); ?>">
 						<?php echo esc_html( $role_name ); ?>
 						</option>
 					<?php endforeach; ?>

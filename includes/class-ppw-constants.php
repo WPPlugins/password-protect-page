@@ -25,9 +25,7 @@ if ( ! class_exists( 'PPW_Constants' ) ) {
 	 * Class PPW_Free_Constants
 	 */
 	class PPW_Constants {
-
-		//phpcs:ignore
-		#region Hook
+		// Hook.
 		const HOOK_IS_PRO_ACTIVATE = 'ppw_is_pro_activate';
 
 		const HOOK_CUSTOM_STYLE_FORM_ENTIRE_SITE = 'ppw_free_custom_style_form_entire_site';
@@ -177,11 +175,9 @@ if ( ! class_exists( 'PPW_Constants' ) ) {
 		const HOOK_ADVANCED_TAB_LOAD_ASSETS = 'ppw_misc_tab_load_assets';
 
 		const HOOK_ADVANCED_VALID_INPUT_DATA = 'ppw_misc_valid_input_data';
+		// End hook.
 
-		//phpcs:ignore #endregion
-
-		//phpcs:ignore
-		#region short code attribute
+		// Short code attribute.
 		const SHORT_CODE_FORM_HEADLINE = '[PPWP_FORM_HEADLINE]';
 
 		const SHORT_CODE_FORM_INSTRUCT = '[PPWP_FORM_INSTRUCTIONS]';
@@ -209,10 +205,9 @@ if ( ! class_exists( 'PPW_Constants' ) ) {
 		const SHORTCODE_DESC_ABOVE_BTN = '[SHORTCODE_DESC_ABOVE_BTN]';
 
 		const SHORTCODE_DESC_BELOW_FORM = '[SHORTCODE_DESC_BELOW_FORM]';
-		//phpcs:ignore #endregion
+		// End short code attribute.
 
-		//phpcs:ignore
-		#region Default
+		// Default.
 		const DEFAULT_SUBMIT_LABEL = 'Enter';
 
 		const DEFAULT_PASSWORD_LABEL = 'Password:';
@@ -264,10 +259,9 @@ if ( ! class_exists( 'PPW_Constants' ) ) {
 		const DEFAULT_SHOW_PASSWORD_TEXT_SIZE = '';
 
 		const DEFAULT_PASSWORD_LABEL_FONT_COLOR = '';
-		//phpcs:ignore #endregion
+		// End default.
 
-		//phpcs:ignore
-		#region Message
+		// Message.
 		const DEFAULT_FORM_MESSAGE = 'This content is password protected. To view it please enter your password below:';
 
 		const DEFAULT_SHORTCODE_DESC_ABOVE_PWD_BTN = '';
@@ -285,10 +279,9 @@ if ( ! class_exists( 'PPW_Constants' ) ) {
 		const DUPLICATE_PASSWORD = 'You can\'t create duplicate password. Please try again.';
 
 		const SPACE_PASSWORD = 'Spaces not accepted in password. Please remove them and try again.';
-		//phpcs:ignore #endregion
+		// End message.
 
-		//phpcs:ignore
-		#region modules
+		// Modules.
 		const MENU_NAME = 'wp_protect_password_options';
 
 		const SITEWIDE_PAGE_PREFIX = 'ppwp-sitewide';
@@ -312,7 +305,7 @@ if ( ! class_exists( 'PPW_Constants' ) ) {
 		const TROUBLESHOOT_SETTINGS_MODULE = 'troubleshooting';
 
 		const SHORTCODES_SETTINGS_MODULE = 'shortcodes';
-		//phpcs:ignore #endregion
+		// End modules.
 
 		const COOKIE_NAME = 'wp-postpass-role_';
 
@@ -436,7 +429,6 @@ if ( ! class_exists( 'PPW_Constants' ) ) {
 
 		const TBL_VERSION = 'pda-pwd-tbl-version';
 
-		//phpcs:ignore
 		const DB_DATA_COLUMN_TABLE = array(
 			array(
 				'old_version' => '1.0',
@@ -460,7 +452,6 @@ if ( ! class_exists( 'PPW_Constants' ) ) {
 			),
 		);
 
-		//phpcs:ignore
 		const DB_UPDATE_COLUMN_TABLE = array(
 			array(
 				'old_version' => '1.4',
@@ -480,9 +471,8 @@ if ( ! class_exists( 'PPW_Constants' ) ) {
 
 		const MASTER_COOKIE_NAME = 'ppw_master-';
 
-		//phpcs:ignore
-		#region Const for feature "Hide Protected Content".
-		//phpcs:ignore
+		// Const for feature "Hide Protected Content".
+
 		const DEFAULT_POST_TYPE = array( 'post', 'page' );
 
 		const HIDE_PROTECTED = 'ppw_hide_protected_';
@@ -510,9 +500,8 @@ if ( ! class_exists( 'PPW_Constants' ) ) {
 		const EVERYWHERE_PAGE = 'ppw_everywhere_pages';
 
 		const XML_YOAST_SEO_SITEMAPS = 'ppw_xml_yoast_seo_sitemaps';
-		//phpcs:ignore #endregion
+		// End const for feature "Hide Protected Content".
 
-		//phpcs:ignore
 		const PROTECTION_STATUS = array(
 			'protect'   => 1,
 			'unprotect' => 0,
@@ -521,7 +510,6 @@ if ( ! class_exists( 'PPW_Constants' ) ) {
 		const PROTECT_LABEL = 'Protect';
 
 		const UNPROTECT_LABEL = 'Unprotect';
-		//phpcs:ignore #endregion
 
 		const CONTEXT_PASSWORD_FORM = 'PPF';
 

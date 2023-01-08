@@ -10,7 +10,7 @@ unset( $post_types['page'] );
 			<label>
 				<?php echo esc_html__( 'Post Type Protection', PPW_Constants::DOMAIN ); ?>
 			</label>
-			<?php echo _e( '<a target="_blank" rel="noopener noreferrer" href="https://passwordprotectwp.com/docs/settings/?utm_source=user-website&utm_medium=settings-general-tab&utm_campaign=ppwp-free#cpt">Select which custom post types</a> you want to password protect. Default: Pages & Posts.', PPW_Constants::DOMAIN ); ?>
+			<?php echo _e( '<a target="_blank" rel="noopener noreferrer" href="https://passwordprotectwp.com/docs/settings/?utm_source=user-website&utm_medium=settings-general-tab&utm_campaign=ppwp-free#cpt">Select which custom post types</a> you want to password protect. Default: Pages & Posts.', PPW_Constants::DOMAIN ); // phpcs:ignore -- there is no value to escape. ?>
 		</p>
 		<div class="ppw_wrap_select_protection_selected">
 			<div class="ppw_wrap_protection_selected">

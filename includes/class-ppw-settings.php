@@ -6,6 +6,7 @@ if ( ! class_exists( "PPW_Settings" ) ) {
 		 * Render UI settings page
 		 */
 		public function render_ui() {
+			$_get = wp_unslash( $_GET );
 			$plugin_info = apply_filters( PPW_Constants::HOOK_PLUGIN_INFO, array(
 				'name'    => 'Password Protect WordPress - PPWP',
 				'version' => PPW_VERSION
@@ -14,12 +15,12 @@ if ( ! class_exists( "PPW_Settings" ) ) {
 			<div class="wrap">
 				<div id="icon-themes" class="icon32"></div>
 				<h2>
-					<?php _e( $plugin_info['name'], 'password-protect-page' ); ?>
-					<span class="ppwp_version"><?php _e( $plugin_info['version'] ) ?></span>
+					<?php esc_html_e( $plugin_info['name'], 'password-protect-page' ); ?>
+					<span class="ppwp_version"><?php esc_html_e( $plugin_info['version'] ) ?></span>
 				</h2>
 				<?php
 				$default_tab  = apply_filters( PPW_Constants::HOOK_DEFAULT_TAB, 'general' );
-				$activate_tab = isset( $_GET['tab'] ) ? $_GET['tab'] : $default_tab;
+				$activate_tab = isset( $_get['tab'] ) ? $_get['tab'] : $default_tab;
 				$this->render_tabs( $activate_tab );
 				$this->render_content( $activate_tab );
 				?>
@@ -79,7 +80,7 @@ if ( ! class_exists( "PPW_Settings" ) ) {
 					}
 					?>
 					<a href="?page=<?php echo esc_html( PPW_Constants::MENU_NAME ); ?>&tab=<?php echo esc_attr( $tab['tab'] ); ?>"
-					   class="nav-tab <?php echo $active_tab === $tab['tab'] ? 'nav-tab-active' : ''; ?>"><?php _e( $tab['tab_name'], PPW_Constants::DOMAIN ); ?></a>
+					   class="nav-tab <?php echo $active_tab === $tab['tab'] ? 'nav-tab-active' : ''; ?>"><?php esc_html_e( $tab['tab_name'], PPW_Constants::DOMAIN ); ?></a>
 				<?php } ?>
 			</h2>
 			<?php

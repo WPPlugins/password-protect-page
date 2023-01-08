@@ -5,6 +5,7 @@ class PPW_External_Settings {
 	 * Render UI external submenu settings page.
 	 */
     public function render_ui() {
+		$_get = wp_unslash( $_GET );
         $head_title = is_pro_active_and_valid_license() ? 'PPWP Pro' : 'PPWP Lite';
 		?>
 		<div class="wrap">
@@ -13,7 +14,7 @@ class PPW_External_Settings {
 				<?php echo esc_html__( $head_title . ': Integrations', 'password-protect-page' ); ?>
 			</h2>
 			<?php
-			$activated_tab = isset( $_GET['tab'] ) ? $_GET['tab'] : 'recaptcha';
+			$activated_tab = isset( $_get['tab'] ) ? $_get['tab'] : 'recaptcha';
 			$this->render_tabs( $activated_tab );
 			$this->render_content( $activated_tab );
 			?>
@@ -67,7 +68,7 @@ class PPW_External_Settings {
 				}
 				?>
 				<a href="?page=<?php echo esc_html( PPW_Constants::EXTERNAL_SERVICES_PREFIX ); ?>&tab=<?php echo esc_attr( $tab['tab'] ); ?>"
-				   class="nav-tab <?php echo $active_tab === $tab['tab'] ? 'nav-tab-active' : ''; ?>"><?php _e( $tab['tab_name'], 'password-protect-page' ); ?></a>
+				   class="nav-tab <?php echo $active_tab === $tab['tab'] ? 'nav-tab-active' : ''; ?>"><?php esc_attr_e( $tab['tab_name'], 'password-protect-page' ); ?></a>
 			<?php } ?>
 		</h2>
 		<?php

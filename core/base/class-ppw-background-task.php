@@ -41,7 +41,7 @@ if ( ! class_exists( 'PPW_Pro_Background_Task' ) ) {
 			$dispatched = parent::dispatch();
 
 			if ( is_wp_error( $dispatched ) ) {
-				wp_die( $dispatched );
+				wp_die( ppw_escape_wp_error( $dispatched ) ); // phpcs:ignores -- we already escape the wp_error 
 			}
 		}
 

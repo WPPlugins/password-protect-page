@@ -726,7 +726,7 @@ if ( ! class_exists( 'PPW_API' ) ) {
 			$post_id  = $request->get_param( 'post_id' );
 			$password = $request->get_param( 'post_password' );
 			$post_id  = absint( $post_id );
-			$password = wp_unslash( $password );
+			$password = wp_unslash( $password ); // phpcs:ignore -- not sanitize password because we allow all character.
 
 			if ( empty( $post_id ) ) {
 				return new WP_REST_Response(
@@ -780,7 +780,7 @@ if ( ! class_exists( 'PPW_API' ) ) {
 			$ppwp_db   = new PPW_Repository_Passwords();
 			$post_id   = $request->get_param( 'id' );
 			$passwords = $ppwp_db->get_passwords_with_type_and_post_id( PPW_Content_Protection::PASSWORD_GLOBAL_TYPE, $post_id, 'password' );
-			$setting   = [];
+			$setting   = array();
 			if ( count( $passwords ) > 0 ) {
 				$passwords            = array_map(
 					function ( $password_info ) {
@@ -790,7 +790,7 @@ if ( ! class_exists( 'PPW_API' ) ) {
 				);
 				$setting['passwords'] = $passwords;
 			} else {
-				$setting['passwords'] = [];
+				$setting['passwords'] = array();
 			}
 
 			return new WP_REST_Response(
@@ -808,9 +808,9 @@ if ( ! class_exists( 'PPW_API' ) ) {
 			$post = get_post( $post_id );
 			if ( ! $ppwp_area->check_area_exist( $post ) ) {
 				return new WP_REST_Response(
-					[
+					array(
 						'success' => false,
-					],
+					),
 					400
 				);
 			}
@@ -819,9 +819,9 @@ if ( ! class_exists( 'PPW_API' ) ) {
 				$ppwp_db->delete_passwords_by_post_id( $post_id );
 
 				return new WP_REST_Response(
-					[
+					array(
 						'success' => true,
-					],
+					),
 					200
 				);
 			}
@@ -843,19 +843,19 @@ if ( ! class_exists( 'PPW_API' ) ) {
 					if ( '' === $password ) {
 						continue;
 					}
-					$password_data = [
+					$password_data = array(
 						'post_id'           => $post_id,
 						'created_time'      => time(),
 						'campaign_app_type' => PPW_Content_Protection::PASSWORD_GLOBAL_TYPE,
 						'password'          => $password,
 						'usage_limit'       => null,
 						'expired_date'      => null,
-					];
+					);
 
 					$ppwp_db->add_new_password( $password_data );
 				}
 
-				$ids = [];
+				$ids = array();
 				foreach ( $raw_password_dbs as $raw_password_db ) {
 					if ( in_array( $raw_password_db->password, $passwords_to_delete ) ) {
 						$ids[] = $raw_password_db->id;
@@ -869,23 +869,23 @@ if ( ! class_exists( 'PPW_API' ) ) {
 					if ( '' === $password ) {
 						continue;
 					}
-					$password_data = [
+					$password_data = array(
 						'post_id'           => $post_id,
 						'created_time'      => time(),
 						'campaign_app_type' => PPW_Content_Protection::PASSWORD_GLOBAL_TYPE,
 						'password'          => $password,
 						'usage_limit'       => null,
 						'expired_date'      => null,
-					];
+					);
 
 					$ppwp_db->add_new_password( $password_data );
 				}
 			}
 
 			return new WP_REST_Response(
-				[
+				array(
 					'success' => true,
-				],
+				),
 				200
 			);
 		}

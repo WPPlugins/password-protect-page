@@ -20,9 +20,9 @@ $is_running       = $password_recovery_service->is_running();
 		<p>
 			<?php
 			if ( $is_running ) {
-				echo esc_html__( 'Restoring ', 'password-protect-page' ) . '<b>' . $num_wp_passwords . '</b>' . esc_html__( ' backup password(s)...', 'password-protect-page' );
+				echo esc_html__( 'Restoring ', 'password-protect-page' ) . '<b>' . esc_html( $num_wp_passwords ) . '</b>' . esc_html__( ' backup password(s)...', 'password-protect-page' );
 			} else {
-				echo esc_html__( 'There are ', 'password-protect-page' ) . '<b>' . $num_wp_passwords . '</b>' . esc_html__( ' backup password(s).', 'password-protect-page' );
+				echo esc_html__( 'There are ', 'password-protect-page' ) . '<b>' . esc_html( $num_wp_passwords ) . '</b>' . esc_html__( ' backup password(s).', 'password-protect-page' );
 			}
 			?>
 		</p>

@@ -65,7 +65,9 @@ class PPW_Content_Protection {
 	}
 
 	public function add_shortcode_column( $columns ) {
-		$inserted = [ self::SHORTCODE_COLUMN => 'Shortcode' ];
+		$inserted = array(
+				self::SHORTCODE_COLUMN => 'Shortcode'
+		);
 
 		return array_slice( $columns, 0, 2, true )
 		       + $inserted
@@ -74,7 +76,7 @@ class PPW_Content_Protection {
 
 	public function render_content_custom_column( $column, $post_id ) {
 		if ( $column === self::SHORTCODE_COLUMN ) {
-			echo '[ppwp section="' . $post_id . '" /]';
+			echo '[ppwp section="' . absint( $post_id ) . '" /]';
 		}
 	}
 
@@ -193,13 +195,13 @@ class PPW_Content_Protection {
 	public function maybe_add_metabox() {
 		$attributes = apply_filters(
 			'ppw_pcp_metabox_attributes',
-			[
+			array(
 				'title'    => __( 'Password Protect WordPress', PPW_Constants::DOMAIN ),
 				'callback' => array( $this, 'display_metabox' ),
-				'screen'   => [ self::POST_TYPE ],
+				'screen'   => array( self::POST_TYPE ),
 				'context'  => 'side',
 				'priority' => 'high',
-			]
+			)
 		);
 
 		add_meta_box(
@@ -230,19 +232,19 @@ class PPW_Content_Protection {
 			)
 		);
 
-		echo ob_get_clean();
+		echo ob_get_clean(); // phpcs:ignore -- we cannot escape ob_start ob_get_clean(), there are no variable to escape in statement above
 	}
 
 	public function validate_single_password( $params ) {
 		$password = $params['password'];
 		$area     = $params['area'];
 		$roles    = ppw_core_get_current_role();
-		$args     = [
+		$args     = array(
 			'post_id'     => $area,
 			'roles'       => $roles,
 			'global_type' => self::PASSWORD_GLOBAL_TYPE,
 			'role_type'   => self::PASSWORD_ROLE_TYPE,
-		];
+		);
 
 		$password_info = $this->password_repo->find_activated_password( $password, $args );
 		if ( empty( $password_info ) ) {
@@ -289,7 +291,7 @@ class PPW_Content_Protection {
 			);
 			exit();
 		}
-		$password = wp_unslash( $_POST['pss'] );
+		$password = wp_unslash( $_POST['pss'] ); // phpcs:ignore -- not sanitize password because we allow all character.
 		$area     = absint( $_POST['area'] );
 		$post_id  = absint( $_POST['post_id'] );
 
@@ -316,12 +318,12 @@ class PPW_Content_Protection {
 		}
 
 		$setting = get_post_meta( $area, self::SETTING_META_KEY, true );
-		$params  = [
+		$params  = array(
 			'password' => $password,
 			'area'     => $area,
 			'post_id'  => $post_id,
 			'setting'  => $setting,
-		];
+		);
 
 		$is_valid_by_single = $this->validate_single_password( $params );
 		$is_valid_password  = apply_filters( 'ppw_pcp_area_is_valid_password', $is_valid_by_single, $params );
@@ -360,12 +362,13 @@ class PPW_Content_Protection {
 	}
 
 	public function get_info_from_area_cookie( $area ) {
-		if ( empty( $_COOKIE ) ) {
-			return [];
+		$_cookie = wp_unslash( $_COOKIE );
+		if ( empty( $_cookie ) ) {
+			return array();
 		}
 
 		$cookie_keys = array_filter(
-			array_keys( $_COOKIE ),
+			array_keys( $_cookie ),
 			function ( $key ) {
 				return false !== strpos( $key, self::COOKIE_NAME );
 			}
@@ -375,7 +378,7 @@ class PPW_Content_Protection {
 			return array();
 		}
 
-		$results = [];
+		$results = array();
 		foreach ( $cookie_keys as $cookie_key ) {
 			$info = str_replace( self::COOKIE_NAME, '', $cookie_key );
 			$info = str_replace( COOKIEHASH, '', $info );
@@ -388,10 +391,10 @@ class PPW_Content_Protection {
 				continue;
 			}
 
-			$results[ $password_id ] = [
+			$results[ $password_id ] = array(
 				'cookie_name'  => $cookie_key,
-				'cookie_value' => $_COOKIE[ $cookie_key ],
-			];
+				'cookie_value' => $_cookie[ $cookie_key ],
+			);
 		}
 
 		return $results;
@@ -405,13 +408,13 @@ class PPW_Content_Protection {
 
 		$password_ids = array_keys( $cookie_passwords );
 		$roles        = ppw_core_get_current_role();
-		$params       = [
+		$params       = array(
 			'post_id'                => $area,
 			'roles'                  => $roles,
 			'global_type'            => self::PASSWORD_GLOBAL_TYPE,
 			'role_type'              => self::PASSWORD_ROLE_TYPE,
 			'allow_to_check_expired' => false,
-		];
+		);
 
 		$password_infos = $this->password_repo->find_activated_passwords_by_ids(
 			$password_ids,
@@ -451,10 +454,10 @@ class PPW_Content_Protection {
 			return $is_valid;
 		}
 
-		$params = [
+		$params = array(
 			'area'    => absint( $area ),
 			'setting' => $setting,
-		];
+		);
 
 		$is_valid_cookie = $this->validate_cookie( $params['area'] );
 
@@ -474,7 +477,7 @@ class PPW_Content_Protection {
 			return;
 		}
 
-		$button_contexts = [ 'ppwp-section' ];
+		$button_contexts = array( 'ppwp-section' );
 		if ( in_array( $current_screen->id, $button_contexts ) ) {
 			$edit_url = admin_url( self::ADMIN_PATH );
 			$button   = '<span style="float: right;">

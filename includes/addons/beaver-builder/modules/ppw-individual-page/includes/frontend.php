@@ -36,6 +36,6 @@ $shortcode = apply_filters( PPW_Constants::HOOK_SHORTCODE_BEAVER_BUILDER_ATTRIBU
 
 $shortcode .= ']';
 
-echo '<div class="description">' . ( $shortcode . $settings->ppwp_protected_content . '[/ppwp]' ) . '</div>';
+echo '<div class="description">' . esc_html( $shortcode . $settings->ppwp_protected_content . '[/ppwp]' ) . '</div>';
 
 

@@ -31,26 +31,26 @@ class PPW_Presets_Control extends WP_Customize_Control {
 			<?php endif; ?>
         </span>
 
-		<div id="input_<?php echo $this->id; ?>" class="image">
+		<div id="input_<?php echo esc_attr( $this->id ); ?>" class="image">
 			<?php foreach ( $this->choices as $val ) : ?>
 				<div class="password-protect-page_thumbnail">
 					<input class="image-select" type="radio"
 					                                       value="<?php echo esc_attr( $val['id'] ); ?>"
-					                                       id="<?php echo $this->id . $val['id']; ?>"
+					                                       id="<?php echo esc_attr($this->id . $val['id']); ?>"
 					                                       name="<?php echo esc_attr( $name ); ?>" <?php checked( $this->value(), $val['id'] ); ?> />
-					<label for="<?php echo $this->id . $val['id']; ?>">
+					<label for="<?php echo esc_attr($this->id . $val['id']); ?>">
 						<div class="password-protect-page_thumbnail_img">
-							<img src="<?php echo $val['thumbnail']; ?>" alt="<?php echo esc_attr( $val['id'] ); ?>"
+							<img src="<?php echo esc_url($val['thumbnail']); ?>" alt="<?php echo esc_attr( $val['id'] ); ?>"
 							     title="<?php echo esc_attr( $val['id'] ); ?>">
 						</div>
-						<h3><?php echo $val['name'] ?></h3>
+						<h3><?php echo esc_html( $val['name'] ) ?></h3>
 					</label>
 
 				</div>
 			<?php endforeach; ?>
 		</div>
 
-		<input name='presets_hidden' type="hidden" <?php $this->link(); ?> value="<?php echo $this->value(); ?>"/>
+		<input name='presets_hidden' type="hidden" <?php $this->link(); ?> value="<?php echo esc_attr( $this->value() ); ?>"/>
 	<?php }
 }
 

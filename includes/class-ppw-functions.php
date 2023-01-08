@@ -7,6 +7,51 @@ if ( ! function_exists( 'is_plugin_active' ) ) {
 }
 
 /**
+ * Escape a WP_Error object for passing directly to wp_die().
+ *
+ * The wp_die() function accepts an WP_Error object as the first parameter, but it
+ * does not escape it\'s contents before printing it out to the user. By passing
+ * the object through this function before giving it to wp_die(), the potential for
+ * XSS should be avoided.
+ *
+ * Example:
+ *
+ * wp_die( my_prefix_escape_wp_error( $error ) );
+ *
+ * @param WP_Error $error The error to escape.
+ *
+ * @return WP_Error The escaped error.
+ */
+function ppw_escape_wp_error( $error ) {
+
+	$code = $error->get_error_code();
+
+	$error_data = $error->error_data;
+
+	if ( isset( $error_data[ $code ]['title'] ) ) {
+		$error_data[ $code ]['title'] = wp_kses(
+			$error->error_data[ $code ]['title'],
+			'escape_wp_error_title'
+		);
+		$error->error_data            = $error_data;
+	}
+
+	$all_errors = $error->errors;
+
+	foreach ( $all_errors as $code => $errors ) {
+		foreach ( $errors as $key => $message ) {
+			$all_errors[ $code ][ $key ] = wp_kses(
+				$message,
+				'escape_wp_error_message'
+			);
+		}
+	}
+
+	$error->errors = $all_errors;
+	return $error;
+}
+
+/**
  * Check data before update setting
  *
  * @param array $request         Request data.
@@ -280,19 +325,21 @@ function ppw_is_post_type_selected_in_setting( $post_type ) {
  * @return int post_id Post ID, 0 if post id not exist.
  */
 function ppw_get_post_id_from_request() {
-	if ( isset( $_POST['post_id'] ) ) {
-		return (int) wp_unslash( $_POST['post_id'] );
+	$_server = wp_unslash( $_SERVER );
+	$_post   = wp_unslash( $_POST );
+	if ( isset( $_post['post_id'] ) ) {
+		return (int) wp_unslash( $_post['post_id'] );
 	}
 	/**
 	 * Make sure http referer on server.
 	 * Not make exception in url_to_postid.
 	 */
-	if ( ! isset( $_SERVER['HTTP_REFERER'] ) ) {
+	if ( ! isset( $_server['HTTP_REFERER'] ) ) {
 		return 0;
 	}
 
 	// Get post id from referer url.
-	return url_to_postid( $_SERVER['HTTP_REFERER'] );
+	return url_to_postid( $_server['HTTP_REFERER'] );
 }
 
 /**
@@ -586,19 +633,20 @@ function ppw_get_current_user_agent() {
 }
 
 function ppw_get_current_ip_address() {
-	if ( ! empty( $_SERVER['HTTP_CF_CONNECTING_IP'] ) ) {
-		return $_SERVER['HTTP_CF_CONNECTING_IP'];
+	$server = wp_unslash( $_SERVER );
+	if ( ! empty( $server['HTTP_CF_CONNECTING_IP'] ) ) {
+		return $server['HTTP_CF_CONNECTING_IP'];
 	}
 
-	if ( ! empty( $_SERVER['HTTP_CLIENT_IP'] ) ) {
-		return $_SERVER['HTTP_CLIENT_IP'];
+	if ( ! empty( $server['HTTP_CLIENT_IP'] ) ) {
+		return $server['HTTP_CLIENT_IP'];
 	}
 
-	if ( ! empty( $_SERVER['HTTP_X_FORWARDED_FOR'] ) ) {
-		return $_SERVER['HTTP_X_FORWARDED_FOR'];
+	if ( ! empty( $server['HTTP_X_FORWARDED_FOR'] ) ) {
+		return $server['HTTP_X_FORWARDED_FOR'];
 	}
 
-	return $_SERVER['REMOTE_ADDR'];
+	return $server['REMOTE_ADDR'];
 }
 
 /**

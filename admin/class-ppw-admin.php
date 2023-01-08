@@ -171,7 +171,7 @@ class PPW_Admin {
 			exit();
 		}
 
-		$password = wp_unslash( $_POST['post_password'] );
+		$password = wp_unslash( $_POST['post_password'] ); // phpcs:ignore -- not sanitize password because we allow all character.
 
 		$this->free_services->handle_after_enter_password_in_password_form( $post_id, $password );
 	}
@@ -193,7 +193,7 @@ class PPW_Admin {
 		// Get post type to check post type selected in setting page.
 		$post_type = get_post_type( $post_id );
 
-		$password = wp_unslash( $_POST['post_password'] );
+		$password = wp_unslash( $_POST['post_password'] ); // phpcs:ignore -- not sanitize password because we allow all character.
 
 		if ( ! empty( $post_type ) && ppw_is_post_type_selected_in_setting( $post_type ) ) {
 			$this->free_services->handle_after_enter_password_in_password_form( $post_id, $password );
@@ -249,7 +249,8 @@ class PPW_Admin {
 	 * Handle feature update post status in row action.
 	 */
 	public function handle_update_post_status() {
-		if ( ! isset( $_REQUEST['nonce'] ) || ! wp_verify_nonce( $_REQUEST['nonce'], PPW_Constants::ROW_ACTION_NONCE ) ) {
+		$_request = wp_unslash( $_REQUEST );
+		if ( ! isset( $_request['nonce'] ) || ! wp_verify_nonce( $_request['nonce'], PPW_Constants::ROW_ACTION_NONCE ) ) {
 			wp_send_json(
 				array(
 					'is_error' => true,
@@ -260,7 +261,7 @@ class PPW_Admin {
 			wp_die();
 		}
 
-		return $this->free_services->update_post_status( $_REQUEST );
+		return $this->free_services->update_post_status( $_request );
 	}
 
 	/**
@@ -467,7 +468,7 @@ class PPW_Admin {
 		wp_enqueue_script( 'ppw-master-passwords-js', PPW_DIR_URL . 'includes/views/master-passwords/assets/ppw-master-passwords.js', array( 'jquery' ), PPW_VERSION, true );
 		wp_enqueue_style( 'ppw-master-passwords-css', PPW_DIR_URL . 'includes/views/master-passwords/assets/ppw-master-passwords.css', array(), PPW_VERSION, 'all' );
 		$post_types_selected     = $this->free_services->get_protection_post_types_select();
-		$protection_types        = apply_filters( 'ppw_master_password_protection_types', [] );
+		$protection_types        = apply_filters( 'ppw_master_password_protection_types', array() );
 		$allowed_protection_type = ppw_allowed_master_protection_type();
 		wp_localize_script(
 			'ppw-master-passwords-js',
@@ -675,9 +676,9 @@ class PPW_Admin {
 		}
 
 		$setting_keys = apply_filters('ppw_category_keys', array(
-			'ppwp_is_protect_category',
-			'ppwp_categories_password',
-			'ppwp_protected_categories_selected',
+				'ppwp_is_protect_category',
+				'ppwp_categories_password',
+				'ppwp_protected_categories_selected',
 		) );
 
 		$data_settings = apply_filters('ppw_category_data_settings', wp_unslash( $_REQUEST['settings'] ), $setting_keys );
@@ -727,7 +728,8 @@ class PPW_Admin {
 	}
 
 	public function ppw_free_update_entire_site_settings() {
-		if ( ppw_free_is_entire_site_settings_data_invalid( $_REQUEST ) ) {
+		$request = wp_unslash( $_REQUEST );
+		if ( ppw_free_is_entire_site_settings_data_invalid( $request ) ) {
 			wp_send_json(
 				array(
 					'is_error' => true,
@@ -738,7 +740,7 @@ class PPW_Admin {
 			wp_die();
 		}
 
-		$nonce = $_REQUEST['security_check'];
+		$nonce = $request['security_check'];
 		if ( ! wp_verify_nonce( $nonce, PPW_Constants::ENTIRE_SITE_FORM_NONCE ) ) {
 			wp_send_json(
 				array(
@@ -749,7 +751,7 @@ class PPW_Admin {
 			);
 			wp_die();
 		}
-		$data_settings        = $_REQUEST['settings'];
+		$data_settings        = $request['settings'];
 		$entire_site_services = new PPW_Entire_Site_Services();
 		$entire_site_services->handle_before_update_settings( $data_settings );
 		wp_die( true );
@@ -927,7 +929,8 @@ _end_;
 	 * Handle subscriber request
 	 */
 	public function handle_subscribe_request() {
-		if ( ppw_free_is_setting_keys_and_nonce_invalid( $_REQUEST, PPW_Constants::SUBSCRIBE_FORM_NONCE ) || ! isset( $_REQUEST['settings']['ppw_email'] ) ) {
+		$request = wp_unslash( $_REQUEST );
+		if ( ppw_free_is_setting_keys_and_nonce_invalid( $request, PPW_Constants::SUBSCRIBE_FORM_NONCE ) || ! isset( $request['settings']['ppw_email'] ) ) {
 			wp_send_json(
 				array(
 					'is_error' => true,
@@ -937,7 +940,7 @@ _end_;
 			);
 			wp_die();
 		}
-		$result = $this->subscribe_services->handle_subscribe_request( $_REQUEST['settings']['ppw_email'] );
+		$result = $this->subscribe_services->handle_subscribe_request( $request['settings']['ppw_email'] );
 		wp_send_json(
 			array(
 				'is_error' => isset( $result['error_message'] ) ? true : false,
@@ -980,7 +983,7 @@ _end_;
 		$class   = 'notice notice-warning';
 		$message = 'Please update Password Protect WordPress Pro to version 1.1.5.1 in order for Master Passwords to work properly.';
 		if ( defined( 'PPW_PRO_VERSION' ) && version_compare( PPW_PRO_VERSION, '1.1.5.1', '<' ) ) {
-			printf( '<div class="%1$s"><p><b>Password Protect WordPress: </b>%2$s</p></div>', esc_attr( $class ), $message );
+			printf( '<div class="%1$s"><p><b>Password Protect WordPress: </b>%2$s</p></div>', esc_attr( $class ), esc_html( $message ) );
 		}
 	}
 
@@ -1388,22 +1391,22 @@ _end_;
 	}
 
 	public function register_countdown_timer_style() {
-		$sw_custom_css = "
+		$sw_custom_css = '
 			.ppwp-sitewide-countdown {
-				font-size: " . get_theme_mod( 'ppwp_countdown_font_size' ) . "px!important;
-				color: " . get_theme_mod( 'ppwp_countdown_text_color' ) . "!important;
+				font-size: ' . esc_attr( get_theme_mod( 'ppwp_countdown_font_size' ) ) . 'px!important;
+				color: ' . esc_attr( get_theme_mod( 'ppwp_countdown_text_color' ) ) . '!important;
 				display: flex;
 				justify-content: center;
 			}
 
 			#ppwp_desc_above_countdown {
-				font-size: " . get_theme_mod( 'ppwp_text_above_font_size' ) . "px!important;
-				color: " . get_theme_mod( 'ppwp_text_above_color' ) . "!important;
+				font-size: ' . esc_attr( get_theme_mod( 'ppwp_text_above_font_size' ) ) . 'px!important;
+				color: ' . esc_attr( get_theme_mod( 'ppwp_text_above_color' ) ) . '!important;
 			}
 
 			#ppwp_desc_below_countdown {
-				font-size: " . get_theme_mod( 'ppwp_text_below_font_size' ) . "px!important;
-				color: " . get_theme_mod( 'ppwp_text_below_color' ) . "!important;
+				font-size: ' . esc_attr( get_theme_mod( 'ppwp_text_below_font_size' ) ) . 'px!important;
+				color: ' . esc_attr(  get_theme_mod( 'ppwp_text_below_color' ) ) . '!important;
 			}
 			.ppwp-countdown-container {
 				text-align: center;
@@ -1423,7 +1426,7 @@ _end_;
 				display: flex;
 				align-items: center;
 			}
-		";
-		echo $sw_custom_css;
+		';
+		echo $sw_custom_css; // phpcs:ignore -- we already escase inside the css
 	}
 }

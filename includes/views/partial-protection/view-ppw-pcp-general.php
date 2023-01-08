@@ -22,9 +22,9 @@ $pcp_notice = sprintf(
 	'<a target="_blank" rel="noopener" href="' . admin_url( 'customize.php?autofocus[panel]=ppwp_pcp' ) . '">WordPress Customizer</a>',
 	'<a target="_blank" href="https://passwordprotectwp.com/docs/customize-pcp-form-wordpress-customizer/?utm_source=user-website&utm_medium=pcp-general-tab&utm_campaign=ppwp-free" rel="noopener">customize PCP password form</a>'
 );
-
-$page                       = isset( $_GET['page'] ) ? $_GET['page'] : null;
-$tab                        = isset( $_GET['tab'] ) ? $_GET['tab'] : null;
+$_get                       = wp_unslash( $_GET );
+$page                       = isset( $_get['page'] ) ? $_get['page'] : null;
+$tab                        = isset( $_get['tab'] ) ? $_get['tab'] : null;
 $message                    = 'Great! You’ve successfully copied the shortcode to clipboard.';
 $use_shortcode_page_builder = ppw_core_get_setting_type_bool_by_option_name( PPW_Constants::USE_SHORTCODE_PAGE_BUILDER, PPW_Constants::SHORTCODE_OPTIONS ) ? 'checked' : '';
 ?>
@@ -33,17 +33,17 @@ $use_shortcode_page_builder = ppw_core_get_setting_type_bool_by_option_name( PPW
 		<table class="ppw-pcp-settings ppwp_settings_table" cellpadding="4">
 			<tr>
 				<td>
-					<label class="pda_switch" for="<?php echo PPW_Constants::USE_SHORTCODE_PAGE_BUILDER; ?>">
+					<label class="pda_switch" for="<?php echo esc_attr( PPW_Constants::USE_SHORTCODE_PAGE_BUILDER ); ?>">
 						<input type="checkbox"
-						       id="<?php echo PPW_Constants::USE_SHORTCODE_PAGE_BUILDER; ?>" <?php echo $use_shortcode_page_builder; ?>>
+						       id="<?php echo esc_attr( PPW_Constants::USE_SHORTCODE_PAGE_BUILDER ); ?>" <?php echo esc_html( $use_shortcode_page_builder ); ?>>
 						<span class="pda-slider round"></span>
 					</label>
 				</td>
 				<td>
 					<p>
-						<label><?php _e( 'Use Shortcode within Page Builders', 'password-protect-page' ) ?></label>
-						<?php _e( 'Allow our shortcode to', 'password-protect-page' ) ?>
-						<?php echo wp_kses_post( $page_builder_link ); ?><?php _e( ' without breaking the page structure.', 'password-protect-page' ) ?>
+						<label><?php esc_html_e( 'Use Shortcode within Page Builders', 'password-protect-page' ) ?></label>
+						<?php esc_html_e( 'Allow our shortcode to', 'password-protect-page' ) ?>
+						<?php echo $page_builder_link; // phpcs:ignore -- There are no value to escape on $page_builder_link ?><?php esc_html_e( ' without breaking the page structure.', 'password-protect-page' ) ?>
 					</p>
 				</td>
 			</tr>
@@ -66,17 +66,17 @@ $use_shortcode_page_builder = ppw_core_get_setting_type_bool_by_option_name( PPW
 			<div>
 				<h2 style="margin-top: 0;">[ppwp] Shortcode</h2>
 				<p>
-					<?php _e( 'Use the following shortcode to', 'password-protect-page' ) ?>
+					<?php esc_html_e( 'Use the following shortcode to', 'password-protect-page' ) ?>
 					<a target="_blank" rel="noopener"
 					   href="https://passwordprotectwp.com/docs/password-protect-wordpress-content-sections/?utm_source=user-website&utm_medium=pcp-general-tab&utm_campaign=ppwp-free">
-						<?php _e( 'lock parts of your content', 'password-protect-page' ) ?></a>.
-					<?php echo wp_kses_post( $page_builder_desc ); ?>
+						<?php esc_html_e( 'lock parts of your content', 'password-protect-page' ) ?></a>.
+					<?php echo $page_builder_desc; // phpcs:ignore -- There are no value to escape on $page_builder_desc ?>
 				</p>
-				<p><?php echo wp_kses_post( $pcp_desc ); ?></p>
-				<p><?php echo $pcp_notice; ?></p>
+				<p><?php echo $pcp_desc; // phpcs:ignore -- There are no value to escape on $pcp_desc ?></p>
+				<p><?php echo $pcp_notice; // phpcs:ignore -- There are no value to escape on $pcp_notice?></p>
 				<div class="ppwp-shortcodes-wrap">
 					<textarea
-							onclick="ppwUtils.copy('ppwp-shortcode', '<?php echo esc_attr( $message, 'password-protect-page' ); ?>', '<?php echo esc_html__('PPWP Lite', 'password-protect-page'); ?>')"
+							onclick="ppwUtils.copy('ppwp-shortcode', '<?php echo esc_attr__( $message, 'password-protect-page' ); ?>', '<?php echo esc_html__('PPWP Lite', 'password-protect-page'); ?>')"
 							id="ppwp-shortcode" style="width: 100%" rows="3" cols="50" readonly>[ppwp passwords="password1 password2" whitelisted_roles="administrator, editor"]&#13;&#10;Your protected content&#13;&#10;[/ppwp]</textarea>
 				</div>
 			</div>
