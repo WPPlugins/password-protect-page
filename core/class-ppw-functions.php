@@ -327,7 +327,7 @@ function ppw_core_render_login_form() {
 			<?php
 		}
 		?>
-		<div class="ppw-ppf-desc"><?php echo $form_message; // phpcs:ignore -- we cannot escape html?></div>
+		<div class="ppw-ppf-desc"><?php echo $form_message; // phpcs:ignore -- there are no value to escape from this html ?></div>
 		<p class="ppw-ppf-field-container">
 			<?php do_action('ppwp_ppf_fields_before_password') ?>
 			<?php echo $inputs_html ?>
@@ -385,7 +385,7 @@ function ppw_core_render_login_form() {
 	ob_start();
 	?>
 	<div class="ppw-post-password-container">
-		<form action="<?php echo esc_attr( esc_url( $url ) ); ?>" class="ppw-post-password-form post-password-form" method="post"><?php echo $form_content; // phpcs:ignore -- we cannot escape html ?><div><input type="hidden" name="post_id" value="<?php echo esc_attr( $post_id ); ?>"/></div></form><?php echo ! empty( esc_js( $script ) ) ? esc_js( $script ) : ''; ?>
+		<form action="<?php echo esc_attr( esc_url( $url ) ); ?>" class="ppw-post-password-form post-password-form" method="post"><?php echo $form_content; // phpcs:ignore -- we cannot escape html ?><div><input type="hidden" name="post_id" value="<?php echo esc_attr( $post_id ); ?>"/></div></form><?php echo ! empty( $script ) ? $script : ''; // phpcs:ignore -- there are no value to esacpe with js ?>
 	</div>
 	<?php
 	$output = ob_get_clean();
