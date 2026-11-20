@@ -1,4 +1,9 @@
 <?php
+
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
+
 /**
  * The admin-specific functionality of the plugin.
  *
@@ -125,6 +130,12 @@ if ( ! class_exists( 'PPW_Constants' ) ) {
 		const HOOK_SHORTCODE_ATTRIBUTES_VALIDATION = 'ppw_shortcode_attributes_validation';
 
 		const HOOK_SHORTCODE_PASSWORDS = 'ppw_shortcode_passwords';
+
+		
+		const HOOK_SHORTCODE_WILDCARD_PASSWORDS = 'ppw_shortcode_wildcard_passwords';
+
+		const HOOK_SHORTCODE_GET_WILDCARD_PASSWORDS = 'ppw_shortcode_get_wildcard_passwords_from_attr';
+
 
 		const HOOK_SHORTCODE_RENDER_CONTENT = 'ppw_shortcode_render_content';
 
@@ -309,9 +320,13 @@ if ( ! class_exists( 'PPW_Constants' ) ) {
 
 		const COOKIE_NAME = 'wp-postpass-role_';
 
+		const PASSWORD_HINT_COOKIE_NAME = 'ppw_pwd_hint-';
+
 		const ENTIRE_SITE_FORM_NONCE = 'ppw_entire_site_form_nonce';
 
 		const GENERAL_FORM_NONCE = 'ppw_general_form_nonce';
+
+		const PCP_FORM_NONCE = 'ppw_pcp_nonce';
 
 		const ROW_ACTION_NONCE = 'ppw_row_action_nonce';
 
@@ -332,6 +347,8 @@ if ( ! class_exists( 'PPW_Constants' ) ) {
 		const GLOBAL_PASSWORDS = 'wp_protect_password_multiple_passwords';
 
 		const COOKIE_EXPIRED = 'wpp_password_cookie_expired';
+
+		const COOKIE_EXPIRED_SITEWIDE = 'wpp_password_cookie_expired_sitewide';
 
 		const REMOVE_DATA = 'wpp_remove_data';
 

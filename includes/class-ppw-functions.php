@@ -1,11 +1,14 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 /**
  * Check condition and include plugin.php file
  */
 if ( ! function_exists( 'is_plugin_active' ) ) {
 	include_once( ABSPATH . 'wp-admin/includes/plugin.php' );
 }
-
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals
 /**
  * Escape a WP_Error object for passing directly to wp_die().
  *
@@ -65,7 +68,7 @@ function ppw_free_is_setting_data_invalid( $request, $setting_keys, $is_check_co
 		return true;
 	}
 
-	$settings = $request["settings"];
+	$settings = $request['settings'];
 	foreach ( $setting_keys as $key ) {
 		if ( ! array_key_exists( $key, $settings ) ) {
 			return true;
@@ -263,11 +266,14 @@ function ppw_free_fix_serialize_data( $raw_data, $is_un_slashed = true ) {
 		return array();
 	}
 
-
-	$serialize_raw_data = @unserialize( $raw_data );
+	$serialize_raw_data = @unserialize( $raw_data, array( 'allowed_classes' => false ) );
 	if ( false === $serialize_raw_data ) {
 		return $raw_data;
 	}
+
+	if ( ! is_array( $serialize_raw_data ) ) {
+        return array();
+    }
 
 	return $is_un_slashed ? wp_unslash( $serialize_raw_data ) : $serialize_raw_data;
 }
@@ -326,7 +332,7 @@ function ppw_is_post_type_selected_in_setting( $post_type ) {
  */
 function ppw_get_post_id_from_request() {
 	$_server = wp_unslash( $_SERVER );
-	$_post   = wp_unslash( $_POST );
+	$_post   = wp_unslash( $_POST ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- We no need to handle nonce verification for this function.
 	if ( isset( $_post['post_id'] ) ) {
 		return (int) wp_unslash( $_post['post_id'] );
 	}
@@ -453,7 +459,7 @@ function ppw_free_has_support_shortcode_page_builder() {
  * @link https://developer.wordpress.org/reference/functions/wp_check_password/
  */
 function ppw_free_check_password( $password, $hash ) {
-	global $wp_hasher;
+	/* global $wp_hasher;
 	// If the stored hash is longer than an MD5,
 	// presume the new style phpass portable hash.
 	if ( empty( $wp_hasher ) ) {
@@ -462,7 +468,9 @@ function ppw_free_check_password( $password, $hash ) {
 		$wp_hasher = new PasswordHash( 8, true );
 	}
 
-	return $wp_hasher->CheckPassword( $password, $hash );
+	return $wp_hasher->CheckPassword( $password, $hash );*/
+	return wp_check_password( $password, $hash );
+
 }
 
 /**
@@ -504,6 +512,14 @@ function ppw_free_valid_pcp_password( $shortcode, $password ) {
 	if ( in_array( $password, $passwords, true ) ) {
 		$default_args['is_valid_password'] = true;
 		$default_args['atts']              = $atts;
+	}
+
+	if ( !in_array( $password, $passwords, true ) && function_exists( 'ppw_pro_allowed_regex_password' ) && ppw_pro_allowed_regex_password() ) {
+		$password_found = apply_filters( PPW_Constants::HOOK_SHORTCODE_WILDCARD_PASSWORDS, $parsed_atts, $password );
+		if( !empty( $password_found ) ){
+			$default_args['is_valid_password'] = true;
+			$default_args['atts']              = $atts;
+		}
 	}
 
 	if ( isset( $parsed_atts['error_msg'] ) ) {
@@ -624,12 +640,20 @@ function ppw_allow_manage_passwords() {
 	return current_user_can( $capability ) || current_user_can( 'edit_posts' );
 }
 
+function ppw_allow_manage_master_passwords() {
+    $capability = ppw_get_allowed_capability();
+
+    return current_user_can( $capability );
+}
+
 function ppw_allowed_master_protection_type() {
 	return apply_filters( 'ppw_allowed_master_protection_type', false );
 }
 
 function ppw_get_current_user_agent() {
-	return ! empty( $server_env['HTTP_USER_AGENT'] ) ? $server_env['HTTP_USER_AGENT'] : 'N/A';
+	$server = wp_unslash( $_SERVER );
+
+	return ! empty( $server['HTTP_USER_AGENT'] ) ? $server['HTTP_USER_AGENT'] : 'N/A';
 }
 
 function ppw_get_current_ip_address() {
@@ -744,4 +768,183 @@ function ppw_get_terms_with_all_lang( $args ) {
 	}
 
 	return $terms;
+}
+
+/**
+ * Sanitize a CSS hex color; preserve empty defaults.
+ *
+ * @param mixed $value Raw theme_mod value.
+ * @return string
+ */
+function ppw_sanitize_css_hex( $value ) {
+	if ( '' === $value || null === $value ) {
+		return '';
+	}
+
+	$sanitized = sanitize_hex_color( $value );
+
+	return $sanitized ? $sanitized : '';
+}
+
+/**
+ * Sanitize a CSS numeric value; preserve empty defaults.
+ *
+ * @param mixed $value Raw theme_mod value.
+ * @return string|int
+ */
+function ppw_sanitize_css_number( $value ) {
+	if ( '' === $value || null === $value ) {
+		return '';
+	}
+
+	return absint( $value );
+}
+
+/**
+ * Check WPML is active.
+ *
+ * Its own function so the callers stay testable: a constant cannot be undefined
+ * once it is set.
+ *
+ * @return bool
+ */
+function ppw_free_is_wpml_active() {
+	return defined( 'ICL_SITEPRESS_VERSION' );
+}
+
+/**
+ * Check the post is the one WPML treats as the original.
+ *
+ * Only the original drives the passwords of its translations, so a change made
+ * on a translation is left alone. An unknown language is left alone as well:
+ * skipping the sync is safer than risking the passwords of the original.
+ *
+ * The original is the post of the translation group that has no source
+ * language, whatever its language. Comparing the post's language with the
+ * site's default language is not the same test: a page written in a language
+ * other than the default is still the original of its group, and its
+ * translations have to follow it.
+ *
+ * @param int $post_id The post ID.
+ *
+ * @return bool
+ */
+function ppw_free_is_wpml_original_post( $post_id ) {
+	$post_type = get_post_type( $post_id );
+	if ( ! $post_type ) {
+		return false;
+	}
+
+	// This filter takes the plain post type, unlike the trid filters below.
+	$details = apply_filters(
+		'wpml_element_language_details',
+		null,
+		array(
+			'element_id'   => $post_id,
+			'element_type' => $post_type,
+		)
+	);
+
+	// Anything other than a group with a source language is left alone.
+	if ( ! is_object( $details ) || empty( $details->trid ) ) {
+		return false;
+	}
+
+	return empty( $details->source_language_code );
+}
+
+/**
+ * Get the IDs of the WPML translations of a post, the post itself excluded.
+ *
+ * @param int $post_id The post ID of the original.
+ *
+ * @return int[] Translation post IDs, empty when there are none.
+ */
+function ppw_free_get_wpml_translation_ids( $post_id ) {
+	$post_type = get_post_type( $post_id );
+	if ( ! $post_type ) {
+		return array();
+	}
+
+	// These two filters take the post type with a post_ prefix.
+	$element_type = 'post_' . $post_type;
+	$trid         = apply_filters( 'wpml_element_trid', null, $post_id, $element_type );
+	if ( empty( $trid ) ) {
+		return array();
+	}
+
+	$translations = apply_filters( 'wpml_get_element_translations', null, $trid, $element_type );
+	if ( ! is_array( $translations ) ) {
+		return array();
+	}
+
+	$translation_ids = array();
+	foreach ( $translations as $translation ) {
+		if ( ! is_object( $translation ) || ! isset( $translation->element_id ) ) {
+			continue;
+		}
+
+		$translation_id = (int) $translation->element_id;
+		if ( ! $translation_id || (int) $post_id === $translation_id ) {
+			continue;
+		}
+
+		$translation_ids[] = $translation_id;
+	}
+
+	return $translation_ids;
+}
+
+/**
+ * Push the protection of a post to its WPML translations.
+ *
+ * wpml-config.xml marks the passwords as copy, but WPML acts on that when the
+ * post is saved. Protecting a page writes the meta without saving the post, so
+ * WPML has to be told about the change.
+ *
+ * Does nothing when WPML is not active or the post has no translations.
+ *
+ * @param int $post_id The post ID the passwords belong to.
+ */
+function ppw_free_sync_protection_to_translations( $post_id ) {
+	if ( ! ppw_free_is_wpml_active() ) {
+		return;
+	}
+
+	if ( ! ppw_free_is_wpml_original_post( $post_id ) ) {
+		return;
+	}
+
+	$translation_ids = ppw_free_get_wpml_translation_ids( $post_id );
+	if ( empty( $translation_ids ) ) {
+		return;
+	}
+
+	$meta_keys = array(
+		PPW_Constants::GLOBAL_PASSWORDS,
+		PPW_Constants::POST_PROTECTION_ROLES,
+	);
+
+	foreach ( $meta_keys as $meta_key ) {
+		do_action( 'wpml_sync_custom_field', $post_id, $meta_key );
+
+		if ( metadata_exists( 'post', $post_id, $meta_key ) ) {
+			continue;
+		}
+
+		// WPML copies a value across, so a password removed on the original has
+		// to be cleared on the translations here.
+		foreach ( $translation_ids as $translation_id ) {
+			delete_post_meta( $translation_id, $meta_key );
+		}
+	}
+
+	// Each translation is its own URL, with its own cached output.
+	if ( ! function_exists( 'ppw_core_clear_cache_by_id' ) ) {
+		return;
+	}
+
+	foreach ( $translation_ids as $translation_id ) {
+		ppw_core_clear_cache_by_id( $translation_id );
+	}
 }

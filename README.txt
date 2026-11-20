@@ -1,10 +1,10 @@
 === PPWP - Password Protect Pages ===
 Contributors: gaupoit, rexhoang, ppwp, buildwps, yuryonfolio
 Tags: password protect, password, restrict content, sitewide, password protection
-Requires at least: 4.7
+Requires at least: 5.2
 Requires PHP: 5.6
-Tested up to: 6.1
-Stable tag: 1.8.6.1
+Tested up to: 7.1.5
+Stable tag: 1.9.29
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -195,7 +195,6 @@ There are 2 easy ways to install our plugin:
 * Go to the editor page and set a secure password to protect your content
 * Read the documentation to [get started](https://passwordprotectwp.com/docs/password-protect-wordpress-lite/)
 
-
 == Frequently Asked Questions ==
 
 = Why do I get an error message after entering the correct password? =
@@ -280,6 +279,172 @@ Yes, the Pro version enables you to [automatically password protect child pages]
 N/A
 
 == Changelog ==
+
+= 1.9.29 =
+
+* [BugFix] Fixed a security vulnerability that allowed password-protected Partial Content Protection section content to be accessed through the WordPress REST API without providing the required password.
+* [BugFix] Fixed the sitewide cookie expiration time accepting invalid values such as zero or negative numbers.
+* [Improvement] Restricted REST API access to Partial Content Protection sections to users with the appropriate permissions to edit them.
+
+= 1.9.28 =
+
+* [Improvement] Added WPML compatibility. Protecting or unprotecting a page now applies the same passwords and role protection to all of its translations, including pages written in a language other than the site default.
+* [Improvement] The password form texts set in the WordPress Customizer are now available for translation in WPML String Translation.
+
+= 1.9.27 =
+
+* [BugFix] Fixed a Stored Cross-Site Scripting (XSS) vulnerability in the `[ppwp]` shortcode password form. Thanks to the Wordfence team for reporting this issue.
+* [Improvement] Updated password form field processing to prevent shortcode attribute values from interfering with other form fields.
+
+= 1.9.26 =
+
+* [BugFix] Auto-generated passwords now use a cryptographically secure random generator instead of a predictable time-based value.
+* [Improvement] Significantly faster page loads for protected pages with many passwords by verifying returning visitors with a single password check.
+
+= 1.9.25 =
+
+* [BugFix] Fixed an issue where changes to certain text fields in the WordPress Customizer were not saved when clicking Publish.
+
+= 1.9.24 =
+
+* [BugFix] Fixed authorization issues where several settings-update actions and the sitewide redirect and password-migration processes could be triggered without properly verifying the user's permission level.
+* [Improvement] Strengthened capability checks and access validation across the plugin following a full security review.
+
+= 1.9.23 =
+
+* [Compatibility] Confirmed compatibility with WordPress 7.1 and tested the plugin with the latest WordPress version to ensure continued compatibility and stability.
+
+= 1.9.22 =
+
+* [BugFix] Escaped placeholder and button label attributes in the [ppwp] shortcode's password form to prevent HTML/attribute breakout.
+
+= 1.9.21 =
+
+* [BugFix] Resolve security bypass by disabling standalone direct URL querying for Section Protection templates.
+* [BugFix] Escape attributes in Elementor and Beaver Builder shortcode layouts to prevent HTML/attribute breakout.
+* [Improvement] Sanitize and escape theme customizer output settings to prevent CSS rule injections.
+
+= 1.9.20 =
+
+* [BugFix] Fixed an authorization issue related to password protection settings for posts and pages.
+* [BugFix] Improved capability checks and access validation when managing protected content.
+
+= 1.9.19 =
+
+* [BugFix] Fixed a potential PHP Object Injection vulnerability in protected post metadata handling.
+* [Improvement] Improved data validation and serialization processing to enhance overall plugin security and reliability.
+
+= 1.9.18 =
+
+* [BugFix] Resolved an issue where the plugin name was not displaying correctly in the deactivation modal.
+
+= 1.9.17 =
+
+* [Feature] Added a plugin deactivation feedback modal. Users are now prompted with a popup upon deactivation to select a reason, helping us collect valuable insights for further improvements.
+
+= 1.9.16 =
+
+* [BugFix] Fixed REST API vulnerability related to master password.
+* [Improvement] Fixed WordPress Coding Standards issues.
+* [Improvement] Enhanced overall code quality and security.
+
+= 1.9.15 =
+
+* [BugFix] Fixed a PHP notice triggered by undefined request data.
+
+= 1.9.14 =
+
+* [Improvement] Updated and refined CSS styling for improved UI/UX.
+
+= 1.9.13 =
+
+* [Feature] Added an onboarding Opt-In/Opt-Out screen on first plugin activation, allowing users to grant or deny analytics consent.
+* [Feature] Introduced GreyLayout for locked premium features, displaying all Gold features in the Free version as disabled/locked with clear labels.
+* [Improvement] Improved the initial setup flow to provide a clearer and more compliant user experience.
+* [Improvement] Refined the UI/UX to better distinguish between Free and Gold features.
+
+= 1.9.12 =
+
+* [BugFix] PHP warning related to undefined array key during shortcode rendering.
+
+= 1.9.11 =
+
+* Added necessary hooks to improve compatibility with third-party page builders.
+* Optimized backend settings page for better performance.
+* Improved REST API protection when Sitewide Password is enabled.
+
+= 1.9.10 =
+
+* Improved REST API protection when sitewide password is enabled.
+
+= 1.9.9 =
+
+* Fixed compatibility issue with WP 6.8 password cookies.
+
+= 1.9.8 =
+
+* [Bug Fix] API PUT request bug fix.
+
+= 1.9.7 =
+
+* [Improvement] Added synchronization between free and pro protection features in category settings.
+* [Improvement] Enhancement made in Meta Query for faster response.
+
+= 1.9.6 =
+
+* [Bug Fix] Fixed an API issue to ensure seamless functionality and improved site security.
+
+= 1.9.5 =
+
+* [Security Enhancement] Improved password encryption to further safeguard user credentials and enhance overall security.
+
+= 1.9.4 =
+
+* [Feature] Added support for Show/Hide Password functionality in the master password listing, enhancing security and ease of use for managing master passwords.
+
+= 1.9.3 =
+
+* [Feature] Added support for password protection based on WordPress tags.
+* [Improvement] Enhanced password listing with pagination functionality.
+
+= 1.9.2 =
+
+* [Improvement] Implemented differentiated cookie expiration times for individual and site-wide forms to enhance user experience and session management.
+* [Improvement] Optimized codebase for improved performance and ensured compliance with WordPress standards.
+* [Bug Fix] Resolved deprecated function and warning errors to maintain compatibility and stability.
+
+= 1.9.1.1 =
+
+* [BugFix] Improvements have been implemented in API security measures to guarantee comprehensive sitewide protection.
+* [BugFix] Enhancements have also been implemented, transitioning from the $wp_hasher variable to the wp_check_password function.
+
+= 1.9.1 =
+
+* [Improvement] Enhancements have been made to API protection to ensure sitewide security
+
+= 1.9.0 =
+
+* [Feature] Delete All Expired Passwords feature added
+* [BugFix] API Protection with Sitewide Protection
+
+= 1.8.9 =
+
+* [Improvement] Comprehensive code comment documentation has been added
+* [Improvement] Added text domains for strings in places where they were previously missing
+* [Improvement] Removed unnecessary commented-out code, ensuring a cleaner and more efficient codebase
+* [Improvement] The settings page sidebar has been revised to provide users with updated information and a helpful guide
+
+= 1.8.8 =
+
+* [Refactoring] Validate data to prevent potential security issues
+
+= 1.8.7 =
+
+* [Refactoring] Update SQL calls to avoid SQL injection vulnerabilities
+
+= 1.8.6.2 =
+
+* [BugFix] Remove broken scripts in integrated page builders
 
 = 1.8.6.1 =
 

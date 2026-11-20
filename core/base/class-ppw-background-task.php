@@ -1,11 +1,7 @@
 <?php
 /**
- * Created by PhpStorm.
- * User: gaupoit
- * Date: 7/25/19
- * Time: 11:35
+ * Abstract Class PPWP Background Task
  */
-
 defined ( 'ABSPATH' ) || exit;
 
 if ( ! class_exists( 'WP_Async_Request', false ) ) {
@@ -58,7 +54,7 @@ if ( ! class_exists( 'PPW_Pro_Background_Task' ) ) {
 			$sql = preg_replace( '/;$/', '', $sql );
 			$sql .= ' LIMIT %d, %d;';
 
-			$results = $wpdb->get_col( $wpdb->prepare( $sql, $this->get_current_offset(), $this->get_limit() ) ); // WPCS: unprepared SQL OK.
+			$results = $wpdb->get_col( $wpdb->prepare( $sql, $this->get_current_offset(), $this->get_limit() ) ); // phpcs:ignore -- WPCS: unprepared SQL OK. 
 
 			if ( ! empty( $results ) ) {
 				$this->set_total();
@@ -71,7 +67,6 @@ if ( ! class_exists( 'PPW_Pro_Background_Task' ) ) {
 		 * @return mixed
 		 */
 		public function get_current_item() {
-			error_log( 'Current item: ' . wp_json_encode( $this->current_item ) );
 			return $this->current_item;
 		}
 
@@ -81,11 +76,31 @@ if ( ! class_exists( 'PPW_Pro_Background_Task' ) ) {
 		 * @return \stdClass Return the first batch from the queue.
 		 */
 		protected function get_batch() {
-			$batch       = parent::get_batch();
-			$batch->data = array_filter( (array) $batch->data );
 
-			return $batch;
+			$batch = parent::get_batch();
+		  	
+		    if (is_object($batch) && isset($batch->data)) {
+		        $batch->data = array_filter((array) $batch->data);
+		    } else {
+		        $batch = new stdClass();
+		    }
+
+		    return $batch;
 		}
+
+		/**
+		 * Get batch.
+		 *
+		 * @return \stdClass Return the first batch from the queue.
+		 */
+		// protected function get_batch() {
+
+		// 	$batch = parent::get_batch();
+		  	
+		//   	$batch->data = array_filter((array) $batch->data);
+		   
+		//     return $batch;
+		// }
 
 
 		public function get_current_offset() {
@@ -102,7 +117,7 @@ if ( ! class_exists( 'PPW_Pro_Background_Task' ) ) {
 			global $wpdb;
 
 			if ( empty( $this->current_item['total'] ) ) {
-				$total_rows                  = $wpdb->get_var( 'SELECT FOUND_ROWS();' );
+				$total_rows                  = $wpdb->get_var( 'SELECT FOUND_ROWS();' ); // phpcs:ignore -- WPCS: db call ok. cache ok.
 				$total_iterates              = ceil( $total_rows / $this->get_limit() );
 				$this->current_item['total'] = $total_iterates;
 			}
@@ -121,9 +136,11 @@ if ( ! class_exists( 'PPW_Pro_Background_Task' ) ) {
 		}
 
 		public function continue_run() {
+			// phpcs:disable
 			// Used to fire an action added in WP_Background_Process::_construct() that calls WP_Background_Process::handle_cron_healthcheck().
 			// This method will make sure the database updates are executed even if cron is disabled. Nothing will happen if the updates are already running.
 			do_action( $this->cron_hook_identifier );
+			// phpcs:enable
 		}
 
 		protected function task( $item ) {
@@ -217,6 +234,7 @@ if ( ! class_exists( 'PPW_Pro_Background_Task' ) ) {
 		 * @return array
 		 */
 		public function schedule_cron_healthcheck( $schedules ) {
+			// phpcs:disable
 			$interval = apply_filters( $this->identifier . '_cron_interval', 5 );
 
 			// Adds every 5 minutes to the existing schedules.
@@ -227,6 +245,7 @@ if ( ! class_exists( 'PPW_Pro_Background_Task' ) ) {
 			);
 
 			return $schedules;
+			// phpcs:enable
 		}
 
 		/**
@@ -271,9 +290,7 @@ if ( ! class_exists( 'PPW_Pro_Background_Task' ) ) {
 		 * and data exists in the queue.
 		 */
 		public function handle_cron_healthcheck() {
-			error_log( 'Checking health-check: ' . wp_json_encode( 'Hello World' ) );
 			if ( $this->is_process_running() ) {
-				error_log( 'PPWP - Background process is running' );
 				// Background process already running.
 				return;
 			}
@@ -287,6 +304,9 @@ if ( ! class_exists( 'PPW_Pro_Background_Task' ) ) {
 			$this->handle();
 		}
 
+		/**
+		 * Schedele Event
+		 */
 		protected function schedule_event() {
 			if ( ! wp_next_scheduled( $this->cron_hook_identifier ) ) {
 				wp_schedule_event( time() + 20, $this->cron_interval_identifier, $this->cron_hook_identifier );

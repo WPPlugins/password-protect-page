@@ -1,3 +1,5 @@
+/* PPWP Sidebar Css */
+
 .ppwp_setting_page {
     display: flex;
 }
@@ -37,4 +39,29 @@
     color: red;
     margin-top: 3px;
     display: none;
+}
+
+/* Dynamic Sideabr*/
+#ppwp_right_column_metaboxes .main_container {
+    background-color: white;
+    padding: 20px 20px 20px 20px;
+    margin-bottom: 20px;
+    border: 1px solid #CCC;
+    border-radius: 0 0 10px 10px;
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#d9dee0',GradientType=0 );
+}
+
+#ppwp_right_column_metaboxes img {
+    max-width: 100%;
+    height: auto;
+}
+
+#ppwp_right_column_metaboxes ul {
+    list-style: inherit;
+    margin-left: 15px;
+}
+
+#ppwp_right_column_metaboxes ul > li > ul {
+    list-style: inside;
+    list-style-type: circle;
 }

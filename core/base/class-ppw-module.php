@@ -1,11 +1,7 @@
 <?php
 /**
- * Created by PhpStorm.
- * User: gaupoit
- * Date: 7/25/19
- * Time: 16:38
+ * Abstract Class for PPWP Module
  */
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }

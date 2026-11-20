@@ -1,4 +1,12 @@
 <?php
+
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
+
+/**
+ * PPWP Service Interface
+ */
 if ( ! interface_exists( 'PPW_Service_Interfaces' ) ) {
 	interface PPW_Service_Interfaces {
 

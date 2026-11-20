@@ -1,15 +1,12 @@
 <?php
-
 /**
- * Created by PhpStorm.
- * User: gaupoit
- * Date: 7/13/18
- * Time: 10:53
+ * Class PPW_Repository_Passwords
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+// phpcs:disable
 
 if ( ! class_exists( 'PPW_Repository_Passwords' ) ) {
 	/**
@@ -94,8 +91,9 @@ if ( ! class_exists( 'PPW_Repository_Passwords' ) ) {
 		 * Uninstall table
 		 */
 		public function uninstall() {
-			$this->wpdb->query( "DROP TABLE IF EXISTS $this->tbl_name" );
+			$this->wpdb->query( "DROP TABLE IF EXISTS $this->tbl_name" ); // phpcs:ignore -- We do not need to prepare because don't have any param to pass.
 		}
+
 		/**
 		 * Init table
 		 */
@@ -113,7 +111,7 @@ if ( ! class_exists( 'PPW_Repository_Passwords' ) ) {
 						expired_time BIGINT DEFAULT NULL,
 						UNIQUE KEY id(id)
 				) $charset_collate;";
-				require_once( ABSPATH . 'wp-admin/includes/upgrade.php' );
+				require_once ABSPATH . 'wp-admin/includes/upgrade.php';
 				dbDelta( $sql );
 
 				// Init setting when installing plugin firstly.
@@ -136,7 +134,7 @@ if ( ! class_exists( 'PPW_Repository_Passwords' ) ) {
 				if ( is_null( $this->check_column_exist( $value ) ) ) {
 					$charset_collate = $this->wpdb->get_charset_collate();
 					$sql             = "CREATE TABLE $this->tbl_name ( $value ) $charset_collate;";
-					require_once( ABSPATH . 'wp-admin/includes/upgrade.php' );
+					require_once ABSPATH . 'wp-admin/includes/upgrade.php';
 					dbDelta( $sql );
 				}
 				$this->tbl_version = $new_version;
@@ -154,8 +152,10 @@ if ( ! class_exists( 'PPW_Repository_Passwords' ) ) {
 		private function update_table( $old_version, $new_version, $value ) {
 			if ( $this->tbl_version === $old_version ) {
 				$sql = "ALTER TABLE $this->tbl_name CHANGE $value";
+
 				require_once ABSPATH . 'wp-admin/includes/upgrade.php';
-				$this->wpdb->query( $sql );
+				$this->wpdb->query( $sql ); // phpcs:ignore -- We don't need to prepare this one.
+
 				$this->tbl_version = $new_version;
 				$this->update_table_version( $this->tbl_version );
 			}
@@ -167,10 +167,8 @@ if ( ! class_exists( 'PPW_Repository_Passwords' ) ) {
 		 * @return bool
 		 */
 		private function is_table_does_not_exist() {
-			$query_string = 'SHOW TABLES LIKE %s';
-			$preparation  = $this->wpdb->prepare( $query_string, $this->tbl_name );
-
-			return $this->wpdb->get_var( $preparation ) != $this->tbl_name;
+			$preparation = $this->wpdb->prepare( 'SHOW TABLES LIKE %s', $this->tbl_name );
+			return $this->wpdb->get_var( $preparation ) != $this->tbl_name; // phpcs:ignore -- we already prepared above, but there are no data to prepare
 		}
 
 		/**
@@ -199,9 +197,10 @@ if ( ! class_exists( 'PPW_Repository_Passwords' ) ) {
 		 * @return mixed
 		 */
 		public function get_master_password_info_by_password( $password ) {
-			$query_string = $this->wpdb->prepare( "SELECT * FROM $this->tbl_name WHERE BINARY password = %s and campaign_app_type LIKE 'master_%' and post_id = 0 and is_activated = 1 and (expired_date is NULL OR expired_date > UNIX_TIMESTAMP()) and (usage_limit is NULL OR hits_count < usage_limit)", $password );
+			$like_master_param = 'master_';
+			$query_string      = $this->wpdb->prepare( "SELECT * FROM {$this->tbl_name} WHERE BINARY password = %s and campaign_app_type LIKE  %s and post_id = 0 and is_activated = 1 and (expired_date is NULL OR expired_date > UNIX_TIMESTAMP()) and (usage_limit is NULL OR hits_count < usage_limit)", $password, $this->wpdb->esc_like( $like_master_param ) . '%' ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- We don't want to set table name as placeholder
 
-			return $this->wpdb->get_row( $query_string );
+			return $this->wpdb->get_row( $query_string ); // phpcs:ignore -- we already prepared above
 		}
 
 
@@ -211,9 +210,10 @@ if ( ! class_exists( 'PPW_Repository_Passwords' ) ) {
 		 * @return array|object|null Database query results.
 		 */
 		public function get_activate_master_passwords_info() {
-			$query_string = "SELECT * FROM $this->tbl_name WHERE post_id = 0 AND campaign_app_type LIKE 'master_%' and is_activated = 1";
+			$like_master_param = 'master_';
+			$query_string      = $this->wpdb->prepare( "SELECT * FROM {$this->tbl_name} WHERE post_id = 0 AND campaign_app_type LIKE %s and is_activated = 1", $this->wpdb->esc_like( $like_master_param ) . '%' ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- We don't want to set table name as placeholder.
 
-			return $this->wpdb->get_results( $query_string );
+			return $this->wpdb->get_results( $query_string ); // phpcs:ignore -- we already prepared above
 		}
 
 		/**
@@ -222,9 +222,10 @@ if ( ! class_exists( 'PPW_Repository_Passwords' ) ) {
 		 * @return array|object|null Database query results.
 		 */
 		public function get_master_passwords_info() {
-			$query_string = "SELECT * FROM $this->tbl_name WHERE post_id = 0 AND campaign_app_type LIKE 'master_%'";
+			$like_master_param = 'master_';
+			$query_string      = $this->wpdb->prepare( "SELECT * FROM {$this->tbl_name} WHERE post_id = 0 AND campaign_app_type LIKE %s", $this->wpdb->esc_like( $like_master_param ) . '%' ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- We don't want to set table name as placeholder
 
-			return $this->wpdb->get_results( $query_string );
+			return $this->wpdb->get_results( $query_string ); // phpcs:ignore -- we already prepared above
 		}
 
 		/**
@@ -244,9 +245,10 @@ if ( ! class_exists( 'PPW_Repository_Passwords' ) ) {
 		}
 
 		public function delete_passwords( $ids, $post_id ) {
-			$ids     = implode( ',', array_map( 'absint', $ids ) );
-			$post_id = absint( $post_id );
-			$this->wpdb->query( "DELETE FROM {$this->tbl_name} WHERE id IN($ids) AND post_id = {$post_id}" );
+			$ids          = implode( ',', array_map( 'absint', $ids ) );
+			$post_id      = absint( $post_id );
+			$query_string = $this->wpdb->prepare( "DELETE FROM {$this->tbl_name} WHERE id IN(%1s) AND post_id = %d", $ids, $post_id ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnquotedComplexPlaceholder -- We don't want to set table name as placeholder and put the $ids in quotes.
+			$this->wpdb->query( $query_string ); // phpcs:ignore -- we already prepared above
 		}
 
 		/**
@@ -257,9 +259,10 @@ if ( ! class_exists( 'PPW_Repository_Passwords' ) ) {
 		 * @return array|object|void|null Database query result in format specified by $output or null on failure
 		 */
 		public function find_by_master_password( $password ) {
-			$sql = $this->wpdb->prepare( "SELECT * FROM {$this->tbl_name} WHERE BINARY password = %s AND post_id = 0 AND campaign_app_type LIKE 'master_%'", $password );
+			$like_master_param = 'master_';
+			$sql               = $this->wpdb->prepare( "SELECT * FROM {$this->tbl_name} WHERE BINARY password = %s AND post_id = 0 AND campaign_app_type LIKE %s", $password, $this->wpdb->esc_like( $like_master_param ) . '%' ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- We don't want to set table name as placeholder
 
-			return $this->wpdb->get_row( $sql );
+			return $this->wpdb->get_row( $sql ); // phpcs:ignore -- we already prepared above
 		}
 
 		/**
@@ -270,9 +273,22 @@ if ( ! class_exists( 'PPW_Repository_Passwords' ) ) {
 		 * @return array|object|void|null Database query result in format specified by $output or null on failure
 		 */
 		public function find_by_shared_category_password( $password ) {
-			$sql = $this->wpdb->prepare( "SELECT * FROM {$this->tbl_name} WHERE BINARY password = %s AND post_id = 0 AND campaign_app_type = %s", $password, PPW_Category_Service::SHARED_CATEGORY_TYPE );
+			$sql = $this->wpdb->prepare( "SELECT * FROM {$this->tbl_name} WHERE BINARY password = %s AND post_id = 0 AND campaign_app_type = %s", $password, PPW_Category_Service::SHARED_CATEGORY_TYPE ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- We don't want to set table name as placeholder
 
-			return $this->wpdb->get_row( $sql );
+			return $this->wpdb->get_row( $sql ); // phpcs:ignore -- we already prepared above
+		}
+
+		/**
+		 * Find shared tag password.
+		 *
+		 * @param string $password Password.
+		 *
+		 * @return array|object|void|null Database query result in format specified by $output or null on failure
+		 */
+		public function find_by_shared_tag_password( $password ) {
+			$sql = $this->wpdb->prepare( "SELECT * FROM {$this->tbl_name} WHERE BINARY password = %s AND post_id = 0 AND campaign_app_type = %s", $password, PPW_Tag_Service::SHARED_TAG_TYPE ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- We don't want to set table name as placeholder
+
+			return $this->wpdb->get_row( $sql ); // phpcs:ignore -- we already prepared above
 		}
 
 		/**
@@ -281,15 +297,26 @@ if ( ! class_exists( 'PPW_Repository_Passwords' ) ) {
 		 * @return array|object|void|null Database query result in format specified by $output or null on failure
 		 */
 		public function get_all_shared_categories_password() {
-			$sql = $this->wpdb->prepare( "SELECT * FROM {$this->tbl_name} WHERE post_id = 0 AND campaign_app_type = %s", PPW_Category_Service::SHARED_CATEGORY_TYPE );
+			$sql = $this->wpdb->prepare( "SELECT * FROM {$this->tbl_name} WHERE post_id = 0 AND campaign_app_type = %s", PPW_Category_Service::SHARED_CATEGORY_TYPE ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- We don't want to set table name as placeholder
 
-			return $this->wpdb->get_results( $sql );
+			return $this->wpdb->get_results( $sql ); // phpcs:ignore -- we already prepared above
+		}
+
+		/**
+		 * Get all shared tags password.
+		 *
+		 * @return array|object|void|null Database query result in format specified by $output or null on failure
+		 */
+		public function get_all_shared_tags_password() {
+			$sql = $this->wpdb->prepare( "SELECT * FROM {$this->tbl_name} WHERE post_id = 0 AND campaign_app_type = %s", PPW_Tag_Service::SHARED_TAG_TYPE ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- We don't want to set table name as placeholder
+
+			return $this->wpdb->get_results( $sql ); // phpcs:ignore -- we already prepared above
 		}
 
 		public function get_passwords_with_type_and_post_id( $type, $post_id, $column = '*' ) {
-			$sql = $this->wpdb->prepare( "SELECT {$column} FROM {$this->tbl_name} WHERE post_id = %d AND campaign_app_type = %s", $post_id, $type );
+			$sql = $this->wpdb->prepare( "SELECT %1s FROM {$this->tbl_name} WHERE post_id = %d AND campaign_app_type = %s", $column, $post_id, $type ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnquotedComplexPlaceholder -- We don't want to set table name as placeholder, and put $column in quotes.
 
-			return $this->wpdb->get_results( $sql );
+			return $this->wpdb->get_results( $sql ); // phpcs:ignore -- we already prepared above
 		}
 
 		/***
@@ -299,9 +326,9 @@ if ( ! class_exists( 'PPW_Repository_Passwords' ) ) {
 		 * @return mixed
 		 */
 		public function get_all_custom_categories_password( $taxonomy_type ) {
-			$sql = $this->wpdb->prepare( "SELECT * FROM {$this->tbl_name} WHERE post_id = 0 AND campaign_app_type = %s", $taxonomy_type );
+			$sql = $this->wpdb->prepare( "SELECT * FROM {$this->tbl_name} WHERE post_id = 0 AND campaign_app_type = %s", $taxonomy_type ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- We don't want to set table name as placeholder
 
-			return $this->wpdb->get_results( $sql );
+			return $this->wpdb->get_results( $sql ); // phpcs:ignore -- we already prepared above
 		}
 
 		/***
@@ -313,12 +340,12 @@ if ( ! class_exists( 'PPW_Repository_Passwords' ) ) {
 		 * @return mixed
 		 */
 		public function find_by_shared_custom_category_password( $password, $taxonomy_type ) {
-			$sql = $this->wpdb->prepare( "SELECT * FROM {$this->tbl_name} WHERE BINARY password = %s AND post_id = 0 AND campaign_app_type = %s", $password, $taxonomy_type );
+			$sql = $this->wpdb->prepare( "SELECT * FROM {$this->tbl_name} WHERE BINARY password = %s AND post_id = 0 AND campaign_app_type = %s", $password, $taxonomy_type ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- We don't want to set table name as placeholder
 
-			return $this->wpdb->get_row( $sql );
+			return $this->wpdb->get_row( $sql ); // phpcs:ignore -- we already prepared above
 		}
 
-			/**
+		/**
 		 * Get shared category password by password ID.
 		 *
 		 * @param int $password_id Password ID.
@@ -326,9 +353,22 @@ if ( ! class_exists( 'PPW_Repository_Passwords' ) ) {
 		 * @return array|object|void|null Database query result in format specified by $output or null on failure
 		 */
 		public function get_shared_category_password( $password_id ) {
-			$sql = $this->wpdb->prepare( "SELECT * FROM {$this->tbl_name} WHERE BINARY id = %d AND campaign_app_type = %s", $password_id, PPW_Category_Service::SHARED_CATEGORY_TYPE );
+			$sql = $this->wpdb->prepare( "SELECT * FROM {$this->tbl_name} WHERE BINARY id = %d AND campaign_app_type = %s", $password_id, PPW_Category_Service::SHARED_CATEGORY_TYPE ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- We don't want to set table name as placeholder
 
-			return $this->wpdb->get_row( $sql );
+			return $this->wpdb->get_row( $sql ); // phpcs:ignore -- we already prepared above
+		}
+
+		/**
+		 * Get shared tag password by password ID.
+		 *
+		 * @param int $password_id Password ID.
+		 *
+		 * @return array|object|void|null Database query result in format specified by $output or null on failure
+		 */
+		public function get_shared_tag_password( $password_id ) {
+			$sql = $this->wpdb->prepare( "SELECT * FROM {$this->tbl_name} WHERE BINARY id = %d AND campaign_app_type = %s", $password_id, PPW_Tag_Service::SHARED_TAG_TYPE ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- We don't want to set table name as placeholder
+
+			return $this->wpdb->get_row( $sql ); // phpcs:ignore -- we already prepared above
 		}
 
 		/**
@@ -339,9 +379,9 @@ if ( ! class_exists( 'PPW_Repository_Passwords' ) ) {
 		 * @return array|object|void|null Database query result in format specified by $output or null on failure
 		 */
 		public function get_shared_custom_category_password( $password_id, $taxonomy ) {
-			$sql = $this->wpdb->prepare( "SELECT * FROM {$this->tbl_name} WHERE id = %d AND campaign_app_type = %s", $password_id, $taxonomy );
+			$sql = $this->wpdb->prepare( "SELECT * FROM {$this->tbl_name} WHERE id = %d AND campaign_app_type = %s", $password_id, $taxonomy ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- We don't want to set table name as placeholder
 
-			return $this->wpdb->get_row( $sql );
+			return $this->wpdb->get_row( $sql ); // phpcs:ignore -- we already prepared above
 		}
 
 		/**
@@ -401,9 +441,9 @@ if ( ! class_exists( 'PPW_Repository_Passwords' ) ) {
 			}
 			$value_patterns = explode( ' ', $value );
 			$field_name     = $value_patterns[0];
-			$query          = "SHOW COLUMNS FROM $this->tbl_name LIKE '${field_name}'";
+			$query          = $this->wpdb->prepare( "SHOW COLUMNS FROM {$this->tbl_name} LIKE %s", $this->wpdb->esc_like( $field_name ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- We don't want to set table name as placeholder
 
-			return $this->wpdb->get_var( $query );
+			return $this->wpdb->get_var( $query ); // phpcs:ignore -- we already prepared above
 		}
 
 		/**
@@ -412,17 +452,21 @@ if ( ! class_exists( 'PPW_Repository_Passwords' ) ) {
 		 * @return array|object|void|null Database query result in format specified by $output or null on failure
 		 */
 		public function get_wp_post_passwords() {
-			$sql = "SELECT * FROM {$this->wpdb->postmeta} WHERE meta_key = 'ppwp_post_password_bk'";
+			$sql = $this->wpdb->prepare( "SELECT * FROM {$this->wpdb->postmeta} WHERE meta_key = %s", 'ppwp_post_password_bk' ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- We don't want to set table name as placeholder
 
-			return $this->wpdb->get_results( $sql );
+			return $this->wpdb->get_results( $sql ); // phpcs:ignore -- we already prepared above
 		}
 
+		/**
+		 * Count all backup post password.
+		 *
+		 * @return int - number for count
+		 */
 		public function count_wp_post_passwords() {
-			$sql = "SELECT COUNT(*) FROM {$this->wpdb->postmeta} WHERE meta_key = 'ppwp_post_password_bk'";
+			$sql = $this->wpdb->prepare( "SELECT COUNT(*) FROM {$this->wpdb->postmeta} WHERE meta_key = %s", 'ppwp_post_password_bk' ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- We don't want to set table name as placeholder
 
-			return $this->wpdb->get_var( $sql );
+			return $this->wpdb->get_var( $sql ); // phpcs:ignore -- we already prepared above
 		}
-
 
 		/**
 		 * Delete selected passwords by id
@@ -434,9 +478,18 @@ if ( ! class_exists( 'PPW_Repository_Passwords' ) ) {
 		 */
 		public function bulk_delete_passwords( $selected_ids ) {
 			$selected_ids = implode( ',', array_map( 'absint', $selected_ids ) );
+			$query_string = $this->wpdb->prepare( "DELETE FROM {$this->tbl_name} WHERE ID IN(%1s)", $selected_ids ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnquotedComplexPlaceholder -- We don't want to set table name as placeholder and put the $ids in quotes.
 
-			return $this->wpdb->query( "DELETE FROM {$this->tbl_name} WHERE ID IN({$selected_ids})" );
+			return $this->wpdb->query( $query_string ); // phpcs:ignore -- we already prepared above
 		}
+
+		/**
+         * Delete all expired master password
+         */
+        public function delete_all_expired_password( $ids, $campaign_app_type) {
+			return $this->wpdb->query($this->wpdb->prepare( "DELETE FROM $this->tbl_name WHERE `campaign_app_type` LIKE '%$campaign_app_type%' and `expired_date` < UNIX_TIMESTAMP(NOW())  or `hits_count` >= `usage_limit`"));
+			 //return $this->wpdb->query($this->wpdb->prepare( "DELETE FROM $this->tbl_name WHERE `campaign_app_type` = %s", $campaign_app_type));
+		 }
 
 		public function delete_passwords_by_post_id( $post_id ) {
 			return $this->wpdb->delete(
@@ -469,20 +522,14 @@ if ( ! class_exists( 'PPW_Repository_Passwords' ) ) {
 				$expired_where = ' AND (expired_date IS NULL OR expired_date > UNIX_TIMESTAMP()) AND (usage_limit IS NULL OR hits_count < usage_limit) ';
 			}
 
-			$query = $this->wpdb->prepare( "
-				SELECT * FROM {$this->tbl_name }
-				WHERE BINARY password = %s
-				AND is_activated = 1
-				AND ( campaign_app_type = %s {$like_where})
-				AND post_id = %d
-				{$expired_where}
-				",
+			$query = $this->wpdb->prepare(
+				"SELECT * FROM {$this->tbl_name} WHERE BINARY password = %s AND is_activated = 1 AND ( campaign_app_type = %s {$like_where}) AND post_id = %d {$expired_where}", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- We don't want to set table name as placeholder and put the extended where sql query in quotes.
 				$password,
 				$args['global_type'],
 				$args['post_id']
 			);
 
-			return $this->wpdb->get_row( $query );
+			return $this->wpdb->get_row( $query ); // phpcs:ignore -- we already prepared above
 		}
 
 		public function find_activated_passwords_by_ids( $password_ids, $params ) {
@@ -506,28 +553,23 @@ if ( ! class_exists( 'PPW_Repository_Passwords' ) ) {
 
 			$expired_where = '';
 			if ( $args['allow_to_check_expired'] ) {
-				$expired_where = " AND (expired_date IS NULL OR expired_date > UNIX_TIMESTAMP()) AND (usage_limit IS NULL OR hits_count < usage_limit) ";
+				$expired_where = ' AND (expired_date IS NULL OR expired_date > UNIX_TIMESTAMP()) AND (usage_limit IS NULL OR hits_count < usage_limit) ';
 			}
 
-			$query = $this->wpdb->prepare( "
-				SELECT * FROM {$this->tbl_name }
-				WHERE id IN ({$password_ids_str})
-				AND is_activated = 1
-				AND ( campaign_app_type = %s {$like_where})
-				AND post_id = %d
-				{$expired_where}
-				",
+			$query = $this->wpdb->prepare(
+				"SELECT * FROM {$this->tbl_name} WHERE id IN (%1s) AND is_activated = 1 AND ( campaign_app_type = %s {$like_where}) AND post_id = %d {$expired_where}", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnquotedComplexPlaceholder -- We don't want to set table name as placeholder and put the $ids and the where sql string in quotes.
+				$password_ids_str,
 				$args['global_type'],
 				$args['post_id']
 			);
 
-			return $this->wpdb->get_results( $query );
+			return $this->wpdb->get_results( $query ); // phpcs:ignore -- we already prepared above
 		}
 
 		/**
 		 * Generate query to get password roles type in DB
 		 *
-		 * @param array  $roles    User roles.
+		 * @param array $roles User roles.
 		 *
 		 * @return string
 		 */
@@ -557,3 +599,4 @@ if ( ! class_exists( 'PPW_Repository_Passwords' ) ) {
 
 	}
 }
+// phpcs:enable

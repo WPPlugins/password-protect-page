@@ -1,4 +1,11 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals
+/**
+ * General Configuration Settings
+ */
 $api_key       = PPW_Recaptcha::get_instance()->get_recaptcha_v3_api_key();
 $api_key_v2    = PPW_Recaptcha::get_instance()->get_recaptcha_v2_api_key();
 $api_secret    = PPW_Recaptcha::get_instance()->get_recaptcha_v3_api_secret();
@@ -10,8 +17,9 @@ $score         = PPW_Recaptcha::get_instance()->get_limit_score();
 	<table class="ppwp_settings_table" cellpadding="4">
 		<td colspan="2">
 			<div style="margin-bottom: 1rem">
-				<h3 style="text-transform: none; margin-bottom: 0.5rem">Configure reCAPTCHA key</h3>
-				<a rel="noopener" target="_blank" href="https://g.co/recaptcha/v3">Get the Site Key and Secret Key</a> from Google
+				<h3 style="text-transform: none; margin-bottom: 0.5rem">
+				<?php echo esc_html__('Configure reCAPTCHA key','password-protect-page'); ?></h3>
+				<a rel="noopener" target="_blank" href="https://g.co/recaptcha/v3"><?php echo esc_html__('Get the Site Key and Secret Key','password-protect-page');?></a><?php echo esc_html__('from Google','password-protect-page')?> 
 			</div>
 		</td>
 	</table>
@@ -89,7 +97,7 @@ $score         = PPW_Recaptcha::get_instance()->get_limit_score();
                         <input id="<?php echo esc_attr( PPW_Constants::RECAPTCHA_V2_CHECKBOX_API_KEY ); ?>" type="text"
                                value="<?php echo esc_attr( $api_key_v2 ); ?>"/>
 					</span>
-					<div id="ppwp-error-require-v2-key" style="display: none; color: red; position: absolute; font-size: 12px;">This field is required.</div>
+					<div id="ppwp-error-require-v2-key" style="display: none; color: red; position: absolute; font-size: 12px;"><?php echo esc_html__('This field is required.','password-protect-page');?> </div>
 					<p>
 						<label class="ppwp-title"><?php echo esc_html__( 'Secret Key', 'password-protect-page' ) ?></label>
 					</p>
@@ -97,7 +105,7 @@ $score         = PPW_Recaptcha::get_instance()->get_limit_score();
                         <input id="<?php echo esc_attr( PPW_Constants::RECAPTCHA_V2_CHECKBOX_API_SECRET ); ?>" type="text"
                                value="<?php echo esc_attr( $api_secret_v2 ); ?>"/>
 					</span>
-					<div id="ppwp-error-require-v2-secret" style="display: none; color: red; position: absolute; font-size: 12px;">This field is required.</div>
+					<div id="ppwp-error-require-v2-secret" style="display: none; color: red; position: absolute; font-size: 12px;"><?php echo esc_html__('This field is required.','password-protect-page');?></div>
 				</td>
 			</tr>
 			<tr>

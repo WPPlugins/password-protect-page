@@ -1,5 +1,11 @@
 <?php
-
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+// phpcs:ignoreFile WordPress.NamingConventions.PrefixAllGlobals
+/**
+ * @codingStandardsIgnoreLine
+ */
 class PPWBB_Shortcode_Module extends FLBuilderModule {
 	/**
 	 * PPWBB_Individual_Content_Module constructor.
@@ -18,8 +24,11 @@ class PPWBB_Shortcode_Module extends FLBuilderModule {
 	}
 
 }
-
+/**
+ * @codingStandardsIgnoreLine
+ */
 function ppwbb_load_individual_content_module() {
+	// phpcs:disable
 	$raw_roles = apply_filters(
 		'ppw_supported_white_list_roles',
 		array(
@@ -30,11 +39,11 @@ function ppwbb_load_individual_content_module() {
 			'subscriber',
 		)
 	);
-
+	
 	$role_options = array_reduce(
 		$raw_roles,
 		function ( $carry, $value ) {
-			$carry[ $value ] = __( $value, 'password-protect-page' );
+			$carry[ $value ] = esc_html( $value );
 
 			return $carry;
 		},
@@ -64,7 +73,7 @@ function ppwbb_load_individual_content_module() {
 		),
 	);
 
-	$general_fields = apply_filters( PPW_Constants::HOOK_SHORTCODE_BEAVER_BUILDER_GENERAL_FIELDS, $general_fields );
+	$general_fields = apply_filters( PPW_Constants::HOOK_SHORTCODE_BEAVER_BUILDER_GENERAL_FIELDS, $general_fields ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound
 
 	$instruction_fields = array(
 		'ppwp_headline'    => array(
@@ -76,7 +85,7 @@ function ppwbb_load_individual_content_module() {
 		'ppwp_placeholder' => array(
 			'type'    => 'text',
 			'label'   => __( 'Placeholder', 'password-protect-page' ),
-			'default' => __( '', 'password-protect-page' ),
+			'default' => '',
 		),
 		'ppwp_button'      => array(
 			'type'    => 'text',
@@ -116,6 +125,7 @@ function ppwbb_load_individual_content_module() {
 		'PPWBB_Shortcode_Module',
 		$form
 	);
+	// phpcs:enable
 }
 
 ppwbb_load_individual_content_module();

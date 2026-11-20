@@ -1,9 +1,6 @@
 <?php
 /**
- * Created by PhpStorm.
- * User: gaupoit
- * Date: 7/25/19
- * Time: 11:33
+ * Abstract Class PPWP Background Task Manager 
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -27,6 +24,10 @@ abstract class PPW_Background_Task_Manager extends PPW_Module {
 
 	public function __construct() {
 		if ( empty( $_GET[ $this->get_action() ] ) ) {
+			return;
+		}
+
+		if ( ! current_user_can( ppw_get_allowed_capability() ) ) {
 			return;
 		}
 

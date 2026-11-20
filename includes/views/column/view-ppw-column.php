@@ -1,4 +1,11 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+/**
+ * Password Protected Service 
+ */
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals
 $service      = new PPW_Password_Services();
 $is_protected = $service->is_protected_content( $post_id );
 $icon_class   = $is_protected ? 'dashicons-lock' : 'dashicons-unlock';

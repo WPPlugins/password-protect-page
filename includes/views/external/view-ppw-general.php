@@ -1,4 +1,11 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals
+/**
+ * PPWP General Settings
+ */
 $using_recaptcha       = PPW_Recaptcha::get_instance()->using_recaptcha() ? 'checked' : '';
 $recaptcha_type        = PPW_Recaptcha::get_instance()->get_recaptcha_type();
 $password_types        = PPW_Recaptcha::get_instance()->get_password_types();
@@ -29,19 +36,18 @@ $password_type_options = array(
 				<td>
 					<p style="margin-bottom: 6px;">
 						<label><?php esc_attr_e( 'Enable Google reCAPTCHA Protection', 'password-protect-page' ) ?></label>
-						<a rel="noopener" target="_blank" href="https://passwordprotectwp.com/docs/add-google-recaptcha-wordpress-password-form/?utm_source=user-website&utm_medium=integration-recaptcha&utm_campaign=ppwp-free">Protect
-							your password form</a> from abuse and spam while allowing real user access only
+						<a rel="noopener" target="_blank" href="https://passwordprotectwp.com/docs/add-google-recaptcha-wordpress-password-form/?utm_source=user-website&utm_medium=integration-recaptcha&utm_campaign=ppwp-free"><?php echo esc_html__('Protect
+							your password form','password-protect-page')?></a>
+							<?php echo esc_html__('from abuse and spam while allowing real user access only','password-protect-page');?>
 					</p>
 					<div
 						<?php echo $using_recaptcha ? '' : 'style="display: none"'; ?>
-						id="wpp_recaptcha_options"
-					>
+						id="wpp_recaptcha_options">
 						<div>
 							<p><?php esc_attr_e( 'Choose reCAPTCHA type', 'password-protect-page' ); ?></p>
 							<select
 								class="ppw_main_container select"
-								id="wpp_recaptcha_type"
-							>
+								id="wpp_recaptcha_type">
 								<?php
 								foreach ( $type_options as $key => $value ) {
 									$selected = $key === $recaptcha_type ? 'selected="selected"' : '';

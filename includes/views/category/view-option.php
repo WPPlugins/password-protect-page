@@ -1,4 +1,14 @@
-<h2 class="ppw-cat__title"> PPWP Lite: Category Protection</h2>
+<?php 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+/**
+ * PPWP Lite: Category Protection 
+ */
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals
+?>
+
+<h2 class="ppw-cat__title"> <?php echo esc_html__('PPWP Lite: Category Protection','password-protect-page');?></h2>
 <form method="post" id="ppwp_protect_category_form" class="ppw-cat__form">
 	<input type="hidden" id="ppw_category_form_nonce" value="<?php echo esc_attr( wp_create_nonce(PPW_Constants::GENERAL_FORM_NONCE) ); ?>" />
 	<div class="form__option-wrapper">

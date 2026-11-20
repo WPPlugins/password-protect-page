@@ -1,3 +1,12 @@
+<?php
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals
+/**
+ * PPWP Restricted Content Form
+ */
+?>
 <div class="[PPW_FORM_CLASS] ppw-pcp-container" id="[PPW_FORM_ID]">
 	<form method="post" autocomplete="off" action="[PPW_CURRENT_URL]" target="_top" class="post-password-form ppw-form ppw-pcp-password-form" data-submit="[PPW_AUTH]">
 		<div class="ppw-headline ppw-pcp-pf-headline">[PPWP_FORM_HEADLINE]</div>

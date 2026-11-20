@@ -1,9 +1,9 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 /**
- * Created by PhpStorm.
- * User: gaupoit
- * Date: 8/28/19
- * Time: 20:25
+ * Registered PPW API
  */
 
 if ( ! class_exists( 'PPW_API' ) ) {
@@ -34,17 +34,17 @@ if ( ! class_exists( 'PPW_API' ) ) {
 					),
 					'args'                => array(
 						'id' => array(
-							'description'       => __( 'Post ID' ),
+							'description'       => __( 'Post ID', 'password-protect-page'  ),
 							'sanitize_callback' => 'absint',
 							'type'              => 'integer',
 						),
 						'page' => array(
-							'description'       => __( 'Page index' ),
+							'description'       => __( 'Page index', 'password-protect-page'  ),
 							'sanitize_callback' => 'absint',
 							'type'              => 'integer',
 						),
 						'idx' => array(
-							'description'       => __( 'Form index' ),
+							'description'       => __( 'Form index', 'password-protect-page'  ),
 							'sanitize_callback' => 'absint',
 							'type'              => 'integer',
 						),
@@ -62,7 +62,7 @@ if ( ! class_exists( 'PPW_API' ) ) {
 						$this,
 						'ppwp_get_master_passwords',
 					),
-					'permission_callback' => array( $this, 'can_access' ),
+					'permission_callback' => array( $this, 'can_access_master_passwords' ),
 				)
 			);
 
@@ -75,7 +75,7 @@ if ( ! class_exists( 'PPW_API' ) ) {
 						$this,
 						'delete_password',
 					),
-					'permission_callback' => array( $this, 'can_access' ),
+					'permission_callback' => array( $this, 'can_access_master_passwords' ),
 				)
 			);
 
@@ -88,7 +88,7 @@ if ( ! class_exists( 'PPW_API' ) ) {
 						$this,
 						'update_password',
 					),
-					'permission_callback' => array( $this, 'can_access' ),
+					'permission_callback' => array( $this, 'can_access_master_passwords' ),
 				)
 			);
 
@@ -96,12 +96,12 @@ if ( ! class_exists( 'PPW_API' ) ) {
 				'wppp/v1',
 				'master-passwords/status',
 				array(
-					'methods'             => 'PUT',
+					'methods'             => 'POST',
 					'callback'            => array(
 						$this,
 						'change_status',
 					),
-					'permission_callback' => array( $this, 'can_access' ),
+					'permission_callback' => array( $this, 'can_access_master_passwords' ),
 				)
 			);
 
@@ -114,7 +114,7 @@ if ( ! class_exists( 'PPW_API' ) ) {
 						$this,
 						'add_new_master_password',
 					),
-					'permission_callback' => array( $this, 'can_access' ),
+					'permission_callback' => array( $this, 'can_access_master_passwords' ),
 				)
 			);
 
@@ -127,9 +127,23 @@ if ( ! class_exists( 'PPW_API' ) ) {
 						$this,
 						'bulk_delete_master_passwords',
 					),
-					'permission_callback' => array( $this, 'can_access' ),
+					'permission_callback' => array( $this, 'can_access_master_passwords' ),
 				)
 			);
+
+			register_rest_route(
+				'wppp/v1',
+				'/master-passwords/all-expired-delete',
+				array(
+					'methods'             => 'POST',
+					'callback'            => array(
+						$this,
+						'all_expired_delete_master_passwords',
+					),
+					'permission_callback' => array( $this, 'can_access_master_passwords' ),
+				)
+			);
+
 
 			register_rest_route(
 				'wppp/v1',
@@ -177,7 +191,10 @@ if ( ! class_exists( 'PPW_API' ) ) {
 		public function can_access() {
 			return ppw_allow_manage_passwords();
 		}
-
+		
+		public function can_access_master_passwords() {
+            return ppw_allow_manage_master_passwords();
+        }
 		/**
 		 * Get Master Passwords.
 		 */
@@ -354,6 +371,40 @@ if ( ! class_exists( 'PPW_API' ) ) {
 		}
 
 		/**
+		 * All Expired delete master password.
+		 *
+		 * @param object $request Request from body.
+		 *
+		 * @return WP_REST_Response The REST response.
+		 */
+		public function all_expired_delete_master_passwords( $request ) {
+			$ids        = $request->get_param( 'ids' );
+			$campaign_app_type='master_';
+			$ppwp_repo  = new PPW_Repository_Passwords();
+			$is_deleted = $ppwp_repo->delete_all_expired_password($ids, $campaign_app_type);
+
+			if ( $is_deleted ) {
+				return wp_send_json(
+					array(
+						'result'  => $is_deleted,
+						'success' => true,
+						'message' => 'Great! You’ve deleted all the expired passwords successfully.'
+					),
+					200
+				);
+			}
+
+			return wp_send_json(
+				array(
+					'result'  => array(),
+					'success' => false,
+					'message' => 'An error occurred, or no expired passwords were detected.'
+				),
+				400
+			);
+		}
+		
+		/**
 		 * Update password by id.
 		 *
 		 * @param object $request Request from body.
@@ -396,7 +447,7 @@ if ( ! class_exists( 'PPW_API' ) ) {
 		 *
 		 * @return WP_REST_Response The REST response.
 		 */
-		public function change_status( $request ) {
+		public function change_status( WP_REST_Request $request ) {
 			$id           = $request->get_param( 'id' );
 			$is_activated = $request->get_param( 'is_activated' );
 			$ppwp_repo    = new PPW_Repository_Passwords();
@@ -435,13 +486,14 @@ if ( ! class_exists( 'PPW_API' ) ) {
 		 * @return bool
 		 */
 		public function ppwp_check_content_password( $data ) {
+			// phpcs:disable
 			do_action( PPW_Constants::HOOK_RESTRICT_CONTENT_BEFORE_CHECK_PWD, $data );
-
+			// phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText,WordPress.WP.I18n.NonSingularStringLiteralDomain, WordPress.WP.I18n.NonSingularStringLiteralContext,WordPress.NamingConventions.PrefixAllGlobals.DynamicHookname
 			$result = array(
 				'isValid' => false,
 				'message' => _x( apply_filters( PPW_Constants::HOOK_RESTRICT_CONTENT_ERROR_MESSAGE, PPW_Constants::DEFAULT_WRONG_PASSWORD_MESSAGE ), PPW_Constants::CONTEXT_PCP_PASSWORD_FORM, 'password-protect-page' ),
 			);
-
+			// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHookname, WordPress.WP.I18n.NonSingularStringLiteralDomain
 			$is_valid_data = apply_filters( PPW_Constants::HOOK_SHORT_CODE_VALID_POST_DATA, $this->is_valid_data_content_password( $data ) );
 
 			if ( ! $is_valid_data ) {
@@ -458,7 +510,7 @@ if ( ! class_exists( 'PPW_API' ) ) {
 					400
 				);
 			}
-
+			// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHookname
 			$content = apply_filters( PPW_Constants::HOOK_SHORTCODE_CONTENT_SOURCE, $post->post_content, $post, $data );
 			if ( false === $content ) {
 				return wp_send_json(
@@ -504,6 +556,7 @@ if ( ! class_exists( 'PPW_API' ) ) {
 				$result['cookie_expired_time'] = $atts['cookie'];
 				$result['isValid']             = true;
 				$result['message']             = '';
+				// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHookname
 				do_action( PPW_Constants::HOOK_RESTRICT_CONTENT_AFTER_VALID_PWD, $post, $data['pss'] );
 
 				if ( ppw_core_get_setting_type_bool_by_option_name( PPW_Constants::NO_RELOAD_PAGE, PPW_Constants::MISC_OPTIONS ) ) {
@@ -516,6 +569,7 @@ if ( ! class_exists( 'PPW_API' ) ) {
 
 			// Allow custom error message from error_msg shortcode's attribute.
 			if ( isset( $array_values['message'] ) ) {
+				// phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText,WordPress.WP.I18n.NonSingularStringLiteralContext,WordPress.WP.I18n.NonSingularStringLiteralDomain,WordPress.NamingConventions.PrefixAllGlobals.DynamicHookname
 				$result['message'] = _x( wp_kses_post( $array_values['message'] ), PPW_Constants::CONTEXT_PCP_PASSWORD_FORM, 'password-protect-page' );
 			}
 
@@ -525,6 +579,7 @@ if ( ! class_exists( 'PPW_API' ) ) {
 				$result,
 				200
 			);
+			// phpcs:enable
 		}
 
 		/**
@@ -573,6 +628,7 @@ if ( ! class_exists( 'PPW_API' ) ) {
 			$parsed_atts = shortcode_parse_atts( trim( $shortcode[3] ) );
 
 			// Get attributes from shortcode.
+			// phpcs:disable
 			$atts      = PPW_Shortcode::get_instance()->get_attributes( $parsed_atts );
 			$passwords = apply_filters( PPW_Constants::HOOK_SHORTCODE_PASSWORDS, array_filter( $atts['passwords'], 'strlen' ), $parsed_atts );
 
@@ -585,7 +641,7 @@ if ( ! class_exists( 'PPW_API' ) ) {
 			if ( isset( $parsed_atts['error_msg'] ) ) {
 				$default_args['message'] = wp_kses_post( $parsed_atts['error_msg'] );
 			}
-
+			// phpcs:enable
 			return $default_args;
 		}
 
@@ -699,6 +755,7 @@ if ( ! class_exists( 'PPW_API' ) ) {
 			 * @since 4.4.0
 			 *
 			 */
+			// phpcs:disable
 			$pages = apply_filters( 'content_pagination', $pages, $post );
 
 			$numpages = count( $pages );
@@ -713,7 +770,7 @@ if ( ! class_exists( 'PPW_API' ) ) {
 			}
 
 			$elements = compact( 'id', 'authordata', 'currentday', 'currentmonth', 'page', 'pages', 'multipage', 'more', 'numpages' );
-
+			// phpcs:enable
 			return $elements;
 		}
 
@@ -748,7 +805,7 @@ if ( ! class_exists( 'PPW_API' ) ) {
 					400
 				);
 			}
-
+			// phpcs:disable
 			$post_content     = apply_filters( 'the_content', $post->post_content );
 			$password_service = new PPW_Password_Services();
 			$is_valid         = $password_service->is_valid_password_from_request( $post_id, $password );
@@ -774,11 +831,15 @@ if ( ! class_exists( 'PPW_API' ) ) {
 				),
 				200
 			);
+			// phpcs:enable
 		}
 
 		public function get_pcp_settings( $request ) {
 			$ppwp_db   = new PPW_Repository_Passwords();
-			$post_id   = $request->get_param( 'id' );
+			$post_id   = absint( $request->get_param( 'id' ) );
+			if ( ! $post_id || ! current_user_can( 'edit_post', $post_id ) ) {
+	       	 	return new WP_REST_Response( array( 'success' => false ), 403 );
+   		    }
 			$passwords = $ppwp_db->get_passwords_with_type_and_post_id( PPW_Content_Protection::PASSWORD_GLOBAL_TYPE, $post_id, 'password' );
 			$setting   = array();
 			if ( count( $passwords ) > 0 ) {
@@ -802,9 +863,11 @@ if ( ! class_exists( 'PPW_API' ) ) {
 		public function update_pcp_settings( $request ) {
 			$ppwp_db   = new PPW_Repository_Passwords();
 			$ppwp_area = new PPW_Content_Protection();
-			$post_id   = $request->get_param( 'id' );
+			$post_id   = absint( $request->get_param( 'id' ) );
 			$passwords = $request->get_param( 'passwords' );
-
+			if ( ! $post_id || ! current_user_can( 'edit_post', $post_id ) ) {
+		        return new WP_REST_Response( array( 'success' => false ), 403 );
+		    }
 			$post = get_post( $post_id );
 			if ( ! $ppwp_area->check_area_exist( $post ) ) {
 				return new WP_REST_Response(

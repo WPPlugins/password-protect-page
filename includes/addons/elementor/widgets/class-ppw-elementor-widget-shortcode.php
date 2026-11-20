@@ -1,5 +1,8 @@
 <?php
-
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+// phpcs:ignoreFile WordPress.NamingConventions.PrefixAllGlobals
 if ( ! class_exists( 'PPW_Shortcode_Widget' ) ) {
 	class PPW_Shortcode_Widget extends \Elementor\Widget_Base {
 
@@ -135,8 +138,8 @@ if ( ! class_exists( 'PPW_Shortcode_Widget' ) ) {
 						'label'        => __( 'Show Content', 'password-protect-page' ),
 						'type'         => \Elementor\Controls_Manager::SWITCHER,
 						'default'      => 'no',
-						'label_on'     => __( 'Show', 'essential-addons-elementor' ),
-						'label_off'    => __( 'Hide', 'essential-addons-elementor' ),
+						'label_on'     => __( 'Show', 'password-protect-page' ),
+						'label_off'    => __( 'Hide', 'password-protect-page' ),
 						'return_value' => 'yes',
 						'description'  => 'You can force show content in order to style them properly.',
 					),
@@ -230,7 +233,7 @@ if ( ! class_exists( 'PPW_Shortcode_Widget' ) ) {
 		 * Render content.
 		 */
 		protected function render() {
-			$shortcode = do_shortcode( esc_html( $this->generate_shortcode() ) );
+			$shortcode = do_shortcode( $this->generate_shortcode() );
 			?>
 			<div class="elementor-shortcode"><?php echo $shortcode; // phpcs:ignores -- we already escape inside the $shortcode.?></div>
 			<?php
@@ -247,7 +250,7 @@ if ( ! class_exists( 'PPW_Shortcode_Widget' ) ) {
 		public function render_plain_content() {
 			// In plain mode, render without shortcode.
 
-			echo esc_html( $this->generate_shortcode() );
+			echo $this->generate_shortcode(); // phpcs:ignores -- we already escape inside the $shortcode.
 		}
 
 		/**
@@ -277,17 +280,17 @@ if ( ! class_exists( 'PPW_Shortcode_Widget' ) ) {
 
 			$shortcode         = sprintf(
 				'[ppwp id="" class="" passwords="%1$s" cookie="%2$s" download_limit="%3$s" whitelisted_roles="%4$s" headline="%5$s" description="%6$s" placeholder="%7$s" button="%8$s" label="%9$s" error_msg="%10$s" loading="%11$s"',
-				$passwords,
-				$cookie,
-				$download_limit,
-				$whitelisted_roles,
-				esc_html__( $headline ),
-				esc_html__( $description ),
-				esc_html__( $placeholder ),
-				esc_html__( $button ),
-				esc_html__( $label ),
-				esc_html__( $error_msg ),
-				esc_html__( $loading )
+				esc_attr( $passwords ),
+				esc_attr( $cookie ),
+				esc_attr( $download_limit ),
+				esc_attr( $whitelisted_roles ),
+				esc_attr( $headline ),
+				esc_attr( $description ),
+				esc_attr( $placeholder ),
+				esc_attr( $button ),
+				esc_attr( $label ),
+				esc_attr( $error_msg ),
+				esc_attr( $loading )
 			);
 
 			$shortcode = apply_filters( PPW_Constants::HOOK_SHORTCODE_ELEMENTOR_ATTRIBUTES, $shortcode, $settings );

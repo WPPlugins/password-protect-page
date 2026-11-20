@@ -1,5 +1,7 @@
 <?php
-
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 /**
  * The admin-specific functionality of the plugin.
  *
@@ -96,9 +98,10 @@ class PPW_Admin {
 		 * class.
 		 */
 		if ( function_exists( 'get_current_screen' ) ) {
+			// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound
 			$is_pro_activated = apply_filters( PPW_Constants::HOOK_IS_PRO_ACTIVATE, false );
 			$screen           = get_current_screen();
-			$assert_services  = new PPW_Asset_Services( $screen->id, $_GET );
+			$assert_services  = new PPW_Asset_Services( $screen->id, $_GET ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- We no need to verify nonce for enqueue assets
 			if ( ! $is_pro_activated ) {
 				$assert_services->load_assets_for_entire_site_tab();
 				$assert_services->load_assets_for_general_tab();
@@ -131,7 +134,8 @@ class PPW_Admin {
 	 */
 	public function ppw_free_set_password() {
 		$setting_keys = array( 'save_password', 'id_page_post', 'is_role_selected', 'ppwp_multiple_password' );
-		if ( ppw_free_error_before_create_password( $_REQUEST, $setting_keys ) ) {
+		// phpcs:disable
+		if ( ppw_free_error_before_create_password( $_REQUEST, $setting_keys ) ) { 
 			wp_send_json(
 				array(
 					'is_error' => true,
@@ -142,11 +146,35 @@ class PPW_Admin {
 			wp_die();
 		}
 
-		$data_settings        = $_REQUEST["settings"]; // Don't need use wp_unslash(). We handled in the ppw_free_fix_serialize_data function
-		$new_role_password    = $data_settings["save_password"];
-		$id                   = $data_settings["id_page_post"];
-		$role_selected        = $data_settings["is_role_selected"];
-		$new_global_passwords = is_array( $data_settings["ppwp_multiple_password"] ) ? $data_settings["ppwp_multiple_password"] : array();
+		if ( ! isset( $_REQUEST['settings'] ) ) { 
+			wp_send_json(
+				array(
+					'is_error' => true,
+					'message'  => PPW_Constants::BAD_REQUEST_MESSAGE,
+				),
+				400
+			);
+
+			wp_die();
+		}
+		
+	    $data_settings = wp_unslash( $_REQUEST['settings'] );
+
+		$new_role_password    = $data_settings['save_password'];
+		$id                   = absint( $data_settings['id_page_post'] );
+		$role_selected        = $data_settings['is_role_selected'];
+		$new_global_passwords = is_array( $data_settings['ppwp_multiple_password'] ) ? $data_settings['ppwp_multiple_password'] : array();
+
+		if ( ! current_user_can( 'edit_post', $id ) ) {
+			wp_send_json(
+				array(
+					'is_error' => true,
+					'message'  => PPW_Constants::BAD_REQUEST_MESSAGE,
+				),
+				403
+			);
+			wp_die();
+		}
 
 		$free_services          = new PPW_Password_Services();
 		$current_roles_password = $free_services->create_new_password( $id, $role_selected, $new_global_passwords, $new_role_password );
@@ -158,7 +186,7 @@ class PPW_Admin {
 	 * Check when user enter password
 	 */
 	public function ppw_handle_enter_password() {
-		if ( ! array_key_exists( 'post_password', $_POST ) ) {
+		if ( ! array_key_exists( 'post_password', $_POST ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- This request for default login form postpass action of WordPress with the action 'post_password' for the hook 'login_form_ppw_postpass', will handle on others.
 			wp_safe_redirect( wp_get_referer() );
 			exit();
 		}
@@ -180,7 +208,7 @@ class PPW_Admin {
 	 * This feature will support some user which use postpass and enable protection type of plugin.
 	 */
 	public function ppw_handle_enter_password_for_default_action() {
-		if ( ! array_key_exists( 'post_password', $_POST ) ) {
+		if ( ! array_key_exists( 'post_password', $_POST ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- This request for default login form postpass action of WordPress for the hook 'login_form_postpass', will handle on others.
 			return;
 		}
 
@@ -193,7 +221,7 @@ class PPW_Admin {
 		// Get post type to check post type selected in setting page.
 		$post_type = get_post_type( $post_id );
 
-		$password = wp_unslash( $_POST['post_password'] ); // phpcs:ignore -- not sanitize password because we allow all character.
+		$password = wp_unslash( $_POST['post_password'] ); // phpcs:ignore -- not sanitize password because we allow all character and verify nonce for the hook 'login_form_postpass'.
 
 		if ( ! empty( $post_type ) && ppw_is_post_type_selected_in_setting( $post_type ) ) {
 			$this->free_services->handle_after_enter_password_in_password_form( $post_id, $password );
@@ -209,6 +237,7 @@ class PPW_Admin {
 	 */
 	public function ppw_handle_redirect_after_enter_password( $is_valid ) {
 		$free_service = new PPW_Password_Services();
+
 		$free_service->handle_redirect_after_enter_password( $is_valid );
 	}
 
@@ -260,6 +289,17 @@ class PPW_Admin {
 			);
 			wp_die();
 		}
+		$post_id = isset( $_request['postId'] ) ? absint( $_request['postId'] ) : 0;
+		if ( ! $post_id || ! current_user_can( 'edit_post', $post_id ) ) {
+			wp_send_json(
+				array(
+					'is_error' => true,
+					'message'  => PPW_Constants::BAD_REQUEST_MESSAGE,
+				),
+				403
+			);
+			wp_die();
+		}
 
 		return $this->free_services->update_post_status( $_request );
 	}
@@ -273,7 +313,7 @@ class PPW_Admin {
 			$setting_page,
 			'render_ui'
 		), PPW_DIR_URL . 'admin/images/ppw-icon-20x20.png' );
-		add_submenu_page( PPW_Constants::MENU_NAME, __( 'PPWP › Settings', PPW_Constants::DOMAIN ), __( 'Settings', PPW_Constants::DOMAIN ), ppw_get_allowed_capability(), PPW_Constants::MENU_NAME );
+		add_submenu_page( PPW_Constants::MENU_NAME, __( 'PPWP › Settings', 'password-protect-page' ), __( 'Settings', 'password-protect-page' ), ppw_get_allowed_capability(), PPW_Constants::MENU_NAME );
 		$this->partial_protection_submenu();
 
 		// Hide sitewide when Pro activate.
@@ -290,7 +330,7 @@ class PPW_Admin {
 	public function sitewide_submenu() {
 		$setting_page = new PPW_Sitewide_Settings();
 
-		add_submenu_page( PPW_Constants::MENU_NAME, __( 'PPWP › Sitewide', PPW_Constants::DOMAIN ), __( 'Sitewide Protection', PPW_Constants::DOMAIN ), ppw_get_allowed_capability(), PPW_Constants::SITEWIDE_PAGE_PREFIX, array(
+		add_submenu_page( PPW_Constants::MENU_NAME, __( 'PPWP › Sitewide', 'password-protect-page' ), __( 'Sitewide Protection', 'password-protect-page' ), ppw_get_allowed_capability(), PPW_Constants::SITEWIDE_PAGE_PREFIX, array(
 			$setting_page,
 			'render_ui',
 		) );
@@ -305,8 +345,8 @@ class PPW_Admin {
 
 		add_submenu_page(
 			PPW_Constants::MENU_NAME,
-			__( 'PPWP › Integrations', PPW_Constants::DOMAIN ),
-			__( 'Integrations', PPW_Constants::DOMAIN ),
+			__( 'PPWP › Integrations', 'password-protect-page' ),
+			__( 'Integrations', 'password-protect-page' ),
 			ppw_get_allowed_capability(),
 			PPW_Constants::EXTERNAL_SERVICES_PREFIX,
 			array(
@@ -321,7 +361,7 @@ class PPW_Admin {
 	 */
 	public function partial_protection_submenu() {
 		$setting_page = new PPW_Partial_Protection_Settings();
-		add_submenu_page( PPW_Constants::MENU_NAME, __( 'PPWP › Partial Protection', 'password-protect-page' ), __( 'Partial Protection', 'password-protect-page' ),
+		add_submenu_page( PPW_Constants::MENU_NAME, __( 'PPWP › Partial Protection','password-protect-page' ), __( 'Partial Protection','password-protect-page' ),
 			ppw_get_allowed_capability(), PPW_Constants::PCP_PAGE_PREFIX, array(
 				$setting_page,
 				'render_ui'
@@ -468,6 +508,7 @@ class PPW_Admin {
 		wp_enqueue_script( 'ppw-master-passwords-js', PPW_DIR_URL . 'includes/views/master-passwords/assets/ppw-master-passwords.js', array( 'jquery' ), PPW_VERSION, true );
 		wp_enqueue_style( 'ppw-master-passwords-css', PPW_DIR_URL . 'includes/views/master-passwords/assets/ppw-master-passwords.css', array(), PPW_VERSION, 'all' );
 		$post_types_selected     = $this->free_services->get_protection_post_types_select();
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 		$protection_types        = apply_filters( 'ppw_master_password_protection_types', array() );
 		$allowed_protection_type = ppw_allowed_master_protection_type();
 		wp_localize_script(
@@ -526,11 +567,7 @@ class PPW_Admin {
 	 * Update settings
 	 */
 	public function ppw_free_update_general_settings() {
-		$setting_keys = array(
-			PPW_Constants::COOKIE_EXPIRED,
-			PPW_Constants::REMOVE_DATA,
-		);
-		if ( ppw_free_is_setting_data_invalid( $_REQUEST, $setting_keys ) ) {
+		if ( ! current_user_can( ppw_get_allowed_capability() ) ) {
 			wp_send_json(
 				array(
 					'is_error' => true,
@@ -541,7 +578,33 @@ class PPW_Admin {
 			wp_die();
 		}
 
-		$data_settings = wp_unslash( $_REQUEST['settings'] );
+		$setting_keys = array(
+			PPW_Constants::COOKIE_EXPIRED,
+			PPW_Constants::REMOVE_DATA,
+		);
+		if ( ppw_free_is_setting_data_invalid( $_REQUEST, $setting_keys ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- We handle nonce verification in this function.
+			wp_send_json(
+				array(
+					'is_error' => true,
+					'message'  => PPW_Constants::BAD_REQUEST_MESSAGE,
+				),
+				400
+			);
+			wp_die();
+		}
+
+		if ( ! isset( $_REQUEST['settings'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- We handle nonce verification above.
+			wp_send_json(
+				array(
+					'is_error' => true,
+					'message'  => PPW_Constants::BAD_REQUEST_MESSAGE,
+				),
+				400
+			);
+			wp_die();
+		}
+
+		$data_settings = wp_unslash( $_REQUEST['settings'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- We handle nonce verification above and no need to sanitize settings.
 		update_option( PPW_Constants::GENERAL_OPTIONS, wp_json_encode( $data_settings ), 'no' );
 		wp_die( true );
 	}
@@ -550,10 +613,18 @@ class PPW_Admin {
 	 * Update settings
 	 */
 	public function ppw_free_update_external_settings() {
-		if ( ! isset( $_REQUEST['settings'] )
-		     || ! is_array( $_REQUEST['settings'] )
-		     || ppw_free_is_setting_data_invalid( $_REQUEST, array(), false )
-		) {
+		if ( ! current_user_can( ppw_get_allowed_capability() ) ) {
+			wp_send_json(
+				array(
+					'is_error' => true,
+					'message'  => PPW_Constants::BAD_REQUEST_MESSAGE,
+				),
+				400
+			);
+			wp_die();
+		}
+
+		if ( ! isset( $_REQUEST['settings'] ) || ! is_array( $_REQUEST['settings'] ) || ppw_free_is_setting_data_invalid( $_REQUEST, array(), false ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- We handle nonce verification in ppw_free_is_setting_data_invalid() function.
 			wp_send_json(
 				array(
 					'is_error' => true,
@@ -582,7 +653,7 @@ class PPW_Admin {
 			PPW_Constants::RECAPTCHA_TYPE,
 			PPW_Constants::RECAPTCHA_PASSWORD_TYPES,
 		);
-		$settings     = wp_unslash( $_REQUEST['settings'] );
+		$settings     = wp_unslash( $_REQUEST['settings'] ); 
 		foreach ( $settings as $key => $value ) {
 			if ( in_array( $key, $setting_keys, true ) ) {
 				$option[ $key ] = $settings[ $key ];
@@ -601,6 +672,18 @@ class PPW_Admin {
 	 * Update settings
 	 */
 	public function ppw_free_update_misc_settings() {
+		// phpcs:disable
+		if ( ! current_user_can( ppw_get_allowed_capability() ) ) {
+			wp_send_json(
+				array(
+					'is_error' => true,
+					'message'  => PPW_Constants::BAD_REQUEST_MESSAGE,
+				),
+				400
+			);
+			wp_die();
+		}
+
 		$setting_keys = apply_filters(
 			PPW_Constants::HOOK_ADVANCED_VALID_INPUT_DATA,
 			array(
@@ -609,7 +692,7 @@ class PPW_Admin {
 				PPW_Constants::NO_RELOAD_PAGE,
 			)
 		);
-		if ( ppw_free_is_setting_data_invalid( $_REQUEST, $setting_keys, false ) ) {
+		if ( ppw_free_is_setting_data_invalid( $_REQUEST, $setting_keys, false ) ) { 
 			wp_send_json(
 				array(
 					'is_error' => true,
@@ -621,10 +704,21 @@ class PPW_Admin {
 			wp_die();
 		}
 
-		$data_settings = wp_unslash( $_REQUEST['settings'] );
+		if ( ! isset( $_REQUEST['settings'] ) ) { 
+			wp_send_json(
+				array(
+					'is_error' => true,
+					'message'  => PPW_Constants::BAD_REQUEST_MESSAGE,
+				),
+				400
+			);
+
+			wp_die();
+		}
+		$data_settings = wp_unslash( $_REQUEST['settings'] ); 
 
 		update_option( PPW_Constants::MISC_OPTIONS, wp_json_encode( $data_settings ), 'no' );
-
+		// phpcs:enable
 		wp_die( true );
 	}
 
@@ -633,13 +727,25 @@ class PPW_Admin {
 	 * Update shortcode settings.
 	 */
 	public function ppw_free_update_shortcode_settings() {
+		// phpcs:disable
+		if ( ! current_user_can( ppw_get_allowed_capability() ) ) {
+			wp_send_json(
+				array(
+					'is_error' => true,
+					'message'  => PPW_Constants::BAD_REQUEST_MESSAGE,
+				),
+				400
+			);
+			wp_die();
+		}
+
 		$setting_keys = apply_filters(
 			'ppw_shortcode_valid_input_data',
 			array(
 				PPW_Constants::USE_SHORTCODE_PAGE_BUILDER,
 			)
 		);
-		if ( ppw_free_is_setting_data_invalid( $_REQUEST, $setting_keys, false ) ) {
+		if ( ppw_free_is_setting_data_invalid( $_REQUEST, $setting_keys, false ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- We handle nonce verification in ppw_free_is_setting_data_invalid() function.
 			wp_send_json(
 				array(
 					'is_error' => true,
@@ -651,10 +757,22 @@ class PPW_Admin {
 			wp_die();
 		}
 
-		$data_settings = wp_unslash( $_REQUEST['settings'] );
+		if ( ! isset( $_REQUEST['settings'] ) ) { 
+			wp_send_json(
+				array(
+					'is_error' => true,
+					'message'  => PPW_Constants::BAD_REQUEST_MESSAGE,
+				),
+				400
+			);
+
+			wp_die();
+		}
+
+		$data_settings = wp_unslash( $_REQUEST['settings'] ); 
 
 		update_option( PPW_Constants::SHORTCODE_OPTIONS, wp_json_encode( $data_settings ), 'no' );
-
+		// phpcs:enable
 		wp_die( true );
 	}
 
@@ -662,26 +780,54 @@ class PPW_Admin {
 	 * Update category settings.
 	 */
 	public function ppw_free_update_category_settings() {
-		if ( isset($_REQUEST["settings"]) && $_REQUEST["settings"]['ppwp_is_protect_category'] === 'false' ) {
-			$data = get_option( PPW_Category_Service::OPTION_NAME , false );
-			if ($data) {
-				$data = json_decode($data);
-				$data->ppwp_is_protect_category = false;
-				update_option( PPW_Category_Service::OPTION_NAME, wp_json_encode( $data ));
-			} else {
-				update_option( PPW_Category_Service::OPTION_NAME, wp_json_encode( array( 'ppwp_is_protect_category' => false ) ));
-			}
-			
-			return wp_die( true );
+		// phpcs:disable
+		if ( ! current_user_can( ppw_get_allowed_capability() ) ) {
+			wp_send_json(
+				array(
+					'is_error' => true,
+					'message'  => PPW_Constants::BAD_REQUEST_MESSAGE,
+				),
+				400
+			);
+			wp_die();
 		}
 
-		$setting_keys = apply_filters('ppw_category_keys', array(
+		$nonce_verification = check_ajax_referer( PPW_Constants::GENERAL_FORM_NONCE, 'security_check' );
+		if ( ! $nonce_verification ) {
+			wp_send_json(
+				array(
+					'is_error' => true,
+					'message'  => PPW_Constants::BAD_REQUEST_MESSAGE,
+				),
+				400
+			);
+
+			wp_die();
+		}
+		if ( isset( $_REQUEST['settings'], $_REQUEST['settings']['ppwp_is_protect_category'] ) && 'false' === $_REQUEST['settings']['ppwp_is_protect_category'] ) {
+			$data = get_option( PPW_Category_Service::OPTION_NAME, false );
+			if ( $data ) {
+				$data                           = json_decode( $data );
+				$data->ppwp_is_protect_category = false;
+				update_option( PPW_Category_Service::OPTION_NAME, wp_json_encode( $data ) );
+			} else {
+				update_option( PPW_Category_Service::OPTION_NAME, wp_json_encode( array( 'ppwp_is_protect_category' => false ) ) );
+			}
+
+			return wp_die( true );
+		}
+		
+		$setting_keys = apply_filters(
+			'ppw_category_keys',
+			array(
 				'ppwp_is_protect_category',
 				'ppwp_categories_password',
 				'ppwp_protected_categories_selected',
-		) );
+			)
+		);
 
-		$data_settings = apply_filters('ppw_category_data_settings', wp_unslash( $_REQUEST['settings'] ), $setting_keys );
+		
+		$data_settings = apply_filters( 'ppw_category_data_settings', wp_unslash( $_REQUEST['settings'] ), $setting_keys ); 
 		if ( ppw_free_is_setting_data_invalid( $_REQUEST, $setting_keys, false ) ) {
 			wp_send_json(
 				array(
@@ -694,9 +840,9 @@ class PPW_Admin {
 			wp_die();
 		}
 
-		do_action('ppw_before_update_category_settings', $setting_keys, $data_settings);
+		do_action( 'ppw_before_update_category_settings', $setting_keys, $data_settings );
 
-		$passwords     = PPW_Repository_Passwords::get_instance()->get_all_shared_categories_password();
+		$passwords = PPW_Repository_Passwords::get_instance()->get_all_shared_categories_password();
 
 		// Add new shared password if password is not exist
 		// Update password if it is exist.
@@ -720,14 +866,289 @@ class PPW_Admin {
 				)
 			);
 		}
+
+		if(isset($data_settings['ppwp_protected_categories_selected']) && !empty($data_settings['ppwp_protected_categories_selected'])){
+			//$all_post_ids=[];
+			$ppwp_categories_selected = $data_settings['ppwp_protected_categories_selected'];
+			
+			$previously_selected_categories = get_option('ppwp_previous_protected_categories', array());
+
+    
+    		$unselected_categories = array_diff($previously_selected_categories, $ppwp_categories_selected);
+
+			$args = array(
+			    'category__in' => $ppwp_categories_selected, 
+			    'fields' => 'ids', 
+			    'posts_per_page' => -1, 
+			);
+
+			$query = new WP_Query($args);
+			
+			if ($query->have_posts()) {
+			      $all_post_ids = $query->posts; 
+
+			        foreach ($all_post_ids as $post_id) {
+			        	if (class_exists('PPW_Pro_Password_Services')) {
+			        		$password_pro_service = new PPW_Pro_Password_Services();
+			        		if (!$password_pro_service->is_protected_content($post_id)) {
+				                $password_pro_service->protect_page_post($post_id);
+				            }
+			        	}else{
+			        		if (!$this->free_services->is_protected_content($post_id)) {
+				                $this->free_services->protect_page_post($post_id);
+				            }	
+			        	}
+			            
+			        }
+
+			} else {
+			    esc_html_e( 'No posts found in the selected categories.', 'password-protect-page' );
+			}
+
+
+			 // Unprotect posts in the unselected categories
+		    if (!empty($unselected_categories)) {
+		        $unprotect_args = array(
+		            'category__in' => $unselected_categories, 
+		            'fields' => 'ids', 
+		            'posts_per_page' => -1, 
+		        );
+
+		        $unprotect_query = new WP_Query($unprotect_args);
+		        if ($unprotect_query->have_posts()) {
+		            $unprotect_post_ids = $unprotect_query->posts;
+
+		            foreach ($unprotect_post_ids as $post_id) {
+		            	if (class_exists('PPW_Pro_Password_Services')) {
+			        		$password_pro_service = new PPW_Pro_Password_Services();
+			        		if ($password_pro_service->is_protected_content($post_id)) {
+				                $password_pro_service->un_protect_page_post($post_id);
+				            }
+			        	}else{
+			                if ($this->free_services->is_protected_content($post_id)) {
+			                    $this->free_services->unprotect_page_post($post_id);
+			                }
+		            	}
+		            }
+		        }
+		    }
+
+		    wp_reset_postdata();
+
+		    update_option('ppwp_previous_protected_categories', $ppwp_categories_selected);
+			
+		}
+
 		unset( $data_settings['ppwp_categories_password'] );
+		
+		$category_ids = $data_settings['ppwp_protected_categories_selected'];
+		$get_all_protected = json_decode( get_option( PPW_Category_Service::OPTION_NAME) );
+		$post_ids = [];
 
+		foreach ($category_ids as $category_id) {
+			$posts = get_posts([
+				'category' => $category_id,
+				'fields' => 'ids',  // Only retrieve post IDs
+				'posts_per_page' => -1  // Retrieve all posts
+			]);
+
+			$post_ids = array_merge($post_ids, $posts);
+		}
+
+		// Remove duplicates and format as "id1;id2;id3"
+		$post_ids_str = implode(';', $post_ids);
+		$get_paid_res = "";
+		if ( class_exists('PPW_Pro_Category_Services') ) {
+			$ppw_instance = new PPW_Pro_Category_Services();
+			$from_ppwp_free = true;
+			$get_paid_res = $ppw_instance->update_category_protect($post_ids_str, $from_ppwp_free);
+		}
 		update_option( PPW_Category_Service::OPTION_NAME, wp_json_encode( $data_settings ), 'no' );
+		// phpcs:enable
+		wp_die( true );
+	}
 
+	/**
+	 * Update Tag settings.
+	 */
+	public function ppw_free_update_tag_settings() {
+		if ( ! current_user_can( ppw_get_allowed_capability() ) ) {
+			wp_send_json(
+				array(
+					'is_error' => true,
+					'message'  => PPW_Constants::BAD_REQUEST_MESSAGE,
+				),
+				400
+			);
+			wp_die();
+		}
+
+		$nonce_verification = check_ajax_referer( PPW_Constants::GENERAL_FORM_NONCE, 'security_check' );
+
+		if ( ! $nonce_verification ) {
+			wp_send_json(
+				array(
+					'is_error' => true,
+					'message'  => PPW_Constants::BAD_REQUEST_MESSAGE,
+				),
+				400
+			);
+
+			wp_die();
+		}
+		// phpcs:disable
+		if ( isset( $_REQUEST['settings'], $_REQUEST['settings']['ppwp_is_protect_tag'] ) && 'false' === $_REQUEST['settings']['ppwp_is_protect_tag'] ) {
+			$data = get_option( PPW_Tag_Service::OPTION_NAME, false );
+			if ( $data ) {
+				$data                           = json_decode( $data );
+				$data->ppwp_is_protect_tag = false;
+				update_option( PPW_Tag_Service::OPTION_NAME, wp_json_encode( $data ) );
+			} else {
+				update_option( PPW_Tag_Service::OPTION_NAME, wp_json_encode( array( 'ppwp_is_protect_tag' => false ) ) );
+			}
+
+			return wp_die( true );
+		}
+		
+		$setting_keys = apply_filters(
+			'ppw_tag_keys',
+			array(
+				'ppwp_is_protect_tag',
+				'ppwp_tags_password',
+				'ppwp_protected_tags_selected',
+			)
+		);
+
+		$data_settings = apply_filters( 'ppw_tag_data_settings', wp_unslash( $_REQUEST['settings'] ), $setting_keys ); 
+		if ( ppw_free_is_setting_data_invalid( $_REQUEST, $setting_keys, false ) ) {
+			wp_send_json(
+				array(
+					'is_error' => true,
+					'message'  => PPW_Constants::BAD_REQUEST_MESSAGE,
+				),
+				400
+			);
+
+			wp_die();
+		}
+		
+		do_action( 'ppw_before_update_tag_settings', $setting_keys, $data_settings );
+
+		$passwords = PPW_Repository_Passwords::get_instance()->get_all_shared_tags_password();
+
+		// Add new shared password if password is not exist
+		// Update password if it is exist.
+		if ( count( $passwords ) > 0 ) {
+			$password_id = $passwords[0]->id;
+			PPW_Repository_Passwords::get_instance()->update_password(
+				$password_id,
+				array(
+					'password' => $data_settings['ppwp_tags_password'],
+				)
+			);
+		} else {
+			PPW_Repository_Passwords::get_instance()->add_new_password(
+				array(
+					'password'          => $data_settings['ppwp_tags_password'],
+					'post_id'           => 0,
+					'contact_id'        => 0,
+					'campaign_app_type' => PPW_Tag_Service::SHARED_TAG_TYPE,
+					'hits_count'        => 0,
+					'created_time'      => time(),
+				)
+			);
+		}
+
+		if( isset($data_settings['ppwp_protected_tags_selected']) && !empty($data_settings['ppwp_protected_tags_selected']) ){
+			//$all_post_ids=[];
+			$ppwp_tags_selected = $data_settings['ppwp_protected_tags_selected'];
+			
+			$previously_selected_tags = get_option('ppwp_previous_protected_tags', array());
+
+    
+    		$unselected_tags = array_diff($previously_selected_tags, $ppwp_tags_selected);
+
+			$args = array(
+			    'tag__in' => $ppwp_tags_selected, 
+			    'fields' => 'ids', 
+			    'posts_per_page' => -1, 
+			);
+
+			$query = new WP_Query($args);
+			
+			if ($query->have_posts()) {
+			      $all_post_ids = $query->posts; 
+
+			        foreach ($all_post_ids as $post_id) {
+			        	if (class_exists('PPW_Pro_Password_Services')) {
+			        		$password_pro_service = new PPW_Pro_Password_Services();
+			        		if (!$password_pro_service->is_protected_content($post_id)) {
+				                $password_pro_service->protect_page_post($post_id);
+				            }
+			        	}else{
+			        		if (!$this->free_services->is_protected_content($post_id)) {
+				                $this->free_services->protect_page_post($post_id);
+				            }	
+			        	}
+			        }
+
+			} else {
+			    esc_html_e( 'No posts found in the selected categories.', 'password-protect-page' );
+			}
+			
+
+			 // Unprotect posts in the unselected categories
+		    if (!empty($unselected_tags)) {
+		        $unprotect_args = array(
+		            'tag__in' => $unselected_tags, 
+		            'fields' => 'ids', 
+		            'posts_per_page' => -1, 
+		        );
+
+		        $unprotect_query = new WP_Query($unprotect_args);
+		        if ($unprotect_query->have_posts()) {
+		            $unprotect_post_ids = $unprotect_query->posts;
+
+		            foreach ($unprotect_post_ids as $post_id) {
+		            	if (class_exists('PPW_Pro_Password_Services')) {
+			        		$password_pro_service = new PPW_Pro_Password_Services();
+			        		if ($password_pro_service->is_protected_content($post_id)) {
+				                $password_pro_service->un_protect_page_post($post_id);
+				            }
+			        	}else{
+			                if ($this->free_services->is_protected_content($post_id)) {
+			                    $this->free_services->unprotect_page_post($post_id);
+			                }
+		            	}
+		            }
+		        }
+		    }
+
+		    wp_reset_postdata();
+
+		    update_option('ppwp_previous_protected_tags', $ppwp_tags_selected);
+			
+		}
+
+		unset( $data_settings['ppwp_tags_password'] );
+
+		update_option( PPW_Tag_Service::OPTION_NAME, wp_json_encode( $data_settings ), 'no' );
+		// phpcs:enable
 		wp_die( true );
 	}
 
 	public function ppw_free_update_entire_site_settings() {
+		if ( ! current_user_can( ppw_get_allowed_capability() ) ) {
+			wp_send_json(
+				array(
+					'is_error' => true,
+					'message'  => PPW_Constants::BAD_REQUEST_MESSAGE,
+				),
+				400
+			);
+			wp_die();
+		}
+
 		$request = wp_unslash( $_REQUEST );
 		if ( ppw_free_is_entire_site_settings_data_invalid( $request ) ) {
 			wp_send_json(
@@ -751,7 +1172,28 @@ class PPW_Admin {
 			);
 			wp_die();
 		}
-		$data_settings        = $request['settings'];
+		$data_settings = $request['settings'];
+
+		// Validate the sitewide cookie expiration time on the server, using the same rules as the general setting.
+		if (
+			is_array( $data_settings ) &&
+			isset( $data_settings[ PPW_Constants::IS_PROTECT_ENTIRE_SITE ], $data_settings[ PPW_Constants::COOKIE_EXPIRED_SITEWIDE ] ) &&
+			'true' === $data_settings[ PPW_Constants::IS_PROTECT_ENTIRE_SITE ] &&
+			(
+				! is_string( $data_settings[ PPW_Constants::COOKIE_EXPIRED_SITEWIDE ] ) ||
+				ppw_core_validate_cookie_expiry( $data_settings[ PPW_Constants::COOKIE_EXPIRED_SITEWIDE ] )
+			)
+		) {
+			wp_send_json(
+				array(
+					'is_error' => true,
+					'message'  => PPW_Constants::BAD_REQUEST_MESSAGE,
+				),
+				400
+			);
+			wp_die();
+		}
+
 		$entire_site_services = new PPW_Entire_Site_Services();
 		$entire_site_services->handle_before_update_settings( $data_settings );
 		wp_die( true );
@@ -764,12 +1206,13 @@ class PPW_Admin {
 		if ( ppw_free_has_bypass_sitewide_protection() ) {
 			return;
 		}
-
+		// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound
+		// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 		$is_protect = ppw_core_get_setting_entire_site_type_bool( PPW_Constants::IS_PROTECT_ENTIRE_SITE );
 		if ( ! $is_protect ) {
 			return;
 		}
-
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound
 		$is_render_form = apply_filters( PPW_Constants::HOOK_BEFORE_RENDER_FORM_ENTIRE_SITE, true );
 		if ( ! $is_render_form ) {
 			return;
@@ -779,23 +1222,21 @@ class PPW_Admin {
 		if ( $entire_site_service->validate_auth_cookie_entire_site() ) {
 			return;
 		}
-
+		// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound
 		$password = ppw_core_get_setting_entire_site_type_string( PPW_Constants::PASSWORD_ENTIRE_SITE );
 		if ( empty( $password ) ) {
 			return;
 		}
-
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 		do_action( 'ppw_sitewide_before_validate_password', $password );
 
 		$password_is_valid = $entire_site_service->entire_site_is_valid_password( $password );
 		if ( $password_is_valid ) {
 			$entire_site_service->entire_site_set_password_to_cookie( $password );
-//			$free_cache = new PPW_Cache_Services();
-//			$free_cache->clear_cache_super_cache();
 			$entire_site_service->entire_site_redirect_after_enter_password();
 			die();
 		}
-
+		// phpcs:enable
 		include PPW_DIR_PATH . 'includes/views/entire-site/view-ppw-form-password.php';
 		die();
 	}
@@ -806,12 +1247,7 @@ class PPW_Admin {
 	 * @return string
 	 */
 	public function handle_content_protect_short_code() {
-		$content = <<<_end_
-		<div>
-			This feature only runs on free
-		</div>
-_end_;
-
+		$content = '<div>' . esc_html__( 'This feature only runs on free', 'password-protect-page' ) . '</div>';
 		return $content;
 	}
 
@@ -833,6 +1269,225 @@ _end_;
 		$api = new PPW_Api();
 		$api->register_rest_routes();
 	}
+
+    public function exclude_protected_posts_from_api($args, $request) {
+   		//Get all the protected post ids
+   		if(is_admin() || is_user_logged_in() ){
+   			 return $args;
+   		}
+   		$protected_post_ids = $this->ppwp_get_all_protected_ids();
+   		if(!empty($protected_post_ids)){
+   			// phpcs:disable WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_post__not_in
+   			if (isset($args['post_type']) && $args['post_type'] === 'post') {
+	        	// phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_post__not_in -- Required to exclude protected posts.
+		        $args['post__not_in'] = $protected_post_ids;
+		    }	
+   		}
+	    
+
+	    return $args;
+    }
+
+
+	public function ppwp_restrict_rest_api_id( $result, $server, $request ) {
+
+		// Partial Content Protection sections are only password-checked in the [ppwp section=""] shortcode,
+		// so their REST routes must not expose content to users who cannot edit sections.
+		// OPTIONS requests only describe the route schema (no content), so they are left to core as before.
+		if ( 'OPTIONS' !== $request->get_method() && $this->is_ppwp_section_rest_route( $request->get_route() ) ) {
+			$section_post_type = get_post_type_object( PPW_Content_Protection::POST_TYPE );
+			$edit_capability   = $section_post_type ? $section_post_type->cap->edit_posts : 'edit_posts';
+
+			/**
+			 * Filters whether the current user may read Partial Content Protection sections via the REST API.
+			 *
+			 * @since 1.9.29
+			 *
+			 * @param bool            $can_access Whether access is allowed. Default: the user can edit sections.
+			 * @param WP_REST_Request $request    Current REST request.
+			 */
+			$can_access = (bool) apply_filters( 'ppwp_can_access_rest_section', current_user_can( $edit_capability ), $request );
+
+			if ( ! $can_access ) {
+				return new WP_Error(
+					'rest_forbidden',
+					__( 'Sorry, you are not allowed to access this content.', 'password-protect-page' ),
+					array( 'status' => rest_authorization_required_code() )
+				);
+			}
+		}
+
+	    if ( is_admin() || is_user_logged_in() ) {
+	        return $result;
+	    }
+		
+	    $route = strtolower( $request->get_route() );
+    	
+		$validate = false;
+	    // Check for posts/pages endpoints
+		if (
+			strpos( $route, '/wp/v2/posts' ) !== false ||
+			strpos( $route, '/wp/v2/pages' ) !== false
+		) {
+			$validate = true;
+		}
+    
+		$validate = apply_filters( 'ppwp_should_validate_rest_request', $validate, $route, $request );
+
+	    // Individual post/page check
+	    if (
+	        preg_match( '/^\/wp\/v2\/posts\/(\d+)$/', $route, $matches ) ||
+	        preg_match( '/^\/wp\/v2\/pages\/(\d+)$/', $route, $matches )
+	    ) {
+	        $post_id              = (int) $matches[1];
+	        $PPW_Password_Services = new PPW_Password_Services();
+	        $is_protected         = $PPW_Password_Services->is_protected_content( $post_id );
+	        $is_protected = apply_filters( 'ppwp_is_rest_protected_post', $is_protected, $post_id, $request );
+
+	        if ( $is_protected ) {
+	            return new WP_Error(
+	                'rest_forbidden',
+	                apply_filters(
+	                    'ppwp_rest_protected_post_message',
+	                    __( 'The content of this post is restricted and cannot be accessed.', 'password-protect-page' ),
+	                    $post_id
+	                ),
+	                array( 'status' => 403 )
+	            );
+	        }
+	    }
+
+	    // Sitewide protection
+	    $is_protect = false;
+	    $is_cookie_valid = false;
+
+	    if ( function_exists( 'is_pro_active_and_valid_license' ) && is_pro_active_and_valid_license() ) {
+	        //  Pro license check passed
+	        $is_protect = ppw_pro_get_setting_entire_site_type_bool( PPW_Constants::IS_PROTECT_ENTIRE_SITE );
+
+	        $entire_site_passwords = ppw_pro_get_setting_entire_site_type_array( PPW_Pro_Constants::PPW_PASSWORD_FOR_ENTIRE_SITE );
+	        $passwords = ppw_pro_get_string_key_in_array( $entire_site_passwords );
+
+	        $pro_setting_service = new PPW_Pro_Settings_Services();
+	        $is_cookie_valid     = $pro_setting_service->validate_auth_cookie_entire_site( $passwords );
+	    } else {
+	        //  Free version
+	        $entire_site_service = new PPW_Entire_Site_Services();
+	        $is_protect          = ppw_core_get_setting_entire_site_type_bool( PPW_Constants::IS_PROTECT_ENTIRE_SITE );
+	        $is_cookie_valid     = $entire_site_service->validate_auth_cookie_entire_site();
+	    }
+
+	    $is_protect = apply_filters( 'ppwp_is_rest_sitewide_protected', $is_protect, $request );
+
+	    if ( $validate && $is_protect && ! $is_cookie_valid ) {
+	        return new WP_Error(
+	            'rest_forbidden',
+	            apply_filters(
+	                'ppwp_rest_sitewide_protection_message',
+	                __( 'Access to the REST API is restricted due to sitewide protection.', 'password-protect-page' )
+	            ),
+	            array( 'status' => 401 )
+	        );
+	    }
+
+	    return $result;
+	}
+
+	/**
+	 * Check whether a REST route belongs to the Partial Content Protection section post type.
+	 *
+	 * @param string $route REST route, e.g. /wp/v2/ppwp-section/123.
+	 *
+	 * @return bool
+	 */
+	private function is_ppwp_section_rest_route( $route ) {
+		$section_post_type = get_post_type_object( PPW_Content_Protection::POST_TYPE );
+		if ( ! $section_post_type || empty( $section_post_type->show_in_rest ) ) {
+			return false;
+		}
+
+		$rest_namespace = ! empty( $section_post_type->rest_namespace ) ? $section_post_type->rest_namespace : 'wp/v2';
+		$rest_base      = ! empty( $section_post_type->rest_base ) ? $section_post_type->rest_base : $section_post_type->name;
+		$section_route  = '/' . trim( $rest_namespace, '/' ) . '/' . trim( $rest_base, '/' );
+
+		// Match the way core matches REST routes (case-insensitive, "$" also accepts a trailing newline),
+		// so every request core would serve from a section route is checked.
+		return 1 === preg_match( '@^' . preg_quote( $section_route, '@' ) . '(?:/|$)@i', (string) $route );
+	}
+
+	public function ppwp_exclude_protected_items_from_qry( $query ) {
+	    global $post;
+	    // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery
+	    if ( ! function_exists( 'is_user_logged_in' ) ) {
+	        require_once ABSPATH . 'wp-includes/pluggable.php';
+	    }
+
+	    if ( is_admin() || is_user_logged_in() ) {
+	        return;
+	    }
+	    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+	    $protected_post_ids = $this->ppwp_get_all_protected_ids();
+
+	    if ( ! empty( $protected_post_ids ) ) {
+	        if ( $query->is_search && $query->is_main_query() ) {
+	        	// phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_post__not_in -- Needed to exclude protected posts.
+	            $query->set( 'post__not_in', $protected_post_ids );
+	        }
+
+	        if ( defined( 'REST_REQUEST' ) && REST_REQUEST ) {
+	        	// phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_post__not_in -- Needed to exclude protected posts.
+	            $query->set( 'post__not_in', $protected_post_ids );
+	        }
+	    }
+
+	    if ( ! is_admin() && $query->is_main_query() ) {
+	        if ( $post && post_password_required( $post->ID ) ) {
+	            $meta_query = $query->get( 'meta_query', [] );
+
+	            $meta_query[] = [
+	                'key'     => PPW_Constants::GLOBAL_PASSWORDS,
+	                'compare' => 'NOT EXISTS',
+	            ];
+
+	            $query->set( 'meta_query', $meta_query );
+	        }
+	    }
+
+	    if ( defined( 'REST_REQUEST' ) && REST_REQUEST && isset( $query->query_vars['s'] ) ) {
+	        $meta_query = $query->get( 'meta_query', [] );
+
+	        $meta_query[] = [
+	            'key'     => PPW_Constants::GLOBAL_PASSWORDS,
+	            'compare' => 'NOT EXISTS',
+	        ];
+
+	        $query->set( 'meta_query', $meta_query );
+	    }
+	    // phpcs:enable
+	}
+
+
+    public function ppwp_get_all_protected_ids() {
+    	global $wpdb;
+
+		$query = $wpdb->prepare(
+		        "SELECT DISTINCT post_id 
+		         FROM {$wpdb->postmeta} 
+		         WHERE meta_key = %s AND meta_value != '' AND meta_value != 'a:0:{}'", 
+		         PPW_Constants::GLOBAL_PASSWORDS
+		    );
+
+		// phpcs:disable
+		$results = $wpdb->get_col( $query );
+		// phpcs:enable
+		
+		if ($results === null || empty($results)) {
+		  
+		    return [];
+		}
+
+		return $results;
+    }
 
 	/**
 	 * Set post pass cookie to prevent cache.
@@ -868,6 +1523,26 @@ _end_;
 		}
 
 		return $this->free_services->is_valid_permission( $required, $post->ID );
+	}
+
+	/**
+	 * Check the single password cookie of the current page before output starts.
+	 */
+	public function ppw_prepare_single_cookie_validation() {
+		if ( ! is_singular() ) {
+			return;
+		}
+
+		$post = get_queried_object();
+		if ( ! $post instanceof WP_Post || empty( $post->post_type ) || ! ppw_is_post_type_selected_in_setting( $post->post_type ) ) {
+			return;
+		}
+
+		if ( ppw_free_has_bypass_single_protection() ) {
+			return;
+		}
+
+		$this->free_services->prepare_single_cookie_validation( $post->ID );
 	}
 
 	/**
@@ -929,8 +1604,7 @@ _end_;
 	 * Handle subscriber request
 	 */
 	public function handle_subscribe_request() {
-		$request = wp_unslash( $_REQUEST );
-		if ( ppw_free_is_setting_keys_and_nonce_invalid( $request, PPW_Constants::SUBSCRIBE_FORM_NONCE ) || ! isset( $request['settings']['ppw_email'] ) ) {
+		if ( ppw_free_is_setting_keys_and_nonce_invalid( $_REQUEST, PPW_Constants::SUBSCRIBE_FORM_NONCE ) || ! isset( $_REQUEST['settings']['ppw_email'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- We already verify nonce in this function.
 			wp_send_json(
 				array(
 					'is_error' => true,
@@ -940,7 +1614,19 @@ _end_;
 			);
 			wp_die();
 		}
-		$result = $this->subscribe_services->handle_subscribe_request( $request['settings']['ppw_email'] );
+		$request = wp_unslash( $_REQUEST ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- We already verify nonce in above.
+		$email   = isset( $request['settings']['ppw_email'] ) ? sanitize_email( $request['settings']['ppw_email'] ) : '';
+		if ( ! is_email( $email ) ) {
+			wp_send_json(
+				array(
+					'is_error' => true,
+					'message'  => __( 'Invalid email address', 'password-protect-page' ),
+				),
+				400
+			);
+			wp_die();
+		}
+		$result  = $this->subscribe_services->handle_subscribe_request( $email );
 		wp_send_json(
 			array(
 				'is_error' => isset( $result['error_message'] ) ? true : false,
@@ -1009,6 +1695,17 @@ _end_;
 	 * Restore WP Passwords.
 	 */
 	public function ppw_free_restore_wp_passwords() {
+		if ( ! current_user_can( ppw_get_allowed_capability() ) ) {
+			wp_send_json(
+				array(
+					'is_error' => true,
+					'message'  => PPW_Constants::BAD_REQUEST_MESSAGE,
+				),
+				400
+			);
+			wp_die();
+		}
+
 		if ( ! isset( $_POST['security_check'] ) ) {
 			wp_send_json(
 				array(
@@ -1067,7 +1764,7 @@ _end_;
 
 	public function handle_plugin_links( $links ) {
 		$setting_url = esc_url( admin_url( 'admin.php?page=' . PPW_Constants::MENU_NAME ) );
-		$plugin_link = '<a href="' . $setting_url . '">' . __( 'Settings', PPW_Constants::DOMAIN ) . '</a>';
+		$plugin_link = '<a href="' . $setting_url . '">' . __( 'Settings', 'password-protect-page' ) . '</a>';
 		array_unshift( $links, $plugin_link );
 
 		return $links;
@@ -1144,30 +1841,18 @@ _end_;
 				'label'       => __( 'Enable Countdown Timer', 'password-protect-page' ),
 				'section'     => 'ppwp_sitewide_countdown',
 				'type'        => 'toggle',
-				'description'  => __( 'Time zone: '.ppw_get_utc(), 'password-protect-page' ),
+				/* translators: %s: timezone value */
+				'description'  => sprintf(__( 'Time zone: %s', 'password-protect-page' ),ppw_get_utc()),
 				'settings'    => 'ppwp_sitewide_is_shown_countdown',
 			))
 		);
 
-		// $wp_customize->add_setting( 'ppwp_sitewide_is_show_day', array(
-		// 	'default' => 0,
-		// ) );
-
-		// $wp_customize->add_control(
-		// 	new PPW_Toggle_Control(
-		// 		$wp_customize,
-		// 		'ppwp_sitewide_is_show_day', array(
-		// 		'label'       => __( 'Show Day in Countdown', 'password-protect-page' ),
-		// 		'section'     => 'ppwp_sitewide_countdown',
-		// 		'type'        => 'toggle',
-		// 		'settings'    => 'ppwp_sitewide_is_show_day',
-		// 	))
-		// );
-
 		$date = current_time( 'timestamp' );
 		$wp_customize->add_setting( 'ppwp_sitewide_start_time', array(
 			'default' => '',
+			// phpcs:disable WordPress.DateTime.RestrictedFunctions.date_date
 			'min'     => date('Y-m-d\TH:i', $date),
+			// phpcs:enable WordPress.DateTime.RestrictedFunctions.date_date
 		) );
 
 		$wp_customize->add_control(
@@ -1181,8 +1866,9 @@ _end_;
 			))
 		);
 
+		// phpcs:disable WordPress.DateTime.RestrictedFunctions.date_date
 		$start_date 		= get_theme_mod( 'ppwp_sitewide_start_time', '' ) ? get_theme_mod( 'ppwp_sitewide_start_time' ) : date('Y-m-d\TH:i', $date);
-
+		// phpcs:enable WordPress.DateTime.RestrictedFunctions.date_date
 		$wp_customize->add_setting( 'ppwp_sitewide_end_time', array(
 			'default' => $start_date,
 			'min'     => $start_date,
@@ -1292,7 +1978,7 @@ _end_;
 
 		/* Text above sitewide */
 		$wp_customize->add_setting( 'ppwp_sitewide_above_countdown', array(
-			'default' => __( '', 'password-protect-page' ),
+			  'default' => '',
 		) );
 		$wp_customize->add_control(
 			new PPW_Text_Editor_Custom_Control(
@@ -1347,7 +2033,7 @@ _end_;
 
 		/* Text below sitewide */
 		$wp_customize->add_setting( 'ppwp_sitewide_below_countdown', array(
-			'default' => __( '', 'password-protect-page' ),
+			'default' => '',
 		) );
 		$wp_customize->add_control(
 			new PPW_Text_Editor_Custom_Control(

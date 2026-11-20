@@ -1,9 +1,9 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 /**
- * Created by PhpStorm.
- * User: gaupoit
- * Date: 8/6/19
- * Time: 08:29
+ * Subscription API
  */
 
 return (object) array(

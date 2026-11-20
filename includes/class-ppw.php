@@ -1,5 +1,7 @@
 <?php
-
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 /**
  * The file that defines the core plugin class
  *
@@ -232,6 +234,11 @@ class Password_Protect_Page {
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/services/class-ppw-category.php';
 
 		/**
+		 * The class responsible for defining protect tag.
+		 */
+		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/services/class-ppw-post-tag.php';
+
+		/**
 		 * The class responsible for defining protect category.
 		 */
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/services/class-ppw-content-protection.php';
@@ -322,6 +329,7 @@ class Password_Protect_Page {
 			$this->loader->add_action( 'ppw_render_content_entire_site', $plugin_admin, 'ppw_free_render_content_entire_site', 11 );
 
 			$this->loader->add_filter( 'post_password_required', $plugin_admin, 'ppw_handle_post_password_required', 10, 2 );
+			$this->loader->add_action( 'template_redirect', $plugin_admin, 'ppw_prepare_single_cookie_validation', 11 );
 			$this->loader->add_filter( PPW_Constants::HOOK_CUSTOM_TAB, $plugin_admin, 'ppw_handle_custom_tab', 50 );
 			$this->loader->add_filter( PPW_Constants::HOOK_ADD_NEW_TAB, $plugin_admin, 'ppw_handle_add_new_tab', 50 );
 			$this->loader->add_filter( PPW_Constants::HOOK_CUSTOM_TAB, $plugin_admin, 'ppw_handle_hide_shortcode_content', 50 );
@@ -335,20 +343,25 @@ class Password_Protect_Page {
 			$this->loader->add_action( 'page_row_actions', $plugin_admin, 'ppw_custom_row_action', 10, 2 );
 			$this->loader->add_action( 'wp_ajax_ppw_update_post_status', $plugin_admin, 'handle_update_post_status' );
 
+			
+			
 			$post_types = array( 'post', 'page' );
 			foreach ( $post_types as $post_type ) {
 				$this->loader->add_filter( 'manage_' . $post_type . '_posts_columns', $plugin_admin, 'add_custom_column' );
 				$this->loader->add_action( 'manage_' . $post_type . '_posts_custom_column', $plugin_admin, 'render_content_custom_column', 10, 2 );
 			}
 			PPW_Category_Service::get_instance()->register( false );
+			PPW_Tag_Service::get_instance()->register( false );
 		} else {
 			$this->loader->add_action( 'plugins_loaded', $plugin_admin, 'handle_plugin_loaded' );
 			$this->loader->add_action( 'admin_init', $plugin_admin, 'update_column_for_ppwp_pro' );
 			PPW_Category_Service::get_instance()->register( true );
+			PPW_Tag_Service::get_instance()->register( true );
 		}
 		PPW_Customizer_Sitewide::get_instance()->register_sitewide_style();
 		$this->loader->add_action( 'wp_ajax_ppw_free_update_misc_settings', $plugin_admin, 'ppw_free_update_misc_settings' );
 		$this->loader->add_action( 'wp_ajax_ppw_free_update_category_settings', $plugin_admin, 'ppw_free_update_category_settings' );
+		$this->loader->add_action( 'wp_ajax_ppw_free_update_tag_settings', $plugin_admin, 'ppw_free_update_tag_settings' );
 		$this->loader->add_action( 'wp_ajax_ppw_free_update_shortcode_settings', $plugin_admin, 'ppw_free_update_shortcode_settings' );
 		$this->loader->add_action( 'wp_ajax_ppw_free_update_external_settings', $plugin_admin, 'ppw_free_update_external_settings' );
 		$this->loader->add_action( 'wp_ajax_ppw_free_restore_wp_passwords', $plugin_admin, 'ppw_free_restore_wp_passwords' );
@@ -358,6 +371,12 @@ class Password_Protect_Page {
 		$this->loader->add_action( 'ppw_render_content_troubleshooting', $plugin_admin, 'ppw_free_render_content_troubleshooting', 11 );
 		$this->loader->add_action( PPW_Constants::HOOK_RESTRICT_CONTENT_AFTER_VALID_PWD, $plugin_admin, 'set_postpass_cookie_to_prevent_cache', 10, 2 );
 		$this->loader->add_action( 'rest_api_init', $plugin_admin, 'rest_api_init', 10, 2 );
+
+		/* Protected post for site search or rest api search */
+		$this->loader->add_filter( 'rest_post_query', $plugin_admin, 'exclude_protected_posts_from_api', 10, 2 );
+		$this->loader->add_filter( 'rest_pre_dispatch', $plugin_admin, 'ppwp_restrict_rest_api_id', 10, 3 );
+		$this->loader->add_filter( 'pre_get_posts', $plugin_admin, 'ppwp_exclude_protected_items_from_qry', 10,);
+
 		$this->loader->add_filter( 'ppw_content_shortcode_source', $plugin_admin, 'handle_content_shortcode_for_multiple_pages', 11, 3 );
 		PPW_Beaver_Loader::get_instance();
 		$this->loader->add_action( 'wp_ajax_ppw_free_subscribe_request', $plugin_admin, 'handle_subscribe_request' );
@@ -368,7 +387,7 @@ class Password_Protect_Page {
 		$this->loader->add_action( 'ppwp_render_sitewide_countdown', $plugin_admin, 'ppw_sitewide_countdown' );
 		$this->loader->add_action( 'ppwp_sitewide_hide_password_form', $plugin_admin, 'ppw_sitewide_hide_password_form' );
 		$this->loader->add_action( 'ppwp_countdown_timer_styles', $plugin_admin, 'register_countdown_timer_style' );
-
+		
 		$this->loader->add_filter( 'plugin_action_links_' . PPW_PLUGIN_BASE_NAME, $plugin_admin, 'handle_plugin_links', 30 );
 		$this->loader->add_filter( 'ppwp_customizer_custom_fields', $plugin_admin, 'ppw_customizer_custom_fields', 11, 2 );
 

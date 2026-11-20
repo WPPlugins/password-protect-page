@@ -1,5 +1,4 @@
 <?php
-
 /**
  * The plugin bootstrap file
  *
@@ -16,7 +15,7 @@
  * Plugin Name:       Password Protect WordPress Lite
  * Plugin URI:        https://passwordprotectwp.com?utm_source=user-website&utm_medium=pluginsite_link&utm_campaign=ppwp_lite
  * Description:       Password protect the entire WordPress site, unlimited pages and posts by user roles. This plugin is required for our Pro version to work properly.
- * Version:           1.8.6.1
+ * Version:           1.9.29
  * Author:            BWPS
  * Author URI:        https://passwordprotectwp.com
  * License:           GPL-2.0+
@@ -30,12 +29,8 @@ if ( ! defined( 'WPINC' ) ) {
 	die;
 }
 
-/**
- * Currently plugin version.
- * Start at version 1.1.2 and use SemVer - https://semver.org
- * Rename this for your plugin and update it as you release new versions.
- */
-define( 'PPW_VERSION', '1.8.6.1' );
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals
+define( 'PPW_VERSION', '1.9.29' );
 
 if ( ! defined( 'PPW_DIR_PATH' ) ) {
 	define( 'PPW_DIR_PATH', plugin_dir_path( __FILE__ ) );
@@ -55,6 +50,10 @@ if ( ! defined( 'PPW_PLUGIN_NAME' ) ) {
 
 if ( ! defined( 'PPW_PLUGIN_BASE_NAME' ) ) {
 	define( 'PPW_PLUGIN_BASE_NAME', plugin_basename( __FILE__ ) );
+}
+
+if ( ! defined( 'PPWP_SIDEBAR_API' ) ) {
+	define( 'PPWP_SIDEBAR_API', 'https://preventdirectaccess.com/wp-json/pda-fss-ppwp/v1/content' );
 }
 
 /**
@@ -109,12 +108,18 @@ function run_password_protect_page() {
 
 do_action( 'ppw_free/loaded' );
 
-if ( ! version_compare( PHP_VERSION, '5.6', '>=' ) ) {
-	add_action( 'admin_notices', 'ppw_fail_php_version' );
-} elseif ( ! version_compare( get_bloginfo( 'version' ), '4.7', '>=' ) ) {
-	add_action( 'admin_notices', 'ppw_fail_wp_version' );
-}
+add_action( 'plugins_loaded', 'ppw_check_environment_compatibility' );
 
+/**
+ * Check PHP & WordPress version compatibility.
+ */
+function ppw_check_environment_compatibility() {
+	if ( ! version_compare( PHP_VERSION, '5.6', '>=' ) ) {
+		add_action( 'admin_notices', 'ppw_fail_php_version' );
+	} elseif ( ! version_compare( get_bloginfo( 'version' ), '4.7', '>=' ) ) {
+		add_action( 'admin_notices', 'ppw_fail_wp_version' );
+	}
+}
 run_password_protect_page();
 
 
@@ -149,3 +154,28 @@ function ppw_fail_wp_version() {
 	$html_message = sprintf( '<div class="error">%s</div>', wpautop( $message ) );
 	echo wp_kses_post( $html_message );
 }
+
+/* Plugin Analytics Data */
+function wpfolio_ppwp_analytics_load() {
+
+    require_once dirname( __FILE__ ) . '/wpfolio-analytics/wpfolio-analytics.php';
+
+    $wpfolio_analytics =  wpfolio_ppwp_anylc_init_module( array(
+                            'id'            => 11,
+                            'file'          => plugin_basename( __FILE__ ),
+                            'name'          => 'Password Protect WordPress',
+                            'slug'          => 'wp_protect_password_options',
+                            'tempslug'      => 'wp_protect_password_options_optin',
+                            'type'          => 'plugin',
+                            'menu'          => 'wp_protect_password_options',
+                            'redirect_page' => 'wp_protect_password_options',
+                            'text_domain'   => 'password-protect-page',
+                        ));
+
+    return $wpfolio_analytics;
+}
+
+// Init Analytics
+wpfolio_ppwp_analytics_load();
+
+require_once __DIR__ . '/admin/class-ppw-deactivation-feedback.php';

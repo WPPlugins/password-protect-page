@@ -1,4 +1,8 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 if ( ! class_exists( 'PPW_Password_Subscribe' ) ) {
 	class PPW_Password_Subscribe {
 

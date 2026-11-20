@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * @package WP-Background-Processing
  */
-
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals
 if ( ! class_exists( 'WP_Background_Process' ) ) {
 
 	/**
@@ -153,7 +153,7 @@ if ( ! class_exists( 'WP_Background_Process' ) ) {
 		 * @return string
 		 */
 		protected function generate_key( $length = 64 ) {
-			$unique  = md5( microtime() . rand() );
+			$unique  = md5( microtime() . rand() ); // phpcs:ignore WordPress.WP.AlternativeFunctions.rand_rand
 			$prepend = $this->identifier . '_batch_';
 
 			return substr( $prepend . $unique, 0, $length );
@@ -204,11 +204,13 @@ if ( ! class_exists( 'WP_Background_Process' ) ) {
 
 			$key = $wpdb->esc_like( $this->identifier . '_batch_' ) . '%';
 
-			$count = $wpdb->get_var( $wpdb->prepare( "
-			SELECT COUNT(*)
-			FROM {$table}
-			WHERE {$column} LIKE %s
-		", $key ) );
+			$count = $wpdb->get_var( // phpcs:ignore -- WPCS: db call ok, cache ok.
+				$wpdb->prepare(
+					"SELECT COUNT(*) FROM {$table} WHERE %1s LIKE %s", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnquotedComplexPlaceholder -- We don't want to set table name as placeholder and put the $column in quotes.
+					$column,
+					$key
+				)
+			);
 
 			return ( $count > 0 ) ? false : true;
 		}
@@ -279,17 +281,21 @@ if ( ! class_exists( 'WP_Background_Process' ) ) {
 
 			$key = $wpdb->esc_like( $this->identifier . '_batch_' ) . '%';
 
-			$query = $wpdb->get_row( $wpdb->prepare( "
-			SELECT *
-			FROM {$table}
-			WHERE {$column} LIKE %s
-			ORDER BY {$key_column} ASC
-			LIMIT 1
-		", $key ) );
+			$query = $wpdb->get_row( // phpcs:ignore -- WPCS: db call ok, cache ok.
+				$wpdb->prepare(
+					"SELECT * FROM {$table} WHERE %1s LIKE %s ORDER BY %s ASC LIMIT 1", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnquotedComplexPlaceholder -- We don't want to set table name as placeholder and put the $column in quotes.
+					$column,
+					$key,
+					$key_column
+				)
+			);
 
 			$batch       = new stdClass();
-			$batch->key  = $query->$column;
-			$batch->data = maybe_unserialize( $query->$value_column );
+			// $batch->key  = $query->$column;
+			// $batch->data = maybe_unserialize( $query->$value_column );
+
+			$batch->key  = !empty( $query->$column ) ? $query->$column : '';
+			$batch->data = !empty( $query->$value_column ) ? maybe_unserialize( $query->$value_column ) : array();
 
 			return $batch;
 		}
@@ -420,6 +426,7 @@ if ( ! class_exists( 'WP_Background_Process' ) ) {
 		 * @return mixed
 		 */
 		public function schedule_cron_healthcheck( $schedules ) {
+			// phpcs:disable
 			$interval = apply_filters( $this->identifier . '_cron_interval', 5 );
 
 			if ( property_exists( $this, 'cron_interval' ) ) {
@@ -429,10 +436,11 @@ if ( ! class_exists( 'WP_Background_Process' ) ) {
 			// Adds every 5 minutes to the existing schedules.
 			$schedules[ $this->identifier . '_cron_interval' ] = array(
 				'interval' => MINUTE_IN_SECONDS * $interval,
-				'display'  => sprintf( __( 'Every %d Minutes', 'elementor' ), $interval ),
+				'display'  => sprintf( __( 'Every %d Minutes', 'password-protect-page' ), $interval ),
 			);
 
 			return $schedules;
+			// phpcs:enable
 		}
 
 		/**

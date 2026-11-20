@@ -33,7 +33,7 @@ if ( ! class_exists( 'PPW_Default_PW_Manager_Services' ) ) {
 		public function get_plugin_name() {
 			return 'ppw';
 		}
-
+		// phpcs:disable
 		public function get_plugin_label() {
 			return __( PPW_PLUGIN_NAME, 'password-protect-page' );
 		}
@@ -57,6 +57,6 @@ if ( ! class_exists( 'PPW_Default_PW_Manager_Services' ) ) {
 		public function get_success_message() {
 			return '<p>' . sprintf( __( '%s The <a href="https://passwordprotectwp.com/password-migration/" target="_blank" rel="noopener noreferrer">password migration process</a> is now complete. Thank you for your patience!', 'password-protect-page' ), $this->get_updater_label() ) . '</p>';
 		}
-
+		// phpcs:enable
 	}
 }

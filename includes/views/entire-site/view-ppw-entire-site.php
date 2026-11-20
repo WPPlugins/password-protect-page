@@ -1,3 +1,11 @@
+<?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+/**
+ * PPWP Protected Entire Site
+ */
+?>
 <form class="ppw_main_container" id="ppw_entire_site_form">
 	<input type="hidden"
 	       value="<?php echo esc_attr( wp_create_nonce( PPW_Constants::ENTIRE_SITE_FORM_NONCE ) ); ?>"
@@ -6,6 +14,7 @@
 		<?php
 		include PPW_DIR_PATH . 'includes/views/entire-site/view-ppw-set-password.php';
 		include PPW_DIR_PATH . 'includes/views/entire-site/view-ppw-exclude-page.php';
+		include PPW_DIR_PATH . 'includes/views/entire-site/view-ppw-sitewide-expired-cookie.php';
 		?>
 	</table>
 	<?php

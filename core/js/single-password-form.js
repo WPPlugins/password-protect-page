@@ -1,3 +1,5 @@
+/* Single Password Form js*/
+
 (function ($) {
   $(document).ready(function () {
     $('form.ppw-post-password-form.post-password-form').bind('submit', handleSubmitBtn);

@@ -1,4 +1,8 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals
 $html_link         = sprintf(
 	'<a target="_blank" rel="noopener" href="%s">lock parts of your content</a>',
 	'https://passwordprotectwp.com/docs/password-protect-wordpress-content-sections/'
@@ -17,7 +21,7 @@ $message_shortcode = sprintf(
 	__( '%s instead if you\'re using popular page builders, e.g. Elementor and Beaver Builder.', 'password-protect-page' ),
 	$link_shortcode
 );
-$_get = wp_unslash( $_GET );
+$_get = wp_unslash( $_GET ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- We no need to handle nonce verification for render UI.
 $page = isset( $_get['page'] ) ? $_get['page'] : null;
 $tab  = isset( $_get['tab'] ) ? $_get['tab'] : null;
 

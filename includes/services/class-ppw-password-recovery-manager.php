@@ -1,4 +1,7 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 class PPW_Password_Recovery_Manager extends PPW_Background_Task_Manager {
 	private $completed;
@@ -115,7 +118,7 @@ class PPW_Password_Recovery_Manager extends PPW_Background_Task_Manager {
 	public function get_plugin_name() {
 		return 'ppw';
 	}
-
+	// phpcs:disable
 	public function get_plugin_label() {
 		return __( PPW_PLUGIN_NAME, 'password-protect-page' );
 	}
@@ -131,4 +134,5 @@ class PPW_Password_Recovery_Manager extends PPW_Background_Task_Manager {
 	public function get_updater_label() {
 		return sprintf( '<strong>%s </strong> &#8211;', __( 'Password Protect WordPress', 'password-protect-page' ) );
 	}
+	// phpcs:enable
 }

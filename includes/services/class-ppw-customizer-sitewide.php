@@ -1,5 +1,8 @@
 <?php
-
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals
 if ( ! class_exists( 'PPW_Customizer_Sitewide' ) ) {
     // TODO: need to force PPW_Pro_Customizer_Service extend this class to remove the code duplication.
     class PPW_Customizer_Sitewide {
@@ -80,6 +83,7 @@ if ( ! class_exists( 'PPW_Customizer_Sitewide' ) ) {
 		 * @return void
 		 */
 		public function customize_register( $wp_customize ) {
+			// phpcs:disable
 			if ( ! class_exists( 'PPW_Toggle_Control' ) ) {
 				include PPW_DIR_PATH . 'includes/customizers/class-ppw-title-group-control.php';
 			}
@@ -322,6 +326,7 @@ if ( ! class_exists( 'PPW_Customizer_Sitewide' ) ) {
 					'settings' => 'ppwp_pro_form_button_background_color',
 				) )
 			);
+
         }
 
 		/**
@@ -364,7 +369,7 @@ if ( ! class_exists( 'PPW_Customizer_Sitewide' ) ) {
 
 			// remove space in $sw_custom_css.
 			$sw_custom_css = $this->optimize_css( $sw_custom_css );
-			echo $sw_custom_css; // phpcs:ignore -- we already escase inside the css
+			echo $sw_custom_css;  // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- CSS already escaped
 		}
 
 		/*

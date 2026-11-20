@@ -1,3 +1,8 @@
+<?php 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+?>
 <div class="ppw_main_container wp_misc_tab">
 	<form id="wpp_misc_common_form">
 		<input type="hidden" id="ppw_misc_form_nonce"
@@ -16,7 +21,15 @@
 	</p>
 	<table class="ppwp_settings_table" cellpadding="4">
 		<?php include PPW_DIR_PATH . 'includes/views/misc/view-ppw-restore-wp-password.php'; ?>
+		<?php 
+		if ( ! is_pro_active_and_valid_license() ) {
+			include PPW_DIR_PATH . 'includes/advanced/view-ppw-setting.php';
+		}
+		?>
 	</table>
-	<?php do_action('ppw_render_misc_form'); ?>
+	<?php 
+	// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals
+	do_action('ppw_render_misc_form'); 
+	?>
 
 </div>

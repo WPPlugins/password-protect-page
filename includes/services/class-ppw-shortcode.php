@@ -1,10 +1,11 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 /**
- * Created by PhpStorm.
- * User: gaupoit
- * Date: 8/28/19
- * Time: 11:24
+ * PPWP Shortcoe
  */
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals
 
 if ( ! class_exists( 'PPW_Shortcode' ) ) {
 	/**
@@ -98,7 +99,7 @@ if ( ! class_exists( 'PPW_Shortcode' ) ) {
 			// Support page builder.
 			add_action( 'the_post', array( $this, 'maybe_remove_ppwp_shortcode' ), 10 );
 			add_action( 'the_post', array( $this, 'maybe_add_ppwp_shortcode' ), 99999 );
-
+			add_filter( PPW_Constants::HOOK_SHORTCODE_RENDER_CONTENT, array( $this, 'ppwp_wrap_restricted_content' ), 99999, 2 );	
 
 			/**
 			 * Need to keep the old Pro version work, because the sidewide shortcode is using global var ppwContentGlobal.
@@ -131,7 +132,7 @@ if ( ! class_exists( 'PPW_Shortcode' ) ) {
 			if ( ! ppw_free_has_support_shortcode_page_builder() ) {
 				return;
 			}
-
+			// phpcs:disable
 			add_filter( 'the_content', function ( $content ) {
 				add_shortcode( PPW_Constants::PPW_HOOK_SHORT_CODE_NAME, array( $this, 'render_shortcode' ) );
 
@@ -173,6 +174,7 @@ if ( ! class_exists( 'PPW_Shortcode' ) ) {
 
 				return $content;
 			}, 99999 );
+			
 		}
 
 		/**
@@ -248,6 +250,14 @@ if ( ! class_exists( 'PPW_Shortcode' ) ) {
 				}
 			}
 
+			//check for wildcard too
+			$passwords = apply_filters( PPW_Constants::HOOK_SHORTCODE_GET_WILDCARD_PASSWORDS,  $attrs );
+			foreach ( $passwords as $password ) {
+				if ( $this->is_valid_wildcard_password( $password ) ) {
+					return apply_filters( PPW_Constants::HOOK_SHORTCODE_RENDER_CONTENT, $content, $attrs );
+				}
+			}
+
 			do_action( PPW_Constants::HOOK_SHORT_CODE_AFTER_CHECK_PASSWORD, $content );
 
 			$this->add_scripts();
@@ -266,7 +276,21 @@ if ( ! class_exists( 'PPW_Shortcode' ) ) {
 
 			return apply_filters( 'ppw_pcp_password_form', $password_form, $attrs );
 		}
-
+		
+		/**
+		* Wrap PPWP shortcode output inside a single wrapper div.
+		* Prevents duplicate wrapper if already present.
+		* @param array  $attrs   list of attributes including password.
+		 * @param string $content the content inside short code.
+		*/	
+		public function ppwp_wrap_restricted_content( $content, $attrs ) {
+		    // Prevent duplicate wrapping
+		    if ( strpos( $content, 'class="ppw-restricted-content"' ) !== false ) {
+		        return $content;
+		    }
+		    // Apply wrapper only once
+		    return '<div class="ppw-restricted-content">' . $content . '</div>';
+		}	
 		/**
 		 * Show content if user set on_date or off_date attribute.
 		 * $on_date: Date to unlock content
@@ -313,7 +337,7 @@ if ( ! class_exists( 'PPW_Shortcode' ) ) {
 		public function add_scripts() {
 			static $count_script = 0;
 			$count_script ++;
-
+			// phpcs:disable
 			$assert_folder          = '/public/js/dist';
 			$is_using_pcp_recaptcha = PPW_Recaptcha::get_instance()->using_pcp_recaptcha();
 
@@ -354,6 +378,7 @@ if ( ! class_exists( 'PPW_Shortcode' ) ) {
 					} );
 				}
 			}
+			
 		}
 
 		/**
@@ -418,12 +443,57 @@ if ( ! class_exists( 'PPW_Shortcode' ) ) {
 
 			}
 
+			
+			$post_id = apply_filters( 'ppw_post_id_change_for_elementor_theme_builder', get_the_ID() );
+			
+			$cookie_name = 'ppw_rc-' . $post_id;
+			if ( ! isset( $_COOKIE[ $cookie_name ] ) ) {
+				return false;
+			}
+
+			//global $wp_hasher;
+			$cookie_val = json_decode( wp_unslash( $_COOKIE[ $cookie_name ] ) ); // phpcs:ignore -- Here do not need to sanitize $_COOKIE data, because we use it for comparision.
+			if ( ! is_array( $cookie_val ) ) {
+				return false;
+			}
+
+			foreach ( $cookie_val as $val ) {
+				if ( $post_id !== (int) $val->post_id ) {
+					continue;
+				}
+
+				foreach ( $val->passwords as $cookie_pass ) {
+					//if ( $wp_hasher->CheckPassword( $cookie_pass, $password ) ) {
+					if ( wp_check_password( $cookie_pass, $password ) ) {
+						return true;
+					}
+				}
+			}
+
+			return false;
+		}
+
+		/**
+		 * Check if the wildcard password is valid, comparing with cookie.
+		 *
+		 * @param string $password Password.
+		 *
+		 * @return bool
+		 */
+		private function is_valid_wildcard_password( $password ) {
+
+			$is_valid = apply_filters( 'ppw_shortcode_is_valid_password_with_cookie', false, $password, $_COOKIE );
+
+			if ( $is_valid ) {
+				return apply_filters( 'ppw_shortcode_after_check_is_valid_password_with_cookie', $is_valid, $password, array() );
+			}
+
 			$cookie_name = 'ppw_rc-' . get_the_ID();
 			if ( ! isset( $_COOKIE[ $cookie_name ] ) ) {
 				return false;
 			}
 
-			global $wp_hasher;
+			//global $wp_hasher;
 			$cookie_val = json_decode( wp_unslash( $_COOKIE[ $cookie_name ] ) ); // phpcs:ignore -- Here do not need to sanitize $_COOKIE data, because we use it for comparision.
 			if ( ! is_array( $cookie_val ) ) {
 				return false;
@@ -433,14 +503,40 @@ if ( ! class_exists( 'PPW_Shortcode' ) ) {
 				if ( get_the_ID() !== (int) $val->post_id ) {
 					continue;
 				}
-
 				foreach ( $val->passwords as $cookie_pass ) {
-					if ( $wp_hasher->CheckPassword( $cookie_pass, $password ) ) {
-						return true;
+					$password_found = $this->get_password_info_by_regex_type( $password, $cookie_pass );
+					if( $password_found ){
+						$password = wp_hash_password( wp_specialchars_decode( $password ) );
+						if ( wp_check_password( $password_found, $password ) ) {
+							return true;
+						}
 					}
+					
 				}
 			}
 
+			return false;
+		}
+
+		/**
+		 * Get Password check.
+		 *
+		 * @param string $item Password. 
+		 * @param string $password Password.
+		 *
+		 * @return bool|string
+		 */
+		private function get_password_info_by_regex_type( $item, $password ) {
+			$keyword = preg_quote( $item, '/' );
+			$keyword = str_replace( '\(\*\)', '.+', $keyword );
+			$pattern  = '/^' . $keyword . '$/';
+			$pattern  = apply_filters( 'ppwp_single_password_pattern', $pattern, $keyword, $item );
+
+			// Valid URL with regex.
+			if ( 1 === @preg_match( $pattern, $password ) ) {
+				return $item;
+			}
+			
 			return false;
 		}
 
@@ -454,13 +550,14 @@ if ( ! class_exists( 'PPW_Shortcode' ) ) {
 		 */
 		private function get_restricted_content_form( $attrs, $number ) {
 			$checkbox = '';
+			// phpcs:disable
 			if ( wp_validate_boolean( $attrs['show_password'] ) ) {
-				$checkbox = '<label class="ppw-pcp-checkbox-label"><input class="ppw-pcp-checkbox" type="checkbox" /> ' . _x( $this->massage_attributes( $attrs['show_password_text'] ), PPW_Constants::CONTEXT_PCP_PASSWORD_FORM, 'password-protect-page' ) . '</label>';
+				$checkbox = '<label class="ppw-pcp-checkbox-label"><input class="ppw-pcp-checkbox" type="checkbox" /> ' . _x( $this->massage_attributes( $attrs['show_password_text'] ), PPW_Constants::CONTEXT_PCP_PASSWORD_FORM, 'password-protect-page') . '</label>';
 			}
 
 			$desc_above_btn = '';
 			if ( wp_validate_boolean( $attrs['desc_above_btn'] ) ) {
-				$desc_above_btn = '<span class="ppw-pcp-pf-desc-above-btn">'._x( $this->massage_attributes( $attrs['desc_above_btn'] ), PPW_Constants::CONTEXT_PCP_PASSWORD_FORM, 'password-protect-page' ).'</span>';
+				$desc_above_btn = '<span class="ppw-pcp-pf-desc-above-btn">'._x( $this->massage_attributes( $attrs['desc_above_btn'] ), PPW_Constants::CONTEXT_PCP_PASSWORD_FORM, 'password-protect-page').'</span>';
 			}
 
 			// Temp hide recaptcha on section protection.
@@ -475,18 +572,21 @@ if ( ! class_exists( 'PPW_Shortcode' ) ) {
 				PPW_Constants::HOOK_SHORT_CODE_TEMPLATE,
 				PPW_DIR_PATH . 'includes/views/shortcode/view-ppw-restriced-content-form.php'
 			);
+			
 			$form_template = ob_get_contents();
 			ob_end_clean();
 
+			$post_id = apply_filters( 'ppw_post_id_change_for_elementor_theme_builder', get_the_ID() );
+
 			$className = '' === $attrs['class'] ? $this->get_main_class_name( $attrs ) : $this->get_main_class_name( $attrs ) . ' ' . $attrs['class'];
 
-			// phpcs:disable
+			
 			$form_params = array(
-				PPW_Constants::SHORT_CODE_FORM_HEADLINE       => _x( $this->massage_attributes( $attrs['headline'] ), PPW_Constants::CONTEXT_PCP_PASSWORD_FORM, 'password-protect-page' ),
-				PPW_Constants::SHORT_CODE_FORM_INSTRUCT       => _x( $this->massage_attributes( $attrs['description'] ), PPW_Constants::CONTEXT_PCP_PASSWORD_FORM, 'password-protect-page' ),
-				PPW_Constants::SHORT_CODE_FORM_PLACEHOLDER    => _x( $this->massage_attributes( $attrs['placeholder'] ), PPW_Constants::CONTEXT_PCP_PASSWORD_FORM, 'password-protect-page' ),
-				PPW_Constants::SHORT_CODE_FORM_AUTH           => get_the_ID(),
-				PPW_Constants::SHORT_CODE_BUTTON              => _x( wp_kses_post( $attrs['button'] ), PPW_Constants::CONTEXT_PCP_PASSWORD_FORM, 'password-protect-page' ),
+				PPW_Constants::SHORT_CODE_FORM_HEADLINE       => _x( $this->massage_attributes( $attrs['headline'] ), PPW_Constants::CONTEXT_PCP_PASSWORD_FORM, 'password-protect-page'),
+				PPW_Constants::SHORT_CODE_FORM_INSTRUCT       => _x( $this->massage_attributes( $attrs['description'] ), PPW_Constants::CONTEXT_PCP_PASSWORD_FORM, 'password-protect-page'),
+				PPW_Constants::SHORT_CODE_FORM_PLACEHOLDER    => esc_attr( _x( $this->massage_attributes( $attrs['placeholder'] ), PPW_Constants::CONTEXT_PCP_PASSWORD_FORM, 'password-protect-page') ),
+				PPW_Constants::SHORT_CODE_FORM_AUTH           => $post_id,
+				PPW_Constants::SHORT_CODE_BUTTON              => esc_attr( _x( wp_kses_post( $attrs['button'] ), PPW_Constants::CONTEXT_PCP_PASSWORD_FORM, 'password-protect-page') ),
 				PPW_Constants::SHORT_CODE_FORM_CURRENT_URL    => $this->get_the_permalink_without_cache( wp_rand( 0, 100 ) ),
 				PPW_Constants::SHORT_CODE_FORM_ID             => esc_attr( '' === $attrs['id'] ? get_the_ID() . wp_rand( 0, 1000 ) : wp_kses_post( $attrs['id'] ) ),
 				PPW_Constants::SHORT_CODE_FORM_CLASS          => esc_attr( $className ),
@@ -502,13 +602,11 @@ if ( ! class_exists( 'PPW_Shortcode' ) ) {
 				'[AREA]'                                      => absint( $attrs['section'] ),
 				'[PPW_RECAPTCHA_INPUT]'                       => $this->massage_attributes( $recaptcha_input ),
 			);
-			// phpcs:enable
-
-			foreach ( $form_params as $key => $value ) {
-				$form_template = str_replace( $key, $value, $form_template );
-			}
+			
+			$form_template = strtr( $form_template, $form_params );
 
 			return $form_template;
+			
 		}
 
 		/**

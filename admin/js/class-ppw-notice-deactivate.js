@@ -1,3 +1,5 @@
+/* Deactivate PPWP Js*/
+
 (function ($) {
     'use strict';
     $(function () {
